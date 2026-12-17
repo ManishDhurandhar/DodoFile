@@ -206,8 +206,8 @@ window.SITE_CONFIG = {
   .wm-editor [hidden]{display:none!important}
   .wm-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .wm-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink);
-    border-radius:12px;padding:11px 16px;font:inherit;font-weight:650;font-size:.95rem;
-    cursor:pointer;min-height:48px}
+    border-radius:12px;padding:12px 17px;font:inherit;font-weight:650;font-size:.97rem;
+    cursor:pointer;min-height:52px}
   .wm-btn:hover{border-color:var(--red)}
   .wm-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
   .wm-btn:disabled{opacity:.45;cursor:not-allowed}
@@ -840,6 +840,13 @@ window.SITE_CONFIG = {
     background:var(--surface2);color:var(--ink);font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer}
   .mail-close:hover{border-color:var(--red);color:var(--red)}
   .mail-sub{color:var(--muted);margin:8px 0 16px}
+
+  .terms-panel{width:min(640px,100%)}
+  .terms-body{color:var(--muted);line-height:1.65;font-size:.95rem}
+  .terms-body h3{color:var(--ink);font-size:1.02rem;margin:18px 0 4px}
+  .terms-body p{margin:4px 0}
+  .terms-body ul{margin:4px 0;padding-inline-start:20px}
+  .terms-updated{font-weight:700}
   .mail-address{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--teal) 9%,var(--surface));
     border:1.5px solid color-mix(in srgb,var(--teal) 45%,var(--line));border-radius:16px;
     padding:15px 16px;text-decoration:none;color:var(--ink);margin-bottom:14px}
@@ -985,7 +992,7 @@ window.SITE_CONFIG = {
     <h1 data-i18n="finderTitle">What do you need to do?</h1>
     <p class="start-line"><span data-i18n="brandTagline">Every tool for every file</span> · <span data-i18n="chipFree">Free forever</span> · <span data-i18n="filesStay">Files stay on your device</span></p>
     <div class="start-coffee"><a class="coffee-btn coffee-link" href="https://www.buymeacoffee.com/manishdhurandhar" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.8h10v2H7z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 4.8h12.8v2.4H5.6z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 7.2h11.2l-1.1 12.6a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6.4 7.2Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 11h10.4l-.4 5H7.2L6.8 11Z" fill="#ffdd00" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n="coffee">Buy me a coffee</span></a><button type="button" class="mail-btn" id="mailBtn" data-mail-open aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Mail us</span></button></div>
-    <a class="advertise-here" href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise here — see advertising plans and pricing">
+    <a class="advertise-here" href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise here — see advertising duration options">
       <span class="advertise-here-badge" data-i18n="advertiseBadge">Sponsorship</span>
       <span class="advertise-here-copy"><b data-i18n="advertiseHereTitle">Your advertisement will show up here</b><span class="advertise-here-cta" data-i18n="advertiseHereCta">Advertise here</span></span>
       <span class="advertise-here-arrow" aria-hidden="true">→</span>
@@ -1214,7 +1221,7 @@ window.SITE_CONFIG = {
     <details class="faq"><summary>Are my documents private?</summary><p>Your files are never uploaded. They are opened, processed and saved entirely inside this browser tab, and are gone when you close it. That makes this safe for admit cards, ID scans and mark sheets.</p></details>
     <details class="faq"><summary>What about Word, Excel and PowerPoint conversion?</summary><p>Yes — in the <b>Office convert</b> group: PDF to editable Word, Word to PDF, Excel/CSV to PDF, PowerPoint to PDF or slide images, PDF tables to Excel, plus HTML and Markdown to PDF/Word. Everything runs on your device; headings, paragraphs, lists, tables and pictures are rebuilt cleanly, but fonts, pagination and slide themes can differ from Microsoft Office — it is not pixel-identical, and animations, charts and SmartArt are not carried over. For scanned PDFs, PDF to Word's Complete mode OCR-reads the scanned pages automatically before converting; Exact-look mode keeps each page as a picture when appearance matters more than editing.</p></details>
     <details class="faq"><summary>Can DodoFile password-protect or unlock a PDF?</summary><p>Yes — the Protect / unlock PDF tool adds an AES-256 open password, or removes protection when you type the correct password (leave it blank for owner-restriction-only files). It runs on your device, so the password is never sent anywhere. It cannot crack or recover a forgotten password, and without the password a protected file cannot be opened — keep it safe.</p></details>
-    <details class="faq"><summary>Can DodoFile remove a watermark from an image or PDF?</summary><p>Yes — the <b>Watermark Remover</b> tool cleans images and PDF pages on your device. Paint, rectangle, circle or lasso exactly over the watermark, or tap <b>Auto-detect light watermark</b> and check the red area it proposes for faint, low-opacity marks (an assist, not perfect AI — manual marking is the reliable path). For a PDF you can clean the current page, selected pages, or every page with the same mark. Cleanup is real inpainting (OpenCV Telea when it can load, otherwise a built-in diffusion fill). Cleaned PDF pages become sharp page images, so their text is no longer selectable; pages you do not clean are copied unchanged. Only use it on files you own or have permission to edit — it does not bypass passwords or DRM.</p></details>
+    <details class="faq"><summary>Can DodoFile remove a watermark from an image or PDF?</summary><p>Yes — the <b>Watermark Remover</b> tool cleans images and PDF pages on your device. Tap <b>Auto-detect light watermark</b> and check the red area it proposes, or paint/rectangle/circle/lasso over the watermark yourself — a rough circle is fine, because cleanup first shrinks the mark to just the watermark strokes, protecting text and photo inside it (turn off <b>Protect text/photo inside mark</b> to rebuild the whole marked area). Auto-detect works best on faint, low-opacity marks; check its proposal before applying. For a PDF you can clean the current page, selected pages, or every page with the same mark. Cleanup is real inpainting (best-quality engine when it can download, otherwise a built-in fill), applied only to the marked area so the rest of the page is unchanged. Cleaned PDF pages become sharp page images, so their text is no longer selectable; pages you do not clean are copied unchanged. Only use it on files you own or have permission to edit — it does not bypass passwords or DRM.</p></details>
     <details class="faq"><summary>Can DodoFile scan a document and read its text (OCR)?</summary><p>Yes. <b>Scan document</b> uses your camera (or page photos), lets you drag the corners, straightens the page and exports a clean PDF/JPG. <b>OCR — image &amp; PDF to text</b> then reads English, Hindi and other selectable languages on your device, with copy, find-in-text and TXT/DOCX download. Clear, straight, high-contrast pages work best; handwriting and tiny print are unreliable. The OCR engine and language data download once from a public CDN when you first use it.</p></details>
     <details class="faq"><summary>Can I edit a PDF, fill a form, remove a photo background or enhance an image?</summary><p>Yes. <b>Edit PDF &amp; fill forms</b> adds text, images, shapes, highlights, drawings and signatures, fills detected form fields, and reorders/duplicates/rotates/deletes pages. Cover boxes hide content visually — always check the saved file before sharing anything sensitive. <b>Background remover</b> makes transparent PNGs or passport/exam backgrounds (best for people/portraits; brush to refine edges), and <b>Image enhancer</b> sharpens, denoises, fixes colour, improves old photos and upscales 2× with a before/after slider. The enhancer uses conventional image processing rather than AI restoration.</p></details>
     <details class="faq"><summary>What about batch jobs, resumes, QR codes and video?</summary><p>The <b>Batch centre</b> compresses/resizes/converts many images to exact KB, renames with patterns, adds watermarks/logos and builds PDFs into one ZIP. The <b>Resume &amp; document builder</b> makes resumes, letters, invoices, certificates and ID cards. The <b>QR &amp; barcode studio</b> creates link/Wi-Fi/WhatsApp/contact/location/UPI QR codes and barcodes with a live preview, and scan-checks each code before download (you type the details; no payments are processed). It also scans/decodes codes from a photo, a pasted screenshot or the camera. The <b>Audio &amp; video studio</b> trims audio, extracts audio/frames, makes GIFs and re-encodes video in your browser — output format depends on your browser, and long videos are best trimmed first.</p></details>
@@ -1325,71 +1332,94 @@ window.SITE_CONFIG = {
       <div class="advertise-contact">
         <h3>Advertising enquiries</h3>
         <p>Pick a plan below and your mail opens addressed to us with the plan already written — just add your product and press send. Questions first? Email us the same way.</p>
-        <a class="advertise-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+enquiry&amp;body=Hi+developer%2C%0A%0AI+am+interested+in+advertising+on+DodoFile.%0A%0AProduct%2Fservice%3A+%0APreferred+plan+%286+hours+%2F+12+hours+%2F+24+hours+%2F+3+days+%2F+7+days+%2F+30+days%29%3A+%0AWebsite+%2F+destination+link%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Advertise with us — email manish.dhurandhar1@gmail.com, opens your mail ready to edit and send">Advertise with us — email us</a>
+        <a class="advertise-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+enquiry&amp;body=Hi+developer%2C%0A%0AI+am+interested+in+advertising+on+DodoFile.%0A%0AProduct%2Fservice%3A+%0APreferred+duration+%286+hours+%2F+12+hours+%2F+24+hours+%2F+3+days+%2F+7+days+%2F+30+days%29%3A+%0AWebsite+%2F+destination+link%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Advertise with us — email manish.dhurandhar1@gmail.com, opens your mail ready to edit and send">Advertise with us — email us</a>
         <a class="advertise-email-btn" href="https://manishdhurandhar.vercel.app/" target="_blank" rel="noopener noreferrer">Developer&rsquo;s portfolio <span aria-hidden="true">↗</span></a>
-        <a class="advertise-url" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+enquiry&amp;body=Hi+developer%2C%0A%0AI+am+interested+in+advertising+on+DodoFile.%0A%0AProduct%2Fservice%3A+%0APreferred+plan+%286+hours+%2F+12+hours+%2F+24+hours+%2F+3+days+%2F+7+days+%2F+30+days%29%3A+%0AWebsite+%2F+destination+link%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Email manish.dhurandhar1@gmail.com — opens your mail ready to edit and send">manish.dhurandhar1@gmail.com</a>
+        <a class="advertise-url" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+enquiry&amp;body=Hi+developer%2C%0A%0AI+am+interested+in+advertising+on+DodoFile.%0A%0AProduct%2Fservice%3A+%0APreferred+duration+%286+hours+%2F+12+hours+%2F+24+hours+%2F+3+days+%2F+7+days+%2F+30+days%29%3A+%0AWebsite+%2F+destination+link%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Email manish.dhurandhar1@gmail.com — opens your mail ready to edit and send">manish.dhurandhar1@gmail.com</a>
       </div>
     </div>
 
     <div class="ad-plans-head">
-      <h3>Plans &amp; pricing</h3>
-      <span>Launch pricing — introductory rates</span>
+      <h3>Duration options</h3>
+      <span>Pricing is based on the hours you book</span>
     </div>
-    <p class="ad-plans-sub">Every plan includes the full homepage sponsorship strip, labelled “Sponsorship”, linking straight to your website. Longer plans cost less per day. Prices are in Indian rupees (₹); international sponsors can pay the equivalent in USD — just mention it in your email.</p>
+    <p class="ad-plans-sub">Every duration includes the full homepage sponsorship strip, labelled “Sponsorship”, linking straight to your website. We do not quote prices here — reach us by email with the duration you want, and pricing will be based on the hours you book. We will confirm the price in our reply before anything is final.</p>
     <div class="ad-plans">
       <div class="ad-plan">
         <div class="ad-plan-duration">6 hours<small>A quick test run</small></div>
-        <div class="ad-plan-price">₹99 <small>total</small></div>
-        <p class="ad-plan-rate">₹16.50 / hour</p>
         <p>Try the placement for an evening — a sale, a live class, a launch hour.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+6+hours+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+6+hours+-+Rs.+99+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 6 hours advertising plan for ₹99 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 6 hours <span aria-hidden="true">→</span></a>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+6+hours+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+6+hours%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 6 hours advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 6 hours <span aria-hidden="true">→</span></a>
       </div>
       <div class="ad-plan">
         <div class="ad-plan-duration">12 hours<small>Half a day</small></div>
-        <div class="ad-plan-price">₹179 <small>total</small></div>
-        <p class="ad-plan-rate">₹14.92 / hour</p>
         <p>Cover the full study-and-work stretch of one busy day.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+12+hours+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+12+hours+-+Rs.+179+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 12 hours advertising plan for ₹179 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 12 hours <span aria-hidden="true">→</span></a>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+12+hours+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+12+hours%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 12 hours advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 12 hours <span aria-hidden="true">→</span></a>
       </div>
       <div class="ad-plan popular">
         <span class="ad-plan-tag">Most popular</span>
         <div class="ad-plan-duration">24 hours<small>1 full day</small></div>
-        <div class="ad-plan-price">₹299 <small>total</small></div>
-        <p class="ad-plan-rate">₹12.46 / hour</p>
         <p>A complete day on the homepage, from morning to midnight traffic.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+24+hours+%281+day%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+24+hours+%281+day%29+-+Rs.+299+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 24 hours (1 day) advertising plan for ₹299 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 24 hours <span aria-hidden="true">→</span></a>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+24+hours+%281+day%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+24+hours+%281+day%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 24 hours (1 day) advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 24 hours <span aria-hidden="true">→</span></a>
       </div>
       <div class="ad-plan">
         <div class="ad-plan-duration">3 days<small>72 hours</small></div>
-        <div class="ad-plan-price">₹749 <small>total</small></div>
-        <p class="ad-plan-rate">₹250 / day</p>
         <p>A long weekend of visibility — good for admissions and offers.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+3+days+%2872+hours%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+3+days+%2872+hours%29+-+Rs.+749+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 3 days (72 hours) advertising plan for ₹749 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 3 days <span aria-hidden="true">→</span></a>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+3+days+%2872+hours%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+3+days+%2872+hours%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 3 days (72 hours) advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 3 days <span aria-hidden="true">→</span></a>
       </div>
       <div class="ad-plan">
-        <span class="ad-plan-tag">Launch week</span>
+        <span class="ad-plan-tag">Full week</span>
         <div class="ad-plan-duration">7 days<small>1 full week</small></div>
-        <div class="ad-plan-price">₹1,499 <small>total</small></div>
-        <p class="ad-plan-rate">₹214 / day</p>
         <p>A whole week in front of students and professionals, every day.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+7+days+%281+week%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+7+days+%281+week%29+-+Rs.+1%2C499+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 7 days (1 week) advertising plan for ₹1,499 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 7 days <span aria-hidden="true">→</span></a>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+7+days+%281+week%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+7+days+%281+week%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 7 days (1 week) advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 7 days <span aria-hidden="true">→</span></a>
       </div>
       <div class="ad-plan">
-        <span class="ad-plan-tag">Best value</span>
+        <span class="ad-plan-tag">Full month</span>
         <div class="ad-plan-duration">30 days<small>1 full month</small></div>
-        <div class="ad-plan-price">₹3,999 <small>total</small></div>
-        <p class="ad-plan-rate">₹133 / day</p>
-        <p>Always there for a month — the lowest daily rate we offer.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+30+days+%281+month%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+30+days+%281+month%29+-+Rs.+3%2C999+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 30 days (1 month) advertising plan for ₹3,999 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 30 days <span aria-hidden="true">→</span></a>
+        <p>Always there for a month, in front of every visitor.</p>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+30+days+%281+month%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+30+days+%281+month%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 30 days (1 month) advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 30 days <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
     <div class="ad-notes">
-      <div class="ad-note"><b>1 · Pick a plan &amp; email us</b><p>Tap “Book” on any plan. Your mail opens with the plan filled in — add your product, your link and the line of text you want shown.</p></div>
+      <div class="ad-note"><b>1 · Pick a duration &amp; email us</b><p>Tap “Book” on any duration. Your mail opens with it filled in — add your product, your link and the line of text you want shown. Pricing is based on the hours you book and confirmed in our reply.</p></div>
       <div class="ad-note"><b>2 · We confirm the slot</b><p>We reply confirming availability, your start date and time (IST), and how to pay. Nothing is charged on this page.</p></div>
       <div class="ad-note"><b>3 · Your ad goes live</b><p>Your strip appears on the homepage for exactly the hours or days you booked, and we email you when it starts and ends.</p></div>
     </div>
-    <p class="ad-fineprint">Launch pricing is introductory while DodoFile grows and may change for future bookings; the price in your confirmation email is the price you pay. Need a different duration, or a recurring slot every week? Email us and we will work it out. We only accept promotions that are relevant and safe for students — no gambling, no misleading claims, nothing that interrupts the tools.</p>
+    <p class="ad-fineprint">Pricing is based on the hours you book and is confirmed by email before your slot is final — nothing is charged on this page. Need a different duration, or a recurring slot every week? Email us and we will work it out. We only accept promotions that are relevant and safe for students — no gambling, no misleading claims, nothing that interrupts the tools.</p>
+  </div>
+</div>
+<div class="mail-sheet" id="termsSheet" hidden>
+  <div class="mail-panel terms-panel" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="mail-head">
+      <h2 id="termsTitle">Terms &amp; Conditions</h2>
+      <button type="button" class="mail-close" id="termsSheetClose" aria-label="Close terms and conditions">✕</button>
+    </div>
+    <div class="terms-body">
+      <p class="terms-updated">Last updated: 17 December 2026</p>
+      <p>Welcome to DodoFile. By using this website and its tools, you agree to these Terms &amp; Conditions. If you do not agree, please do not use the site.</p>
+      <h3>1. The service</h3>
+      <p>DodoFile provides free PDF, image and file tools that run in your web browser. No account or sign-up is needed. We may add, change or remove tools at any time without notice.</p>
+      <h3>2. Your files stay on your device</h3>
+      <p>Tools process your files locally in your browser; your files are not uploaded to our servers. Some tools load open-source libraries from public content-delivery networks to do their work, but your file contents are not sent with those requests. You are responsible for keeping your own copies of your files — always keep the original before editing.</p>
+      <h3>3. Your responsibility</h3>
+      <ul>
+        <li>Only use the tools on files you own or have permission to edit.</li>
+        <li>Do not use DodoFile to remove watermarks, passwords, or other protection from files you do not have the right to modify, or to bypass access controls, DRM, or copyright protection.</li>
+        <li>Do not use the tools for anything unlawful, harmful, or infringing on another person's rights.</li>
+        <li>Check every result before you rely on it, submit it, or share it.</li>
+      </ul>
+      <h3>4. Accuracy of presets and conversions</h3>
+      <p>Exam, scholarship and form presets (photo and signature sizes, file-size limits and similar specifications) are provided for convenience and can change when the issuing authority updates its rules. Always verify against the latest official notification before submitting, and use the Custom option if anything differs. Conversions (for example PDF to Word) are best-effort and may not reproduce the original layout exactly.</p>
+      <h3>5. No warranty</h3>
+      <p>DodoFile is provided “as is”, without warranties of any kind. We do not guarantee that the site or any tool will always be available, error-free, or produce a result suitable for a particular purpose. To the fullest extent permitted by law, we are not liable for any loss or damage arising from your use of the site, including lost files, missed deadlines, or rejected applications.</p>
+      <h3>6. Advertising and support</h3>
+      <p>The homepage may show one clearly labelled sponsored placement. Sponsors are responsible for their own products, services and claims; a sponsorship is not an endorsement by DodoFile. “Buy me a coffee” contributions are voluntary support for the project and do not buy any service or priority.</p>
+      <h3>7. Intellectual property</h3>
+      <p>The DodoFile name, logo and site design belong to the developer. The tools use open-source libraries, which remain under their own licences. Your files and the results you create with the tools remain yours.</p>
+      <h3>8. Changes to these terms</h3>
+      <p>We may update these Terms &amp; Conditions from time to time. The version shown here, with its “last updated” date, is the current one. Continuing to use DodoFile after a change means you accept the updated terms.</p>
+      <h3>9. Contact</h3>
+      <p>Questions about these terms? Email us at <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Terms+question" target="_blank" rel="noopener noreferrer">manish.dhurandhar1@gmail.com</a>.</p>
+    </div>
   </div>
 </div>
 <button type="button" class="back-to-top" id="backToTop" hidden aria-label="Back to top">↑ Top</button>
@@ -1405,7 +1435,7 @@ window.SITE_CONFIG = {
   <div class="wrap creator-credit">
     <p>Created with <span aria-hidden="true">❤️</span> by Manish</p>
     <a href="https://manishdhurandhar.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Manish&rsquo;s portfolio website (opens in a new tab)">Manish&rsquo;s portfolio <span aria-hidden="true">↗</span></a>
-    <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-size:.92rem;font-weight:600;color:var(--muted)"><a class="footer-advertise-btn" href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise with us — opens advertising plans and pricing">Advertise with us</a><a class="coffee-btn coffee-link" href="https://www.buymeacoffee.com/manishdhurandhar" target="_blank" rel="noopener" style="margin-top:0;padding:8px 16px;font-size:.92rem;text-decoration:none" aria-label="Support DodoFile on Buy Me a Coffee (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.8h10v2H7z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 4.8h12.8v2.4H5.6z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 7.2h11.2l-1.1 12.6a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6.4 7.2Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 11h10.4l-.4 5H7.2L6.8 11Z" fill="#ffdd00" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Support DodoFile</span></a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Mail us — opens the mail options">Mail us</a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Report a bug or request a tool — opens the mail options">Report a bug / request a tool</a></p>
+    <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-size:.92rem;font-weight:600;color:var(--muted)"><a class="footer-advertise-btn" href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise with us — opens advertising duration options">Advertise with us</a><a class="coffee-btn coffee-link" href="https://www.buymeacoffee.com/manishdhurandhar" target="_blank" rel="noopener" style="margin-top:0;padding:8px 16px;font-size:.92rem;text-decoration:none" aria-label="Support DodoFile on Buy Me a Coffee (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.8h10v2H7z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 4.8h12.8v2.4H5.6z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 7.2h11.2l-1.1 12.6a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6.4 7.2Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 11h10.4l-.4 5H7.2L6.8 11Z" fill="#ffdd00" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Support DodoFile</span></a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Mail us — opens the mail options">Mail us</a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Report a bug or request a tool — opens the mail options">Report a bug / request a tool</a><a href="#terms" data-terms-open style="margin-top:0" aria-haspopup="dialog" aria-controls="termsSheet" aria-expanded="false" aria-label="Terms and Conditions — opens the terms">Terms &amp; Conditions</a></p>
   </div>
 </footer>
 <script>
@@ -1440,12 +1470,12 @@ async function downloadBlob(blob, name){
 }
 /* Engines load from CDNs in <head>; if one is blocked/down, retry from
    backup CDNs instead of failing the tool. */
-function loadScript(src){
+function loadScript(src, timeoutMs){
   return new Promise((resolve, reject) => {
     const s = document.createElement("script");
     /* A CDN that hangs (rather than failing) must not leave the tool on
        "Working…" forever — time out so the next CDN gets its chance. */
-    const timer = setTimeout(() => { s.remove(); reject(new Error("Timed out loading " + src)); }, 20000);
+    const timer = setTimeout(() => { s.remove(); reject(new Error("Timed out loading " + src)); }, timeoutMs || 20000);
     s.src = src;
     s.onload = () => { clearTimeout(timer); resolve(); };
     s.onerror = () => { clearTimeout(timer); reject(new Error("Could not load " + src)); };
@@ -2033,7 +2063,7 @@ const CATS = [
 const EXTRA_TOOLS = [
   { id:"watermark-remover", cat:"pdf", cats:["pdf","image"], icon:"wmremove", color:"var(--red)",
     name:"Watermark Remover — image & PDF",
-    desc:"Remove a watermark from images or PDF pages: brush, circle or lasso it, or auto-detect faint marks. Clean one page, selected pages, or the entire PDF.",
+    desc:"Remove a watermark from images or PDF pages: auto-detect faint marks, or brush/circle it — cleanup shrinks a rough mark to just the watermark, protecting text inside. One page, selected pages, or the entire PDF.",
     action:"Clean & download",
     accept:".pdf,application/pdf,image/*", multiple:true, kind:"watermark",
     dz:"Drop an image or PDF here",
@@ -2494,12 +2524,815 @@ function t(key, vars){
   if (vars) Object.keys(vars).forEach(k => { text = text.split("{" + k + "}").join(String(vars[k])); });
   return text;
 }
+/* Tool names/descriptions for tools added after the first catalogue.
+   [name, description]; null name keeps the name above. */
+const TOOL_I18N_EXTRA = {
+"watermark-remover":{
+hi:[null,"इमेज या PDF पेज से वॉटरमार्क हटाएं: हल्के निशान ऑटो-डिटेक्ट करें या ब्रश/घेरा बनाएं — सफाई निशान को सिर्फ वॉटरमार्क तक छोटा करती है, अंदर का टेक्स्ट सुरक्षित रहता है।"],
+bn:[null,"ছবি বা PDF পৃষ্ঠা থেকে ওয়াটারমার্ক সরান: হালকা দাগ অটো-ডিটেক্ট করুন বা ব্রাশ/বৃত্ত আঁকুন — ভেতরের লেখা সুরক্ষিত থাকে।"],
+ur:[null,"تصویر یا PDF صفحے سے واٹر مارک ہٹائیں: ہلکے نشان خودکار تلاش کریں یا برش/دائرہ بنائیں — اندر کا متن محفوظ رہتا ہے۔"],
+es:[null,"Quita marcas de agua de imágenes o PDF: detecta marcas tenues o píntalas; el texto interior queda protegido."],
+fr:[null,"Supprimez un filigrane d'une image ou d'un PDF : détection des marques légères ou marquage manuel, texte intérieur protégé."],
+de:[null,"Wasserzeichen aus Bildern oder PDF-Seiten entfernen: helle Marken automatisch finden oder markieren — Text darin bleibt geschützt."],
+pt:[null,"Remova marcas d'água de imagens ou PDF: detecte marcas leves ou pinte sobre elas; o texto interno fica protegido."],
+ar:[null,"أزل العلامة المائية من الصور أو صفحات PDF: اكتشاف تلقائي للعلامات الخفيفة أو تحديد يدوي، مع حماية النص بالداخل."],
+id:[null,"Hapus watermark dari gambar atau halaman PDF: deteksi otomatis tanda samar atau tandai manual — teks di dalamnya terlindungi."],
+ja:[null,"画像やPDFページの透かしを除去。薄い透かしは自動検出、手動マークも可能。中の文字は保護されます。"],
+zh:[null,"去除图片或 PDF 页面的水印：自动检测浅色水印或手动标记，内部文字受到保护。"]},
+"photo-editor":{
+hi:[null,"चमक, कंट्रास्ट, रंग, ब्लर, रोटेशन, रीसाइज़ और फ़ॉर्मेट एक ही जगह।"],
+bn:[null,"উজ্জ্বলতা, কনট্রাস্ট, রঙ, ব্লার, ঘূর্ণন, রিসাইজ ও ফরম্যাট এক জায়গায়।"],
+ur:[null,"چمک، کنٹراسٹ، رنگ، بلر، گردش، سائز اور فارمیٹ ایک ہی جگہ۔"],
+es:[null,"Brillo, contraste, color, desenfoque, rotación, tamaño y formato en un solo lugar."],
+fr:[null,"Luminosité, contraste, couleur, flou, rotation, taille et format au même endroit."],
+de:[null,"Helligkeit, Kontrast, Farbe, Unschärfe, Drehen, Größe und Format an einem Ort."],
+pt:[null,"Brilho, contraste, cor, desfoque, rotação, tamanho e formato em um só lugar."],
+ar:[null,"السطوع والتباين واللون والتمويه والتدوير والحجم والصيغة في مكان واحد."],
+id:[null,"Kecerahan, kontras, warna, blur, rotasi, ukuran, dan format dalam satu tempat."],
+ja:[null,"明るさ、コントラスト、色、ぼかし、回転、サイズ、形式をまとめて編集。"],
+zh:[null,"亮度、对比度、颜色、模糊、旋转、尺寸和格式一站式编辑。"]},
+"screenshot-studio":{
+hi:[null,"स्क्रीनशॉट को पैडेड बैकग्राउंड, गोल कोनों और शैडो के साथ रखें।"],
+bn:[null,"স্ক্রিনশটকে প্যাডেড ব্যাকগ্রাউন্ড, গোল কোণ ও ছায়াসহ সাজান।"],
+ur:[null,"اسکرین شاٹ کو پیڈڈ پس منظر، گول کونوں اور سائے کے ساتھ رکھیں۔"],
+es:[null,"Pon tu captura sobre un fondo con margen, esquinas redondeadas y sombra."],
+fr:[null,"Placez une capture sur un fond avec marge, coins arrondis et ombre."],
+de:[null,"Screenshot auf gepolstertem Hintergrund mit runden Ecken und Schatten."],
+pt:[null,"Coloque a captura em fundo com margem, cantos arredondados e sombra."],
+ar:[null,"ضع لقطة الشاشة على خلفية بهوامش وزوايا مستديرة وظل."],
+id:[null,"Letakkan tangkapan layar di latar berbingkai, sudut membulat, dan bayangan."],
+ja:[null,"スクリーンショットを余白背景・角丸・影付きで配置。"],
+zh:[null,"将截图放在带边距、圆角和阴影的背景上。"]},
+"social-image":{
+hi:[null,"पोस्ट, स्टोरी और लिंक प्रीव्यू के आकार की हेडलाइन ग्राफ़िक्स।"],
+bn:[null,"পোস্ট, স্টোরি ও লিঙ্ক প্রিভিউয়ের মাপে হেডলাইন গ্রাফিক্স।"],
+ur:[null,"پوسٹ، اسٹوری اور لنک پری ویو کے سائز کی ہیڈ لائن گرافکس۔"],
+es:[null,"Gráficos con titular en tamaños para publicaciones, historias y enlaces."],
+fr:[null,"Visuels avec titre aux formats posts, stories et aperçus de liens."],
+de:[null,"Headline-Grafiken in Größen für Posts, Storys und Linkvorschauen."],
+pt:[null,"Gráficos com título nos tamanhos de posts, stories e links."],
+ar:[null,"رسومات بعناوين بمقاسات المنشورات والقصص ومعاينات الروابط."],
+id:[null,"Grafis judul berukuran pos, story, dan pratinjau tautan."],
+ja:[null,"投稿・ストーリー・リンクプレビュー向けサイズの見出し画像。"],
+zh:[null,"适合帖子、快拍和链接预览尺寸的标题图。"]},
+"pdf-studio":{
+hi:[null,"खाली पेज हटाएं, हेडर + पेज नंबर जोड़ें, हर N पेज पर बांटें या पूरी रिपोर्ट पाएं।"],
+bn:[null,"খালি পৃষ্ঠা সরান, হেডার + পৃষ্ঠা নম্বর যোগ করুন, ভাগ করুন বা পূর্ণ রিপোর্ট নিন।"],
+ur:[null,"خالی صفحات ہٹائیں، ہیڈر + صفحہ نمبر شامل کریں، تقسیم کریں یا مکمل رپورٹ لیں۔"],
+es:[null,"Quita páginas en blanco, añade encabezado y numeración, divide o genera un informe."],
+fr:[null,"Supprimez les pages blanches, ajoutez en-tête et numéros, divisez ou rapport complet."],
+de:[null,"Leere Seiten entfernen, Kopfzeile + Seitenzahlen, teilen oder Bericht erstellen."],
+pt:[null,"Remova páginas em branco, adicione cabeçalho e numeração, divida ou gere relatório."],
+ar:[null,"أزل الصفحات الفارغة، أضف ترويسة وأرقام صفحات، قسّم أو أنشئ تقريرًا كاملًا."],
+id:[null,"Hapus halaman kosong, tambah header + nomor halaman, bagi, atau buat laporan lengkap."],
+ja:[null,"空白ページ削除、ヘッダー＋ページ番号、分割、レポート作成。"],
+zh:[null,"删除空白页、添加页眉和页码、拆分或生成完整报告。"]},
+"csv-studio":{
+hi:[null,"कॉलम प्रोफ़ाइल, पंक्तियां साफ/डिडुप, चार्ट मान, या JSON में बदलें।"],
+bn:[null,"কলাম প্রোফাইল, সারি পরিষ্কার/ডিডুপ, চার্ট মান বা JSON-এ রূপান্তর।"],
+ur:[null,"کالم پروفائل، قطاریں صاف/ڈیڈپ، چارٹ اقدار یا JSON میں تبدیلی۔"],
+es:[null,"Perfil de columnas, limpieza de filas, gráficos o conversión a JSON."],
+fr:[null,"Profil des colonnes, nettoyage des lignes, graphiques ou conversion JSON."],
+de:[null,"Spaltenprofil, Zeilen bereinigen, Diagramme oder JSON-Konvertierung."],
+pt:[null,"Perfil de colunas, limpeza de linhas, gráficos ou conversão para JSON."],
+ar:[null,"تحليل الأعمدة وتنظيف الصفوف والرسوم أو التحويل إلى JSON."],
+id:[null,"Profil kolom, bersihkan baris, grafik nilai, atau konversi ke JSON."],
+ja:[null,"列の分析、行の整理・重複削除、グラフ、JSON変換。"],
+zh:[null,"列分析、行清理去重、图表或转换为 JSON。"]},
+"diff-checker":{
+hi:[null,"दो टेक्स्ट पंक्ति-दर-पंक्ति तुलना करें और अंतर डाउनलोड करें।"],
+bn:[null,"দুটি টেক্সট লাইন ধরে তুলনা করুন ও পার্থক্য ডাউনলোড করুন।"],
+ur:[null,"دو متن سطر بہ سطر موازنہ کریں اور فرق ڈاؤن لوڈ کریں۔"],
+es:[null,"Compara dos textos línea a línea y descarga las diferencias."],
+fr:[null,"Comparez deux textes ligne par ligne et téléchargez les différences."],
+de:[null,"Zwei Texte Zeile für Zeile vergleichen und Unterschiede herunterladen."],
+pt:[null,"Compare dois textos linha a linha e baixe as diferenças."],
+ar:[null,"قارن نصين سطرًا بسطر ونزّل الفروق."],
+id:[null,"Bandingkan dua teks baris demi baris dan unduh perbedaannya."],
+ja:[null,"2つのテキストを行ごとに比較し、差分をダウンロード。"],
+zh:[null,"逐行比较两段文本并下载差异。"]},
+"jwt-decoder":{
+hi:[null,"JWT हेडर और क्लेम पढ़ें, HS256/384/512 हस्ताक्षर जांचें।"],
+bn:[null,"JWT হেডার ও ক্লেইম পড়ুন, HS256/384/512 স্বাক्षর যাচাই করুন।"],
+ur:[null,"JWT ہیڈر اور کلیمز پڑھیں، HS256/384/512 دستخط جانچیں۔"],
+es:[null,"Lee el encabezado y las reclamaciones JWT y verifica firmas HS256/384/512."],
+fr:[null,"Lisez l'en-tête et les claims JWT, vérifiez les signatures HS256/384/512."],
+de:[null,"JWT-Header und Claims lesen, HS256/384/512-Signaturen prüfen."],
+pt:[null,"Leia o cabeçalho e as claims JWT e verifique assinaturas HS256/384/512."],
+ar:[null,"اقرأ ترويسة JWT والمطالبات وتحقق من توقيعات HS256/384/512."],
+id:[null,"Baca header dan klaim JWT, verifikasi tanda tangan HS256/384/512."],
+ja:[null,"JWTヘッダーとクレームを読み、HS256/384/512署名を検証。"],
+zh:[null,"读取 JWT 头部和声明，验证 HS256/384/512 签名。"]},
+"regex-tester":{
+hi:[null,"नमूना टेक्स्ट पर रेगुलर एक्सप्रेशन जांचें और हर मैच देखें।"],
+bn:[null,"নমুনা টেক্সটে রেগুলার এক্সপ্রেশন পরীক্ষা করে সব ম্যাচ দেখুন।"],
+ur:[null,"نمونہ متن پر ریگولر ایکسپریشن جانچیں اور ہر میچ دیکھیں۔"],
+es:[null,"Prueba una expresión regular en texto de ejemplo y ve cada coincidencia."],
+fr:[null,"Testez une expression régulière sur un texte et voyez chaque correspondance."],
+de:[null,"Regulären Ausdruck an Beispieltext testen und alle Treffer sehen."],
+pt:[null,"Teste uma expressão regular em texto de exemplo e veja cada ocorrência."],
+ar:[null,"اختبر تعبيرًا نمطيًا على نص واعرض كل تطابق."],
+id:[null,"Uji ekspresi reguler pada teks contoh dan lihat setiap kecocokan."],
+ja:[null,"サンプルテキストで正規表現をテストし、一致箇所を表示。"],
+zh:[null,"在示例文本上测试正则表达式并查看每个匹配。"]},
+"encode-decode":{
+hi:[null,"URL, HTML एंटिटी और Base64 टेक्स्ट एनकोड/डिकोड।"],
+bn:[null,"URL, HTML এনটিটি ও Base64 টেক্সট এনকোড/ডিকোড।"],
+ur:[null,"URL، HTML اینٹیٹی اور Base64 متن انکوڈ/ڈیکوڈ۔"],
+es:[null,"Codifica y decodifica URL, entidades HTML y Base64."],
+fr:[null,"Encodez et décodez URL, entités HTML et Base64."],
+de:[null,"URL, HTML-Entities und Base64 kodieren und dekodieren."],
+pt:[null,"Codifique e decodifique URL, entidades HTML e Base64."],
+ar:[null,"ترميز وفك ترميز URL وكيانات HTML وBase64."],
+id:[null,"Enkode dan dekode URL, entitas HTML, dan Base64."],
+ja:[null,"URL、HTMLエンティティ、Base64のエンコード／デコード。"],
+zh:[null,"URL、HTML 实体和 Base64 编码与解码。"]},
+"uuid-generator":{
+hi:[null,"सुरक्षित UUID v4 या समय-क्रम UUID v7 थोक में बनाएं।"],
+bn:[null,"নিরাপদ UUID v4 বা সময়ক্রম UUID v7 অনেকগুলো তৈরি করুন।"],
+ur:[null,"محفوظ UUID v4 یا وقت ترتیب UUID v7 بڑی تعداد میں بنائیں۔"],
+es:[null,"Genera UUID v4 seguros o UUID v7 ordenados por tiempo en lote."],
+fr:[null,"Générez des UUID v4 sûrs ou UUID v7 ordonnés dans le temps, en lot."],
+de:[null,"Sichere UUID v4 oder zeitgeordnete UUID v7 in Menge erzeugen."],
+pt:[null,"Gere UUID v4 seguros ou UUID v7 ordenados por tempo em lote."],
+ar:[null,"أنشئ UUID v4 آمنة أو UUID v7 مرتبة زمنيًا بكميات."],
+id:[null,"Buat UUID v4 aman atau UUID v7 urut waktu dalam jumlah banyak."],
+ja:[null,"安全なUUID v4や時系列UUID v7をまとめて生成。"],
+zh:[null,"批量生成安全的 UUID v4 或按时间排序的 UUID v7。"]},
+"timestamp-converter":{
+hi:[null,"Unix सेकंड/मिलीसेकंड ↔ पढ़ने योग्य तारीख और ISO 8601।"],
+bn:[null,"Unix সেকেন্ড/মিলিসেকেন্ড ↔ পাঠযোগ্য তারিখ ও ISO 8601।"],
+ur:[null,"Unix سیکنڈ/ملی سیکنڈ ↔ قابلِ مطالعہ تاریخ اور ISO 8601۔"],
+es:[null,"Segundos/milisegundos Unix ↔ fecha legible e ISO 8601."],
+fr:[null,"Secondes/millisecondes Unix ↔ date lisible et ISO 8601."],
+de:[null,"Unix-Sekunden/Millisekunden ↔ lesbares Datum und ISO 8601."],
+pt:[null,"Segundos/milissegundos Unix ↔ data legível e ISO 8601."],
+ar:[null,"ثواني/ميلي ثانية Unix ↔ تاريخ مقروء وISO 8601."],
+id:[null,"Detik/milidetik Unix ↔ tanggal terbaca dan ISO 8601."],
+ja:[null,"Unix秒／ミリ秒 ↔ 読みやすい日時とISO 8601。"],
+zh:[null,"Unix 秒/毫秒 ↔ 可读日期和 ISO 8601。"]},
+"sql-yaml":{
+hi:[null,"SQL फ़ॉर्मेट/छोटा करें; YAML ↔ JSON बदलें।"],
+bn:[null,"SQL ফরম্যাট/ছোট করুন; YAML ↔ JSON রূপান্তর।"],
+ur:[null,"SQL فارمیٹ/مختصر کریں؛ YAML ↔ JSON تبدیلی۔"],
+es:[null,"Formatea o minimiza SQL; convierte YAML ↔ JSON."],
+fr:[null,"Formatez ou minifiez SQL ; convertissez YAML ↔ JSON."],
+de:[null,"SQL formatieren/minifizieren; YAML ↔ JSON konvertieren."],
+pt:[null,"Formate ou minifique SQL; converta YAML ↔ JSON."],
+ar:[null,"نسّق أو صغّر SQL؛ حوّل YAML ↔ JSON."],
+id:[null,"Format atau perkecil SQL; konversi YAML ↔ JSON."],
+ja:[null,"SQLの整形・圧縮、YAML ↔ JSON変換。"],
+zh:[null,"格式化或压缩 SQL；YAML ↔ JSON 转换。"]},
+"markdown-editor":{
+hi:[null,"Markdown लिखें, लाइव प्रीव्यू देखें, साफ HTML पेज निर्यात करें।"],
+bn:[null,"Markdown লিখুন, লাইভ প্রিভিউ দেখুন, পরিষ্কার HTML পৃষ্ঠা রপ্তানি করুন।"],
+ur:[null,"Markdown لکھیں، لائیو پری ویو دیکھیں، صاف HTML صفحہ برآمد کریں۔"],
+es:[null,"Escribe Markdown con vista previa y exporta una página HTML limpia."],
+fr:[null,"Écrivez en Markdown avec aperçu en direct et exportez une page HTML."],
+de:[null,"Markdown mit Live-Vorschau schreiben und saubere HTML-Seite exportieren."],
+pt:[null,"Escreva Markdown com prévia ao vivo e exporte uma página HTML limpa."],
+ar:[null,"اكتب Markdown مع معاينة مباشرة وصدّر صفحة HTML نظيفة."],
+id:[null,"Tulis Markdown dengan pratinjau langsung dan ekspor halaman HTML bersih."],
+ja:[null,"Markdownをライブプレビューで書き、HTMLページを書き出し。"],
+zh:[null,"编写 Markdown 并实时预览，导出干净的 HTML 页面。"]},
+"word-counter":{
+hi:[null,"शब्द, अक्षर, वाक्य, पढ़ने का समय और केस रूपांतरण।"],
+bn:[null,"শব্দ, অক্ষর, বাক্য, পড়ার সময় ও কেস রূপান্তর।"],
+ur:[null,"الفاظ، حروف، جملے، مطالعے کا وقت اور کیس تبدیلی۔"],
+es:[null,"Palabras, caracteres, frases, tiempo de lectura y cambio de mayúsculas."],
+fr:[null,"Mots, caractères, phrases, temps de lecture et casse."],
+de:[null,"Wörter, Zeichen, Sätze, Lesezeit und Groß-/Kleinschreibung."],
+pt:[null,"Palavras, caracteres, frases, tempo de leitura e caixa do texto."],
+ar:[null,"الكلمات والحروف والجمل ووقت القراءة وتحويل حالة الأحرف."],
+id:[null,"Kata, karakter, kalimat, waktu baca, dan ubah huruf besar/kecil."],
+ja:[null,"単語数、文字数、文数、読了時間、大文字小文字変換。"],
+zh:[null,"词数、字符、句子、阅读时间和大小写转换。"]},
+"text-cleaner":{
+hi:[null,"पंक्तियां डिडुप/क्रम, खाली जगह ठीक, केस सुधार, URL स्लग।"],
+bn:[null,"লাইন ডিডুপ/সাজানো, ফাঁক ঠিক, কেস সংশোধন, URL স্লাগ।"],
+ur:[null,"سطریں ڈیڈپ/ترتیب، خالی جگہ درست، کیس اصلاح، URL سلگ۔"],
+es:[null,"Deduplica u ordena líneas, ajusta espacios y mayúsculas, crea slugs."],
+fr:[null,"Dédupliquez ou triez les lignes, espaces, casse et slugs URL."],
+de:[null,"Zeilen deduplizieren/sortieren, Leerzeichen, Schreibweise, URL-Slugs."],
+pt:[null,"Deduplique ou ordene linhas, espaços, caixa e slugs de URL."],
+ar:[null,"إزالة تكرار الأسطر أو ترتيبها، المسافات، حالة الأحرف، وروابط URL."],
+id:[null,"Hapus duplikat/urutkan baris, spasi, huruf, dan slug URL."],
+ja:[null,"行の重複削除・並べ替え、空白、ケース、URLスラッグ。"],
+zh:[null,"行去重/排序、空格、大小写和 URL 别名。"]},
+"invoice-generator":{
+hi:[null,"आइटम और कर सहित साफ इनवॉइस, रसीद या कोट PDF बनाएं।"],
+bn:[null,"আইটেম ও করসহ পরিষ্কার ইনভয়েস, রসিদ বা কোট PDF তৈরি করুন।"],
+ur:[null,"آئٹمز اور ٹیکس سمیت صاف انوائس، رسید یا کوٹ PDF بنائیں۔"],
+es:[null,"Crea una factura, recibo o presupuesto PDF con artículos e impuestos."],
+fr:[null,"Créez une facture, un reçu ou un devis PDF avec articles et taxes."],
+de:[null,"Rechnung, Beleg oder Angebot als PDF mit Positionen und Steuer."],
+pt:[null,"Crie fatura, recibo ou orçamento em PDF com itens e impostos."],
+ar:[null,"أنشئ فاتورة أو إيصالًا أو عرض سعر PDF مع البنود والضريبة."],
+id:[null,"Buat invoice, kwitansi, atau penawaran PDF dengan item dan pajak."],
+ja:[null,"項目と税金入りの請求書・領収書・見積書PDFを作成。"],
+zh:[null,"制作带项目和税额的发票、收据或报价 PDF。"]},
+"gradient-maker":{
+hi:[null,"रंग ग्रेडिएंट डिज़ाइन करें, PNG और तैयार CSS निर्यात करें।"],
+bn:[null,"রঙের গ্রেডিয়েন্ট ডিজাইন করে PNG ও তৈরি CSS রপ্তানি করুন।"],
+ur:[null,"رنگ گریڈینٹ ڈیزائن کریں، PNG اور تیار CSS برآمد کریں۔"],
+es:[null,"Diseña un degradado y exporta PNG y CSS listo para usar."],
+fr:[null,"Créez un dégradé et exportez PNG et CSS prêt à l'emploi."],
+de:[null,"Farbverlauf gestalten und PNG plus fertiges CSS exportieren."],
+pt:[null,"Desenhe um gradiente e exporte PNG e CSS pronto."],
+ar:[null,"صمم تدرجًا لونيًا وصدّر PNG وCSS جاهزًا."],
+id:[null,"Desain gradien warna dan ekspor PNG serta CSS siap pakai."],
+ja:[null,"カラーグラデーションを作成し、PNGとCSSを書き出し。"],
+zh:[null,"设计颜色渐变并导出 PNG 和现成 CSS。"]},
+"colour-palette":{
+hi:[null,"एक आधार रंग से शेड, टिंट और पूरक रंग।"],
+bn:[null,"একটি মূল রঙ থেকে শেড, টিন্ট ও পরিপূরক রঙ।"],
+ur:[null,"ایک بنیادی رنگ سے شیڈز، ٹنٹس اور تکمیلی رنگ۔"],
+es:[null,"Tonos, tintes y colores complementarios desde un color base."],
+fr:[null,"Nuances, teintes et couleurs complémentaires depuis une couleur de base."],
+de:[null,"Schattierungen, Tönungen und Komplementärfarben aus einer Basisfarbe."],
+pt:[null,"Tons, matizes e cores complementares a partir de uma cor base."],
+ar:[null,"درجات وتدرجات وألوان مكملة من لون أساسي واحد."],
+id:[null,"Bayangan, tint, dan warna pelengkap dari satu warna dasar."],
+ja:[null,"1つの基本色からシェード、ティント、補色を作成。"],
+zh:[null,"从一个基础色生成深浅色和互补色。"]},
+"unit-converter":{
+hi:[null,"लंबाई, वजन, तापमान, क्षेत्रफल, गति और डेटा आकार।"],
+bn:[null,"দৈর্ঘ্য, ওজন, তাপমাত্রা, ক্ষেত্রফল, গতি ও ডেটার আকার।"],
+ur:[null,"لمبائی، وزن، درجہ حرارت، رقبہ، رفتار اور ڈیٹا سائز۔"],
+es:[null,"Longitud, peso, temperatura, área, velocidad y tamaño de datos."],
+fr:[null,"Longueur, poids, température, surface, vitesse et taille de données."],
+de:[null,"Länge, Gewicht, Temperatur, Fläche, Geschwindigkeit und Datenmenge."],
+pt:[null,"Comprimento, peso, temperatura, área, velocidade e tamanho de dados."],
+ar:[null,"الطول والوزن والحرارة والمساحة والسرعة وحجم البيانات."],
+id:[null,"Panjang, berat, suhu, luas, kecepatan, dan ukuran data."],
+ja:[null,"長さ、重さ、温度、面積、速度、データサイズ。"],
+zh:[null,"长度、重量、温度、面积、速度和数据大小。"]},
+"aspect-ratio":{
+hi:[null,"अनुपात खोजें और बिना खिंचाव चौड़ाई/ऊंचाई बदलें।"],
+bn:[null,"অনুপাত খুঁজুন ও বিকৃতি ছাড়া প্রস্থ/উচ্চতা বদলান।"],
+ur:[null,"تناسب تلاش کریں اور کھنچاؤ کے بغیر چوڑائی/اونچائی بدلیں۔"],
+es:[null,"Encuentra la proporción y escala ancho/alto sin estirar."],
+fr:[null,"Trouvez le ratio et redimensionnez sans déformation."],
+de:[null,"Verhältnis finden und Breite/Höhe ohne Verzerrung skalieren."],
+pt:[null,"Encontre a proporção e ajuste largura/altura sem esticar."],
+ar:[null,"اعثر على النسبة وغيّر العرض/الارتفاع دون تمديد."],
+id:[null,"Temukan rasio dan ubah lebar/tinggi tanpa meregang."],
+ja:[null,"比率を求め、伸ばさずに幅・高さを調整。"],
+zh:[null,"计算宽高比并无拉伸地缩放宽高。"]},
+"everyday-calculators":{
+hi:[null,"प्रतिशत, चक्रवृद्धि वृद्धि, ऋण EMI और तारीख अंतर।"],
+bn:[null,"শতাংশ, চক্রবৃদ্ধি, ঋণ EMI ও তারিখের পার্থক্য।"],
+ur:[null,"فیصد، مرکب اضافہ، قرض EMI اور تاریخ کا فرق۔"],
+es:[null,"Porcentajes, interés compuesto, cuota de préstamo y diferencia de fechas."],
+fr:[null,"Pourcentages, intérêts composés, mensualité de prêt et écart de dates."],
+de:[null,"Prozent, Zinseszins, Kreditrate und Datumsdifferenz."],
+pt:[null,"Porcentagem, juros compostos, parcela de empréstimo e diferença de datas."],
+ar:[null,"النسبة المئوية والنمو المركب وقسط القرض وفرق التواريخ."],
+id:[null,"Persen, pertumbuhan majemuk, cicilan pinjaman, dan selisih tanggal."],
+ja:[null,"パーセント、複利、ローン返済額、日付の差。"],
+zh:[null,"百分比、复利增长、贷款月供和日期差。"]},
+"password-generator":{
+hi:[null,"आपके डिवाइस पर बने मजबूत यादृच्छिक पासवर्ड, कहीं भेजे नहीं जाते।"],
+bn:[null,"আপনার ডিভাইসে তৈরি শক্তিশালী র‍্যান্ডম পাসওয়ার্ড, কোথাও পাঠানো হয় না।"],
+ur:[null,"آپ کے آلے پر بنے مضبوط بے ترتیب پاس ورڈ، کہیں بھیجے نہیں جاتے۔"],
+es:[null,"Contraseñas aleatorias seguras creadas en tu dispositivo, nunca enviadas."],
+fr:[null,"Mots de passe aléatoires forts créés sur votre appareil, jamais envoyés."],
+de:[null,"Starke Zufallspasswörter auf Ihrem Gerät, niemals gesendet."],
+pt:[null,"Senhas aleatórias fortes criadas no seu aparelho, nunca enviadas."],
+ar:[null,"كلمات مرور عشوائية قوية تُنشأ على جهازك ولا تُرسل أبدًا."],
+id:[null,"Kata sandi acak kuat dibuat di perangkatmu, tidak pernah dikirim."],
+ja:[null,"端末上で生成する強力なランダムパスワード。送信されません。"],
+zh:[null,"在您的设备上生成强随机密码，绝不发送。"]},
+"text-hash":{
+hi:[null,"SHA-1/256/384/512 फ़िंगरप्रिंट और HMAC किसी भी टेक्स्ट के लिए।"],
+bn:[null,"যেকোনো টেক্সটের SHA-1/256/384/512 ফিঙ্গারপ্রিন্ট ও HMAC।"],
+ur:[null,"کسی بھی متن کے SHA-1/256/384/512 فنگر پرنٹ اور HMAC۔"],
+es:[null,"Huellas SHA-1/256/384/512 y HMAC de cualquier texto."],
+fr:[null,"Empreintes SHA-1/256/384/512 et HMAC de tout texte."],
+de:[null,"SHA-1/256/384/512-Fingerabdrücke und HMAC für jeden Text."],
+pt:[null,"Impressões SHA-1/256/384/512 e HMAC de qualquer texto."],
+ar:[null,"بصمات SHA-1/256/384/512 وHMAC لأي نص."],
+id:[null,"Sidik jari SHA-1/256/384/512 dan HMAC untuk teks apa pun."],
+ja:[null,"任意テキストのSHA-1/256/384/512とHMAC。"],
+zh:[null,"任意文本的 SHA-1/256/384/512 指纹和 HMAC。"]},
+"file-inspector":{
+hi:[null,"किसी फ़ाइल का प्रकार, आकार, मैजिक बाइट, SHA-256, आयाम या पेज संख्या।"],
+bn:[null,"যেকোনো ফাইলের ধরন, আকার, ম্যাজিক বাইট, SHA-256, মাপ বা পৃষ্ঠা সংখ্যা।"],
+ur:[null,"کسی فائل کی قسم، سائز، میجک بائٹس، SHA-256، ابعاد یا صفحات۔"],
+es:[null,"Tipo, tamaño, bytes mágicos, SHA-256, dimensiones o páginas de un archivo."],
+fr:[null,"Type, taille, octets magiques, SHA-256, dimensions ou pages d'un fichier."],
+de:[null,"Typ, Größe, Magic Bytes, SHA-256, Maße oder Seitenzahl einer Datei."],
+pt:[null,"Tipo, tamanho, bytes mágicos, SHA-256, dimensões ou páginas de um arquivo."],
+ar:[null,"نوع أي ملف وحجمه وبايتاته السحرية وSHA-256 وأبعاده أو عدد صفحاته."],
+id:[null,"Jenis, ukuran, magic bytes, SHA-256, dimensi, atau jumlah halaman file."],
+ja:[null,"ファイルの種類、サイズ、マジックバイト、SHA-256、寸法、ページ数。"],
+zh:[null,"任意文件的类型、大小、魔数、SHA-256、尺寸或页数。"]},
+"batch-rename":{
+hi:[null,"पैटर्न से कई फ़ाइलों के नाम बदलें और ZIP डाउनलोड करें।"],
+bn:[null,"প্যাটার্ন দিয়ে অনেক ফাইলের নাম বদলে ZIP ডাউনলোড করুন।"],
+ur:[null,"پیٹرن سے کئی فائلوں کے نام بدلیں اور ZIP ڈاؤن لوڈ کریں۔"],
+es:[null,"Renombra muchos archivos con un patrón y descarga un ZIP."],
+fr:[null,"Renommez de nombreux fichiers avec un motif et téléchargez un ZIP."],
+de:[null,"Viele Dateien mit Muster umbenennen und als ZIP herunterladen."],
+pt:[null,"Renomeie muitos arquivos com um padrão e baixe um ZIP."],
+ar:[null,"أعد تسمية ملفات كثيرة بنمط ونزّلها ZIP."],
+id:[null,"Ganti nama banyak file dengan pola dan unduh sebagai ZIP."],
+ja:[null,"パターンで多数のファイルを一括リネームしZIPでダウンロード。"],
+zh:[null,"用模式批量重命名文件并下载 ZIP。"]},
+"video-frame":{
+hi:[null,"चुने सेकंड पर वीडियो का स्थिर फ्रेम सेव करें।"],
+bn:[null,"পছন্দের সেকেন্ডে ভিডিওর স্থির ফ্রেম সেভ করুন।"],
+ur:[null,"منتخب سیکنڈ پر ویڈیو کا ساکت فریم محفوظ کریں۔"],
+es:[null,"Guarda un fotograma del vídeo en el segundo que elijas."],
+fr:[null,"Enregistrez une image fixe de la vidéo à la seconde choisie."],
+de:[null,"Standbild aus einem Video an der gewählten Sekunde speichern."],
+pt:[null,"Salve um quadro do vídeo no segundo escolhido."],
+ar:[null,"احفظ إطارًا ثابتًا من الفيديو عند الثانية التي تختارها."],
+id:[null,"Simpan frame video pada detik yang kamu pilih."],
+ja:[null,"選んだ秒の動画フレームを静止画として保存。"],
+zh:[null,"保存视频在所选秒数的静止帧。"]},
+"audio-trimmer":{
+hi:[null,"दो सेकंड के बीच ऑडियो क्लिप काटें और WAV सेव करें।"],
+bn:[null,"দুই সেকেন্ডের মধ্যে অডিও ক্লিপ কেটে WAV সেভ করুন।"],
+ur:[null,"دو سیکنڈ کے درمیان آڈیو کلپ کاٹیں اور WAV محفوظ کریں۔"],
+es:[null,"Recorta un clip de audio entre dos segundos y guárdalo como WAV."],
+fr:[null,"Découpez un clip audio entre deux secondes et enregistrez en WAV."],
+de:[null,"Audioclip zwischen zwei Sekunden schneiden und als WAV speichern."],
+pt:[null,"Corte um clipe de áudio entre dois segundos e salve como WAV."],
+ar:[null,"اقطع مقطعًا صوتيًا بين ثانيتين واحفظه WAV."],
+id:[null,"Potong klip audio di antara dua detik dan simpan sebagai WAV."],
+ja:[null,"2つの秒の間で音声を切り取り、WAVで保存。"],
+zh:[null,"在两个秒数之间剪切音频并保存为 WAV。"]},
+"pdf-stamp":{
+hi:["PDF में इमेज / स्टैम्प जोड़ें","चुने PDF पेजों पर लोगो, स्टैम्प इमेज या टेक्स्ट स्टैम्प लगाएं।"],
+bn:["PDF-এ ছবি / স্ট্যাম্প যোগ করুন","নির্বাচিত PDF পৃষ্ঠায় লোগো, স্ট্যাম্প ছবি বা টেক্সট স্ট্যাম্প বসান।"],
+ur:["PDF میں تصویر / اسٹیمپ شامل کریں","منتخب PDF صفحات پر لوگو، اسٹیمپ تصویر یا متن اسٹیمپ لگائیں۔"],
+es:["Añadir imagen / sello a PDF","Coloca un logo, imagen de sello o texto en las páginas elegidas."],
+fr:["Ajouter image / tampon au PDF","Placez un logo, une image tampon ou un texte sur les pages choisies."],
+de:["Bild / Stempel in PDF einfügen","Logo, Stempelbild oder Textstempel auf gewählte Seiten setzen."],
+pt:["Adicionar imagem / carimbo ao PDF","Coloque logo, imagem de carimbo ou texto nas páginas escolhidas."],
+ar:["إضافة صورة / ختم إلى PDF","ضع شعارًا أو صورة ختم أو نصًا على الصفحات المختارة."],
+id:["Tambah gambar / stempel ke PDF","Letakkan logo, gambar stempel, atau teks pada halaman pilihan."],
+ja:["PDFに画像／スタンプ追加","選んだページにロゴ、スタンプ画像、文字スタンプを配置。"],
+zh:["向 PDF 添加图片/印章","在所选页面放置标志、印章图片或文字印章。"]},
+"pdf-crop-resize":{
+hi:["PDF पेज क्रॉप / रीसाइज़","पेज मार्जिन काटें या हर पेज A4 / Letter आकार करें।"],
+bn:["PDF পৃষ্ঠা ক্রপ / রিসাইজ","পৃষ্ঠার মার্জিন কাটুন বা প্রতিটি পৃষ্ঠা A4 / Letter করুন।"],
+ur:["PDF صفحات کراپ / سائز","صفحہ مارجن کاٹیں یا ہر صفحہ A4 / Letter کریں۔"],
+es:["Recortar / redimensionar páginas PDF","Recorta márgenes o ajusta cada página a A4 / Carta."],
+fr:["Recadrer / redimensionner les pages PDF","Recadrez les marges ou mettez chaque page en A4 / Lettre."],
+de:["PDF-Seiten zuschneiden / Größe ändern","Ränder trimmen oder jede Seite auf A4 / Letter bringen."],
+pt:["Cortar / redimensionar páginas PDF","Corte margens ou ajuste cada página para A4 / Carta."],
+ar:["قص / تغيير حجم صفحات PDF","قص الهوامش أو اجعل كل صفحة A4 / Letter."],
+id:["Potong / ubah ukuran halaman PDF","Potong margin atau jadikan tiap halaman A4 / Letter."],
+ja:["PDFページの切り抜き／サイズ変更","余白を切り取るか、全ページをA4／レターに。"],
+zh:["裁剪/调整 PDF 页面","裁剪页边距或将每页调整为 A4/Letter。"]},
+"image-privacy":{
+hi:["इमेज ब्लर / पिक्सेलेट","साझा करने से पहले चेहरे, नंबर प्लेट या विवरण ब्लर से छिपाएं।"],
+bn:["ছবি ব্লার / পিক্সেলেট","শেয়ারের আগে মুখ, নম্বর প্লেট বা বিবরণ ব্লারে লুকান।"],
+ur:["تصویر بلر / پکسلٹ","اشتراک سے پہلے چہرے، نمبر پلیٹ یا تفصیلات بلر سے چھپائیں۔"],
+es:["Desenfocar / pixelar imagen","Oculta caras, matrículas o detalles antes de compartir."],
+fr:["Flouter / pixelliser une image","Masquez visages, plaques ou détails avant de partager."],
+de:["Bild weichzeichnen / verpixeln","Gesichter, Kennzeichen oder Details vor dem Teilen verbergen."],
+pt:["Desfocar / pixelizar imagem","Oculte rostos, placas ou detalhes antes de compartilhar."],
+ar:["تمويه / بكسل صورة","أخفِ الوجوه أو اللوحات أو التفاصيل قبل المشاركة."],
+id:["Blur / pikselasi gambar","Sembunyikan wajah, plat nomor, atau detail sebelum berbagi."],
+ja:["画像ぼかし／モザイク","共有前に顔、ナンバー、詳細を隠す。"],
+zh:["图片模糊/像素化","分享前隐藏面孔、车牌或细节。"]},
+"gif-maker":{
+hi:["GIF मेकर","कई इमेज को लूपिंग एनिमेटेड GIF बनाएं।"],
+bn:["GIF মেকার","অনেক ছবিকে লুপিং অ্যানিমেটেড GIF করুন।"],
+ur:["GIF میکر","کئی تصاویر کو لوپنگ اینیمیٹڈ GIF بنائیں۔"],
+es:["Creador de GIF","Convierte varias imágenes en un GIF animado en bucle."],
+fr:["Créateur de GIF","Transformez plusieurs images en GIF animé en boucle."],
+de:["GIF-Ersteller","Mehrere Bilder zu einem animierten Loop-GIF machen."],
+pt:["Criador de GIF","Transforme várias imagens em um GIF animado em loop."],
+ar:["صانع GIF","حوّل صورًا عدة إلى GIF متحرك متكرر."],
+id:["Pembuat GIF","Ubah beberapa gambar menjadi GIF animasi berulang."],
+ja:["GIFメーカー","複数の画像をループアニメーションGIFに。"],
+zh:["GIF 制作","将多张图片做成循环动画 GIF。"]},
+"audio-inspector":{
+hi:["ऑडियो इंस्पेक्टर और WAV निर्यात","अवधि, चैनल, सैंपल रेट, वेवफॉर्म इमेज और WAV कॉपी।"],
+bn:["অডিও ইন্সপেক্টর ও WAV রপ্তানি","সময়কাল, চ্যানেল, স্যাম্পল রেট, ওয়েভফর্ম ছবি ও WAV কপি।"],
+ur:["آڈیو انسپکٹر اور WAV برآمد","دورانیہ، چینلز، سیمپل ریٹ، ویوفارم تصویر اور WAV نقل۔"],
+es:["Inspector de audio y exportar WAV","Duración, canales, frecuencia, forma de onda y copia WAV."],
+fr:["Inspecteur audio et export WAV","Durée, canaux, fréquence, forme d'onde et copie WAV."],
+de:["Audio-Inspektor & WAV-Export","Dauer, Kanäle, Abtastrate, Wellenform und WAV-Kopie."],
+pt:["Inspetor de áudio e exportar WAV","Duração, canais, taxa de amostragem, forma de onda e cópia WAV."],
+ar:["فاحص الصوت وتصدير WAV","المدة والقنوات ومعدل العينة وصورة الموجة ونسخة WAV."],
+id:["Inspektur audio & ekspor WAV","Durasi, kanal, sample rate, gambar gelombang, dan salinan WAV."],
+ja:["音声検査とWAV書き出し","長さ、チャンネル、サンプルレート、波形、WAVコピー。"],
+zh:["音频检查与 WAV 导出","时长、声道、采样率、波形图和 WAV 副本。"]},
+"data-analyzer":{
+hi:["CSV विश्लेषक और क्लीनर","आंकड़े, गायब मान, डुप्लिकेट पंक्तियां, कॉलम विभाजक और चार्ट।"],
+bn:["CSV বিশ্লেষক ও ক্লিনার","পরিসংখ্যান, অনুপস্থিত মান, ডুপ্লিকেট সারি, কলাম বিভাজক ও চার্ট।"],
+ur:["CSV تجزیہ کار اور کلینر","اعداد، غائب اقدار، نقل قطاریں، کالم تقسیم اور چارٹ۔"],
+es:["Analizador y limpiador CSV","Estadísticas, valores faltantes, duplicados, divisor y gráficos."],
+fr:["Analyseur et nettoyeur CSV","Statistiques, valeurs manquantes, doublons, séparateur et graphiques."],
+de:["CSV-Analysator & Bereiniger","Statistik, fehlende Werte, Duplikate, Spaltentrenner und Diagramme."],
+pt:["Analisador e limpador CSV","Estatísticas, valores faltantes, duplicados, divisor e gráficos."],
+ar:["محلل ومنظف CSV","إحصاءات وقيم مفقودة وصفوف مكررة وفاصل أعمدة ورسوم."],
+id:["Penganalisis & pembersih CSV","Statistik, nilai hilang, baris duplikat, pemisah kolom, dan grafik."],
+ja:["CSV分析・整理","統計、欠損値、重複行、列分割、グラフ。"],
+zh:["CSV 分析与清理","统计、缺失值、重复行、列拆分和图表。"]},
+"regex-patterns":{
+hi:["Regex पैटर्न लाइब्रेरी","ईमेल, URL, फोन, तारीख, IP, hex रंग आदि के तैयार पैटर्न।"],
+bn:["Regex প্যাটার্ন লাইব্রেরি","ইমেল, URL, ফোন, তারিখ, IP, hex রঙের তৈরি প্যাটার্ন।"],
+ur:["Regex پیٹرن لائبریری","ای میل، URL، فون، تاریخ، IP، hex رنگ کے تیار پیٹرن۔"],
+es:["Biblioteca de patrones regex","Patrones listos para email, URL, teléfono, fecha, IP y color hex."],
+fr:["Bibliothèque de motifs regex","Motifs prêts pour email, URL, téléphone, date, IP et couleur hex."],
+de:["Regex-Musterbibliothek","Fertige Muster für E-Mail, URL, Telefon, Datum, IP und Hex-Farbe."],
+pt:["Biblioteca de padrões regex","Padrões prontos para email, URL, telefone, data, IP e cor hex."],
+ar:["مكتبة أنماط Regex","أنماط جاهزة للبريد وURL والهاتف والتاريخ وIP ولون hex."],
+id:["Pustaka pola regex","Pola siap pakai untuk email, URL, telepon, tanggal, IP, warna hex."],
+ja:["正規表現パターン集","メール、URL、電話、日付、IP、hex色の定番パターン。"],
+zh:["正则模式库","邮箱、URL、电话、日期、IP、十六进制颜色的现成模式。"]},
+"nano-id":{
+hi:["Nano ID जनरेटर","आपकी लंबाई और वर्णमाला के छोटे URL-सुरक्षित ID।"],
+bn:["Nano ID জেনারেটর","আপনার দৈর্ঘ্য ও বর্ণমালায় ছোট URL-নিরাপদ ID।"],
+ur:["Nano ID جنریٹر","آپ کی لمبائی اور حروف کے چھوٹے URL محفوظ ID۔"],
+es:["Generador Nano ID","ID cortos seguros para URL con tu longitud y alfabeto."],
+fr:["Générateur Nano ID","ID courts sûrs pour URL, longueur et alphabet au choix."],
+de:["Nano-ID-Generator","Kurze URL-sichere IDs mit Ihrer Länge und Ihrem Alphabet."],
+pt:["Gerador Nano ID","IDs curtos seguros para URL com seu comprimento e alfabeto."],
+ar:["مولد Nano ID","معرفات قصيرة آمنة للروابط بطولك وأبجديتك."],
+id:["Generator Nano ID","ID pendek aman URL dengan panjang dan alfabet pilihanmu."],
+ja:["Nano ID生成","長さと文字種を選べる短いURL安全ID。"],
+zh:["Nano ID 生成","按您的长度和字符集生成短的 URL 安全 ID。"]},
+"css-design":{
+hi:["CSS डिज़ाइन टूल","Box-shadow, border-radius और टाइपोग्राफी स्केल CSS।"],
+bn:["CSS ডিজাইন টুল","Box-shadow, border-radius ও টাইপোগ্রাফি স্কেল CSS।"],
+ur:["CSS ڈیزائن ٹولز","Box-shadow، border-radius اور ٹائپوگرافی اسکیل CSS۔"],
+es:["Herramientas de diseño CSS","CSS de sombra, radio de borde y escala tipográfica listo para pegar."],
+fr:["Outils de design CSS","CSS ombre, rayon de bordure et échelle typographique à copier."],
+de:["CSS-Design-Tools","Box-Shadow, Border-Radius und Typografie-Skala als CSS."],
+pt:["Ferramentas de design CSS","CSS de sombra, raio de borda e escala tipográfica pronto."],
+ar:["أدوات تصميم CSS","CSS للظل ونصف قطر الحدود ومقياس الخط جاهز للصق."],
+id:["Alat desain CSS","CSS bayangan, radius sudut, dan skala tipografi siap tempel."],
+ja:["CSSデザインツール","box-shadow、border-radius、タイポグラフィのCSS。"],
+zh:["CSS 设计工具","可直接粘贴的阴影、圆角和字体比例 CSS。"]},
+"svg-tools":{
+hi:["SVG टूल","SVG को PNG बनाएं, SVG कोड छोटा करें या आकार देखें।"],
+bn:["SVG টুল","SVG-কে PNG করুন, SVG কোড ছোট করুন বা আকার দেখুন।"],
+ur:["SVG ٹولز","SVG کو PNG بنائیں، SVG کوڈ مختصر کریں یا سائز دیکھیں۔"],
+es:["Herramientas SVG","Convierte SVG a PNG, minimiza el código o revisa su tamaño."],
+fr:["Outils SVG","Convertissez SVG en PNG, minifiez le code ou vérifiez la taille."],
+de:["SVG-Tools","SVG zu PNG, SVG-Code minifizieren oder Größe prüfen."],
+pt:["Ferramentas SVG","Converta SVG para PNG, minifique o código ou veja o tamanho."],
+ar:["أدوات SVG","حوّل SVG إلى PNG، صغّر الكود أو افحص الحجم."],
+id:["Alat SVG","Konversi SVG ke PNG, perkecil kode SVG, atau periksa ukurannya."],
+ja:["SVGツール","SVGをPNGに変換、コード圧縮、サイズ確認。"],
+zh:["SVG 工具","将 SVG 转为 PNG、压缩 SVG 代码或查看大小。"]},
+"social-caption":{
+hi:["कैप्शन, हैशटैग और कैरेक्टर टूल","कीवर्ड से कैप्शन विचार, हैशटैग और प्लेटफ़ॉर्म कैरेक्टर सीमा।"],
+bn:["ক্যাপশন, হ্যাশট্যাগ ও ক্যারেক্টার টুল","কীওয়ার্ড থেকে ক্যাপশন ধারণা, হ্যাশট্যাগ ও প্ল্যাটফর্ম সীমা।"],
+ur:["کیپشن، ہیش ٹیگ اور کریکٹر ٹولز","کلیدی الفاظ سے کیپشن خیالات، ہیش ٹیگ اور پلیٹ فارم حد۔"],
+es:["Caption, hashtags y caracteres","Ideas de texto, hashtags y límites de caracteres por plataforma."],
+fr:["Légende, hashtags et caractères","Idées de légende, hashtags et limites de caractères par plateforme."],
+de:["Caption, Hashtags & Zeichen","Caption-Ideen, Hashtags und Zeichenlimits der Plattformen."],
+pt:["Legenda, hashtags e caracteres","Ideias de legenda, hashtags e limites de caracteres por plataforma."],
+ar:["التعليق والهاشتاغ والأحرف","أفكار تعليق وهاشتاغات وحدود أحرف المنصات."],
+id:["Caption, hashtag & karakter","Ide caption, hashtag, dan batas karakter platform."],
+ja:["キャプション・ハッシュタグ・文字数","キーワードから文案、ハッシュタグ、各SNSの文字数制限。"],
+zh:["文案、话题标签与字符","根据关键词生成文案、话题标签和平台字符限制。"]},
+"scientific-calculator":{
+hi:["वैज्ञानिक कैलकुलेटर","त्रिकोणमिति, लॉग, घात, मूल, फैक्टोरियल और स्थिरांक।"],
+bn:["বৈজ্ঞানিক ক্যালকুলেটর","ত্রিকোণমিতি, লগ, ঘাত, মূল, ফ্যাক্টোরিয়াল ও ধ্রুবক।"],
+ur:["سائنسی کیلکولیٹر","ٹرگنومیٹری، لاگ، طاقت، جذر، فیکٹوریل اور مستقلات۔"],
+es:["Calculadora científica","Trigonometría, logaritmos, potencias, raíces, factoriales y constantes."],
+fr:["Calculatrice scientifique","Trigonométrie, logarithmes, puissances, racines, factorielles, constantes."],
+de:["Wissenschaftlicher Rechner","Trigonometrie, Logarithmen, Potenzen, Wurzeln, Fakultäten, Konstanten."],
+pt:["Calculadora científica","Trigonometria, logaritmos, potências, raízes, fatoriais e constantes."],
+ar:["آلة حاسبة علمية","مثلثات ولوغاريتمات وقوى وجذور ومضروب وثوابت."],
+id:["Kalkulator ilmiah","Trigonometri, log, pangkat, akar, faktorial, dan konstanta."],
+ja:["関数電卓","三角関数、対数、累乗、平方根、階乗、定数。"],
+zh:["科学计算器","三角函数、对数、幂、根、阶乘和常数。"]},
+"business-calculators":{
+hi:["व्यावसायिक कैलकुलेटर","लाभ मार्जिन, मार्कअप, छूट, VAT/GST और ब्रेक-ईवन।"],
+bn:["ব্যবসায়িক ক্যালকুলেটর","লাভের মার্জিন, মার্কআপ, ছাড়, VAT/GST ও ব্রেক-ইভেন।"],
+ur:["کاروباری کیلکولیٹر","منافع مارجن، مارک اپ، رعایت، VAT/GST اور بریک ایون۔"],
+es:["Calculadoras de negocio","Margen, recargo, descuento, IVA/GST y punto de equilibrio."],
+fr:["Calculatrices business","Marge, majoration, remise, TVA/GST et seuil de rentabilité."],
+de:["Business-Rechner","Gewinnmarge, Aufschlag, Rabatt, MwSt./GST und Break-even."],
+pt:["Calculadoras de negócios","Margem de lucro, markup, desconto, IVA/GST e ponto de equilíbrio."],
+ar:["حاسبات الأعمال","هامش الربح والزيادة والخصم وVAT/GST ونقطة التعادل."],
+id:["Kalkulator bisnis","Margin laba, markup, diskon, VAT/GST, dan impas."],
+ja:["ビジネス計算機","利益率、値上げ率、割引、VAT/GST、損益分岐点。"],
+zh:["商业计算器","利润率、加价、折扣、增值税/GST 和盈亏平衡。"]},
+"password-strength":{
+hi:["पासवर्ड मजबूती और पासफ़्रेज़","मजबूती जांचें और यादगार पासफ़्रेज़ बनाएं।"],
+bn:["পাসওয়ার্ড শক্তি ও পাসফ্রেজ","শক্তি যাচাই করুন ও মনে রাখার মতো পাসফ্রেজ তৈরি করুন।"],
+ur:["پاس ورڈ مضبوطی اور پاس فریز","مضبوطی جانچیں اور یادگار پاس فریز بنائیں۔"],
+es:["Fortaleza de contraseña y frases","Comprueba la fortaleza y genera frases memorables."],
+fr:["Force du mot de passe et phrases","Vérifiez la force et générez des phrases mémorables."],
+de:["Passwortstärke & Passphrasen","Stärke prüfen und merkbare Passphrasen erzeugen."],
+pt:["Força da senha e frases-senha","Verifique a força e gere frases memoráveis."],
+ar:["قوة كلمة المرور والعبارات","افحص القوة وأنشئ عبارات سهلة التذكر."],
+id:["Kekuatan kata sandi & frasa","Periksa kekuatan dan buat frasa yang mudah diingat."],
+ja:["パスワード強度とパスフレーズ","強度をチェックし、覚えやすいパスフレーズを生成。"],
+zh:["密码强度与口令短语","检查强度并生成易记的口令短语。"]},
+"pdf-protect":{
+hi:["PDF सुरक्षित / अनलॉक करें","AES-256 पासवर्ड जोड़ें या जाना हुआ पासवर्ड हटाएं।"],
+bn:["PDF সুরক্ষিত / আনলক করুন","AES-256 পাসওয়ার্ড যোগ করুন বা জানা পাসওয়ার্ড সরান।"],
+ur:["PDF محفوظ / ان لاک کریں","AES-256 پاس ورڈ شامل کریں یا معلوم پاس ورڈ ہٹائیں۔"],
+es:["Proteger / desbloquear PDF","Añade contraseña AES-256 o quita una que conozcas."],
+fr:["Protéger / déverrouiller PDF","Ajoutez un mot de passe AES-256 ou retirez celui que vous connaissez."],
+de:["PDF schützen / entsperren","AES-256-Passwort hinzufügen oder bekanntes Passwort entfernen."],
+pt:["Proteger / desbloquear PDF","Adicione senha AES-256 ou remova uma que você conhece."],
+ar:["حماية / فتح PDF","أضف كلمة مرور AES-256 أو أزل كلمة تعرفها."],
+id:["Lindungi / buka kunci PDF","Tambah kata sandi AES-256 atau hapus yang kamu ketahui."],
+ja:["PDF保護／ロック解除","AES-256パスワード追加、または既知のパスワード削除。"],
+zh:["保护/解锁 PDF","添加 AES-256 密码或移除已知密码。"]},
+"file-compare":{
+hi:["दो फ़ाइलों की तुलना","हैश, आकार और टेक्स्ट फ़ाइलों में ठीक कौन सी पंक्तियां अलग हैं।"],
+bn:["দুটি ফাইলের তুলনা","হ্যাশ, আকার ও টেক্সট ফাইলে ঠিক কোন লাইন আলাদা।"],
+ur:["دو فائلوں کا موازنہ","ہیش، سائز اور متن فائلوں میں کون سی سطریں مختلف ہیں۔"],
+es:["Comparar dos archivos","Hashes, tamaños y qué líneas difieren en archivos de texto."],
+fr:["Comparer deux fichiers","Hashs, tailles et lignes différentes dans les fichiers texte."],
+de:["Zwei Dateien vergleichen","Hashes, Größen und welche Zeilen sich in Textdateien unterscheiden."],
+pt:["Comparar dois arquivos","Hashes, tamanhos e quais linhas diferem em arquivos de texto."],
+ar:["مقارنة ملفين","الهاش والأحجام وأي الأسطر تختلف في ملفات النص."],
+id:["Bandingkan dua file","Hash, ukuran, dan baris mana yang berbeda pada file teks."],
+ja:["2ファイル比較","ハッシュ、サイズ、テキストの異なる行。"],
+zh:["比较两个文件","哈希、大小，以及文本文件中哪些行不同。"]},
+"ocr-text":{
+hi:["OCR — इमेज और PDF से टेक्स्ट","फोटो, स्क्रीनशॉट या स्कैन PDF को संपादन योग्य टेक्स्ट बनाएं। अंग्रेज़ी, हिंदी और अधिक; कॉपी या TXT/DOCX डाउनलोड।"],
+bn:["OCR — ছবি ও PDF থেকে টেক্সট","ছবি, স্ক্রিনশট বা স্ক্যান PDF-কে সম্পাদনযোগ্য টেক্সট করুন। ইংরেজি, হিন্দি ও আরও; কপি বা TXT/DOCX।"],
+ur:["OCR — تصویر اور PDF سے متن","فوٹو، اسکرین شاٹ یا اسکین PDF کو قابلِ تدوین متن بنائیں۔ انگریزی، ہندی اور مزید؛ کاپی یا TXT/DOCX۔"],
+es:["OCR — imagen y PDF a texto","Convierte foto, captura o PDF escaneado en texto editable. Inglés, hindi y más; copia o descarga TXT/DOCX."],
+fr:["OCR — image et PDF en texte","Transformez photo, capture ou PDF scanné en texte modifiable. Anglais, hindi et plus ; copie ou TXT/DOCX."],
+de:["OCR — Bild & PDF zu Text","Foto, Screenshot oder Scan-PDF in editierbaren Text. Englisch, Hindi und mehr; kopieren oder TXT/DOCX."],
+pt:["OCR — imagem e PDF para texto","Transforme foto, captura ou PDF escaneado em texto editável. Inglês, hindi e mais; copie ou baixe TXT/DOCX."],
+ar:["OCR — صورة وPDF إلى نص","حوّل صورة أو لقطة أو PDF ممسوحًا إلى نص قابل للتحرير. الإنجليزية والهندية وغيرها؛ انسخ أو نزّل TXT/DOCX."],
+id:["OCR — gambar & PDF ke teks","Ubah foto, tangkapan layar, atau PDF pindaian menjadi teks yang bisa diedit. Inggris, Hindi, dan lainnya; salin atau unduh TXT/DOCX."],
+ja:["OCR — 画像・PDFをテキスト化","写真、スクリーンショット、スキャンPDFを編集可能なテキストに。英語、ヒンディー語など。コピーやTXT/DOCX保存。"],
+zh:["OCR — 图片与 PDF 转文字","将照片、截图或扫描 PDF 转为可编辑文字。支持英语、印地语等；复制或下载 TXT/DOCX。"]},
+"pdf-editor":{
+hi:["PDF संपादित करें और फ़ॉर्म भरें","टेक्स्ट, इमेज, आकार, हाइलाइट, ड्रॉइंग और हस्ताक्षर जोड़ें; फ़ॉर्म फ़ील्ड भरें; पेज क्रम बदलें, डुप्लिकेट, घुमाएं या हटाएं।"],
+bn:["PDF সম্পাদনা ও ফর্ম পূরণ","টেক্সট, ছবি, আকার, হাইলাইট, আঁকা ও স্বাক্ষর যোগ করুন; ফর্ম ফিল্ড পূরণ; পৃষ্ঠা সাজান, ডুপ্লিকেট, ঘোরান বা মুছুন।"],
+ur:["PDF تدوین اور فارم بھریں","متن، تصاویر، اشکال، ہائی لائٹ، ڈرائنگ اور دستخط شامل کریں؛ فارم فیلڈز بھریں؛ صفحات ترتیب، نقل، گردش یا حذف۔"],
+es:["Editar PDF y rellenar formularios","Añade texto, imágenes, formas, resaltados, dibujos y firmas; rellena campos; reordena, duplica, gira o borra páginas."],
+fr:["Éditer PDF et remplir les formulaires","Ajoutez texte, images, formes, surlignages, dessins et signatures ; remplissez les champs ; réordonnez, dupliquez, tournez ou supprimez des pages."],
+de:["PDF bearbeiten & Formulare ausfüllen","Text, Bilder, Formen, Markierungen, Zeichnungen und Signaturen; Felder ausfüllen; Seiten ordnen, duplizieren, drehen, löschen."],
+pt:["Editar PDF e preencher formulários","Adicione texto, imagens, formas, destaques, desenhos e assinaturas; preencha campos; reordene, duplique, gire ou exclua páginas."],
+ar:["تحرير PDF وملء النماذج","أضف نصًا وصورًا وأشكالًا وتمييزًا ورسومات وتوقيعات؛ املأ الحقول؛ رتّب الصفحات أو انسخها أو أدرها أو احذفها."],
+id:["Edit PDF & isi formulir","Tambah teks, gambar, bentuk, sorotan, gambar tangan, dan tanda tangan; isi kolom formulir; urutkan, duplikat, putar, atau hapus halaman."],
+ja:["PDF編集・フォーム入力","テキスト、画像、図形、ハイライト、描画、署名を追加。フォーム入力、ページ並べ替え・複製・回転・削除。"],
+zh:["编辑 PDF 并填写表单","添加文字、图片、形状、高亮、绘图和签名；填写表单字段；重排、复制、旋转或删除页面。"]},
+"document-scanner":{
+hi:["दस्तावेज़ स्कैन करें","कैमरा या फोटो से पेज स्कैन करें: कोने सीधे करें, कंट्रास्ट सुधारें, साफ PDF या JPG निर्यात करें।"],
+bn:["নথি স্ক্যান করুন","ক্যামেরা বা ছবি দিয়ে পৃষ্ঠা স্ক্যান: কোণ সোজা করুন, কনট্রাস্ট ঠিক করুন, পরিষ্কার PDF বা JPG রপ্তানি।"],
+ur:["دستاویز اسکین کریں","کیمرہ یا تصاویر سے صفحات اسکین: کونے سیدھے، کنٹراسٹ درست، صاف PDF یا JPG برآمد۔"],
+es:["Escanear documento","Escanea páginas con cámara o fotos: endereza esquinas, mejora contraste, exporta PDF o JPG."],
+fr:["Scanner un document","Scannez avec l'appareil ou des photos : redressez les coins, contraste, export PDF ou JPG."],
+de:["Dokument scannen","Seiten mit Kamera oder Fotos scannen: Ecken begradigen, Kontrast, PDF oder JPG exportieren."],
+pt:["Escanear documento","Digitalize páginas com câmera ou fotos: endireite cantos, contraste, exporte PDF ou JPG."],
+ar:["مسح مستند","امسح الصفحات بالكاميرا أو الصور: قوّم الزوايا، حسّن التباين، صدّر PDF أو JPG."],
+id:["Pindai dokumen","Pindai halaman dengan kamera atau foto: luruskan sudut, perbaiki kontras, ekspor PDF atau JPG."],
+ja:["文書スキャン","カメラや写真でページをスキャン。角をまっすぐに、コントラスト補正、PDF／JPG書き出し。"],
+zh:["扫描文档","用相机或照片扫描页面：拉直边角、改善对比度、导出整洁的 PDF 或 JPG。"]},
+"background-remover":{
+hi:["बैकग्राउंड रिमूवर","पारदर्शी PNG, पासपोर्ट सफेद/नीला या परीक्षा लाल के लिए फोटो बैकग्राउंड हटाएं।"],
+bn:["ব্যাকগ্রাউন্ড রিমুভার","স্বচ্ছ PNG, পাসপোর্ট সাদা/নীল বা পরীক্ষার লালের জন্য ছবির ব্যাকগ্রাউন্ড সরান।"],
+ur:["پس منظر ریموور","شفاف PNG، پاسپورٹ سفید/نیلا یا امتحان سرخ کے لیے فوٹو پس منظر ہٹائیں۔"],
+es:["Quitar fondo","Quita el fondo para PNG transparente, blanco/azul pasaporte o rojo de examen."],
+fr:["Supprimer l'arrière-plan","Retirez le fond pour PNG transparent, blanc/bleu passeport ou rouge examen."],
+de:["Hintergrund entfernen","Foto-Hintergrund für transparentes PNG, Pass-Weiß/Blau oder Prüfungs-Rot entfernen."],
+pt:["Remover fundo","Remova o fundo para PNG transparente, branco/azul passaporte ou vermelho de exame."],
+ar:["إزالة الخلفية","أزل خلفية الصورة لـ PNG شفاف أو أبيض/أزرق جواز أو أحمر امتحان."],
+id:["Penghapus latar","Hapus latar foto untuk PNG transparan, putih/biru paspor, atau merah ujian."],
+ja:["背景除去","透明PNG、パスポート白／青、試験用赤のために写真背景を除去。"],
+zh:["去除背景","去除照片背景，用于透明 PNG、护照白/蓝或考试红底。"]},
+"image-enhancer":{
+hi:["इमेज एन्हांसर","तेज़ करें, शोर हटाएं, रंग/कंट्रास्ट ठीक करें, दस्तावेज़ पढ़ने योग्य बनाएं, पुरानी फोटो सुधारें या 2x बड़ा करें।"],
+bn:["ছবি এনহ্যান্সার","শার্প করুন, নয়েজ সরান, রঙ/কনট্রাস্ট ঠিক করুন, নথি পাঠযোগ্য করুন, পুরনো ছবি सुधारুন বা 2x বড় করুন।"],
+ur:["تصویر انہانسر","تیز کریں، شور ہٹائیں، رنگ/کنٹراسٹ درست، دستاویز قابلِ مطالعہ، پرانی فوٹو بہتر یا 2x بڑا۔"],
+es:["Mejorador de imagen","Nitidez, quitar ruido, color/contraste, documentos legibles, fotos antiguas o ampliar 2x."],
+fr:["Améliorateur d'image","Netteté, réduction du bruit, couleur/contraste, documents lisibles, vieilles photos ou agrandissement 2x."],
+de:["Bildverbesserer","Schärfen, entrauschen, Farbe/Kontrast, Dokumente lesbar, alte Fotos oder 2x vergrößern."],
+pt:["Melhorador de imagem","Nitidez, remover ruído, cor/contraste, documentos legíveis, fotos antigas ou ampliar 2x."],
+ar:["محسّن الصور","حدّة، إزالة ضوضاء، لون/تباين، مستندات مقروءة، صور قديمة أو تكبير 2x."],
+id:["Peningkat gambar","Pertajam, hilangkan noise, perbaiki warna/kontras, dokumen terbaca, foto lama, atau perbesar 2x."],
+ja:["画像補正","シャープ、ノイズ除去、色・コントラスト、文書を読みやすく、古い写真改善、2倍拡大。"],
+zh:["图片增强","锐化、降噪、修正颜色/对比度、让文档更清晰、改善旧照片或放大 2 倍。"]},
+"pdf-compare":{
+hi:["PDF तुलना करें","दो PDF में क्या बदला देखें: बदले पेज, जुड़ी/हटी पंक्तियां, साथ-साथ और ओवरले दृश्य, रिपोर्ट।"],
+bn:["PDF তুলনা করুন","দুটি PDF-এ কী বদলেছে দেখুন: বদলানো পৃষ্ঠা, যোগ/বাদ লাইন, পাশাপাশি ও ওভারলে দৃশ্য, রিপোর্ট।"],
+ur:["PDF موازنہ کریں","دو PDF میں کیا بدلا دیکھیں: بدلے صفحات، شامل/حذف سطریں، ساتھ ساتھ اور اوورلے منظر، رپورٹ۔"],
+es:["Comparar PDF","Ve qué cambió entre dos PDF: páginas, líneas añadidas/quitadas, vistas lado a lado y superpuesta, informe."],
+fr:["Comparer des PDF","Voyez les changements entre deux PDF : pages, lignes ajoutées/retirées, vues côte à côte et superposée, rapport."],
+de:["PDFs vergleichen","Änderungen zwischen zwei PDFs: Seiten, Zeilen, Nebeneinander- und Overlay-Ansicht, Bericht."],
+pt:["Comparar PDFs","Veja o que mudou entre dois PDFs: páginas, linhas adicionadas/removidas, lado a lado e sobreposição, relatório."],
+ar:["مقارنة PDF","اعرف ما تغيّر بين ملفي PDF: الصفحات والأسطر المضافة/المحذوفة وعرض جنبًا إلى جنب وتراكب وتقرير."],
+id:["Bandingkan PDF","Lihat perubahan antara dua PDF: halaman berubah, baris tambah/hapus, tampilan berdampingan dan overlay, laporan."],
+ja:["PDF比較","2つのPDFの変更点：ページ、追加・削除行、並列・重ね表示、レポート。"],
+zh:["比较 PDF","查看两个 PDF 的变化：更改的页面、增删行、并排和叠加视图、报告。"]},
+"batch-centre":{
+hi:["बैच प्रोसेसिंग सेंटर","एक साथ कई फ़ाइलें: सटीक KB तक छोटा/रीसाइज़/बदलें, पैटर्न नाम, वॉटरमार्क/लोगो, इमेज से PDF — एक ZIP।"],
+bn:["ব্যাচ প্রসেসিং সেন্টার","একসাথে অনেক ফাইল: সঠিক KB পর্যন্ত ছোট/রিসাইজ/রূপান্তর, প্যাটার্ন নাম, ওয়াটারমার্ক/লোগো, ছবি থেকে PDF — এক ZIP।"],
+ur:["بیچ پروسیسنگ سینٹر","ایک ساتھ کئی فائلیں: درست KB تک چھوٹا/سائز/تبدیلی، پیٹرن نام، واٹر مارک/لوگو، تصاویر سے PDF — ایک ZIP۔"],
+es:["Centro de procesamiento por lotes","Muchos archivos a la vez: comprimir/redimensionar/convertir a KB exacto, renombrar, marca/logo, imágenes a PDF — un ZIP."],
+fr:["Centre de traitement par lot","Plusieurs fichiers à la fois : compresser/redimensionner/convertir au KB exact, renommer, filigrane/logo, images en PDF — un ZIP."],
+de:["Stapelverarbeitungszentrum","Viele Dateien auf einmal: auf exakte KB komprimieren/skalieren/konvertieren, umbenennen, Wasserzeichen/Logo, Bilder zu PDF — ein ZIP."],
+pt:["Centro de processamento em lote","Muitos arquivos de uma vez: comprimir/redimensionar/converter para KB exato, renomear, marca/logo, imagens para PDF — um ZIP."],
+ar:["مركز المعالجة الجماعية","ملفات كثيرة دفعة واحدة: ضغط/تحجيم/تحويل إلى KB دقيق، إعادة تسمية، علامة/شعار، صور إلى PDF — ZIP واحد."],
+id:["Pusat pemrosesan batch","Banyak file sekaligus: kompres/ubah ukuran/konversi ke KB tepat, ganti nama pola, watermark/logo, gambar ke PDF — satu ZIP."],
+ja:["一括処理センター","多数ファイルを一度に：指定KBへ圧縮・リサイズ・変換、パターン名、水印／ロゴ、画像→PDF、ZIP一つ。"],
+zh:["批量处理中心","一次处理多个文件：压缩/调整/转换为精确 KB、模式重命名、水印/标志、图片转 PDF — 一个 ZIP。"]},
+"document-builder":{
+hi:["रिज़्यूमे और दस्तावेज़ बिल्डर","लाइव प्रीव्यू और PDF डाउनलोड के साथ रिज़्यूमे/CV, कवर लेटर, इनवॉइस, प्रमाणपत्र या ID कार्ड बनाएं।"],
+bn:["রিজুমে ও নথি বিল্ডার","লাইভ প্রিভিউ ও PDF ডাউনলোডসহ রিজুমে/CV, কভার লেটার, ইনভয়েস, সার্টিফিকেট বা ID কার্ড তৈরি করুন।"],
+ur:["ریزومے اور دستاویز بلڈر","لائیو پری ویو اور PDF ڈاؤن لوڈ کے ساتھ ریزومے/CV، کور لیٹر، انوائس، سرٹیفکیٹ یا ID کارڈ بنائیں۔"],
+es:["Creador de currículum y documentos","Crea CV, carta, factura, certificado o tarjeta ID con vista previa y descarga PDF."],
+fr:["Créateur de CV et documents","Créez CV, lettre, facture, certificat ou carte d'identité avec aperçu et PDF."],
+de:["Lebenslauf- & Dokumenten-Builder","Lebenslauf, Anschreiben, Rechnung, Zertifikat oder Ausweis mit Vorschau und PDF."],
+pt:["Criador de currículo e documentos","Crie currículo, carta, fatura, certificado ou cartão ID com prévia e PDF."],
+ar:["منشئ السيرة والمستندات","أنشئ سيرة ذاتية أو خطابًا أو فاتورة أو شهادة أو بطاقة هوية مع معاينة وتنزيل PDF."],
+id:["Pembuat resume & dokumen","Buat resume/CV, surat lamaran, invoice, sertifikat, atau kartu ID dengan pratinjau dan unduh PDF."],
+ja:["履歴書・文書ビルダー","履歴書、カバーレター、請求書、証明書、IDカードをプレビュー付きで作成しPDF保存。"],
+zh:["简历与文档生成","制作简历、求职信、发票、证书或身份证，带实时预览和 PDF 下载。"]},
+"qr-studio":{
+hi:["QR और बारकोड स्टूडियो","सत्यापित QR कोड (लिंक, Wi-Fi, WhatsApp, UPI, संपर्क, स्थान) और बारकोड बनाएं; फोटो/कैमरा से स्कैन करें।"],
+bn:["QR ও বারকোড স্টুডিও","যাচাই করা QR কোড (লিঙ্ক, Wi-Fi, WhatsApp, UPI, যোগাযোগ, অবস্থান) ও বারকোড তৈরি; ছবি/ক্যামেরা থেকে স্ক্যান।"],
+ur:["QR اور بارکوڈ اسٹوڈیو","تصدیق شدہ QR کوڈ (لنک، Wi-Fi، WhatsApp، UPI، رابطہ، مقام) اور بارکوڈ بنائیں؛ فوٹو/کیمرہ سے اسکین۔"],
+es:["Estudio QR y códigos de barras","Crea QR verificados (enlace, Wi-Fi, WhatsApp, UPI, contacto, ubicación) y códigos de barras; escanea con foto/cámara."],
+fr:["Studio QR et codes-barres","Créez des QR vérifiés (lien, Wi-Fi, WhatsApp, UPI, contact, lieu) et codes-barres ; scannez par photo/caméra."],
+de:["QR- & Barcode-Studio","Geprüfte QR-Codes (Link, Wi-Fi, WhatsApp, UPI, Kontakt, Ort) und Barcodes; per Foto/Kamera scannen."],
+pt:["Estúdio QR e códigos de barras","Crie QR verificados (link, Wi-Fi, WhatsApp, UPI, contato, local) e códigos de barras; escaneie por foto/câmera."],
+ar:["استوديو QR والباركود","أنشئ رموز QR موثقة (رابط، Wi-Fi، WhatsApp، UPI، جهة اتصال، موقع) وباركود؛ امسح بالصورة/الكاميرا."],
+id:["Studio QR & barcode","Buat QR terverifikasi (tautan, Wi-Fi, WhatsApp, UPI, kontak, lokasi) dan barcode; pindai dari foto/kamera."],
+ja:["QR・バーコードスタジオ","検証済みQR（リンク、Wi-Fi、WhatsApp、UPI、連絡先、場所）とバーコード作成。写真／カメラでスキャン。"],
+zh:["QR 与条码工作室","创建已验证的 QR 码（链接、Wi-Fi、WhatsApp、UPI、联系人、位置）和条码；用照片/相机扫描。"]},
+"media-studio":{
+hi:["ऑडियो और वीडियो स्टूडियो","ऑडियो काटें/बदलें, वीडियो से ऑडियो या फ्रेम निकालें, GIF बनाएं, या वीडियो छोटा/रीसाइज़/बदलें।"],
+bn:["অডিও ও ভিডিও স্টুডিও","অডিও কাটুন/রূপান্তর, ভিডিও থেকে অডিও বা ফ্রেম বের করুন, GIF তৈরি, বা ভিডিও ছোট/রিসাইজ/রূপান্তর।"],
+ur:["آڈیو اور ویڈیو اسٹوڈیو","آڈیو کاٹیں/بدلیں، ویڈیو سے آڈیو یا فریم نکالیں، GIF بنائیں، یا ویڈیو چھوٹا/سائز/تبدیلی۔"],
+es:["Estudio de audio y vídeo","Recorta/convierte audio, extrae audio o fotogramas, crea GIF, o comprime/redimensiona/convierte vídeo."],
+fr:["Studio audio et vidéo","Découpez/convertissez l'audio, extrayez audio ou images, créez un GIF, compressez/redimensionnez la vidéo."],
+de:["Audio- & Video-Studio","Audio schneiden/konvertieren, Audio/Frames aus Video, GIF erstellen, Video komprimieren/skalieren."],
+pt:["Estúdio de áudio e vídeo","Corte/converta áudio, extraia áudio ou quadros, crie GIF, ou comprima/redimensione vídeo."],
+ar:["استوديو الصوت والفيديو","اقطع/حوّل الصوت، استخرج صوتًا أو إطارات، أنشئ GIF، أو اضغط/غيّر حجم الفيديو."],
+id:["Studio audio & video","Potong/konversi audio, ekstrak audio atau frame, buat GIF, atau kompres/ubah ukuran video."],
+ja:["音声・動画スタジオ","音声カット・変換、動画から音声／フレーム抽出、GIF作成、動画圧縮・リサイズ・変換。"],
+zh:["音频与视频工作室","剪切/转换音频、从视频提取音频或帧、制作 GIF，或压缩/调整/转换视频。"]},
+"pdf-to-word":{
+hi:["PDF से Word (DOCX)","पूरी PDF संपादन योग्य Word में: टेक्स्ट, शीर्षक, तालिकाएं और तस्वीरें — स्कैन पेज जरूरत पर OCR पढ़े जाते हैं।"],
+bn:["PDF থেকে Word (DOCX)","সম্পূর্ণ PDF সম্পাদনযোগ্য Word-এ: টেক্সট, শিরোনাম, টেবিল ও ছবি — স্ক্যান পৃষ্ঠা প্রয়োজনে OCR পড়া হয়।"],
+ur:["PDF سے Word (DOCX)","مکمل PDF قابلِ تدوین Word میں: متن، عنوانات، جداول اور تصاویر — اسکین صفحات ضرورت پر OCR پڑھے جاتے ہیں۔"],
+es:["PDF a Word (DOCX)","PDF completo a Word editable: texto, títulos, tablas e imágenes; páginas escaneadas con OCR si hace falta."],
+fr:["PDF vers Word (DOCX)","PDF complet en Word modifiable : texte, titres, tableaux et images ; pages scannées lues par OCR si besoin."],
+de:["PDF zu Word (DOCX)","Komplettes PDF als editierbares Word: Text, Überschriften, Tabellen, Bilder; Scans bei Bedarf per OCR."],
+pt:["PDF para Word (DOCX)","PDF completo para Word editável: texto, títulos, tabelas e imagens; páginas escaneadas com OCR se preciso."],
+ar:["PDF إلى Word (DOCX)","PDF كامل إلى Word قابل للتحرير: نص وعناوين وجداول وصور؛ الصفحات الممسوحة تُقرأ بـ OCR عند الحاجة."],
+id:["PDF ke Word (DOCX)","PDF lengkap ke Word yang bisa diedit: teks, judul, tabel, gambar; halaman pindaian dibaca OCR bila perlu."],
+ja:["PDFをWord（DOCX）に","PDF全体を編集可能なWordへ：テキスト、見出し、表、画像。スキャンは必要に応じてOCR。"],
+zh:["PDF 转 Word (DOCX)","完整 PDF 转可编辑 Word：文字、标题、表格和图片；扫描页需要时自动 OCR。"]},
+"word-to-pdf":{
+hi:["Word से PDF (DOCX)","शीर्षक, सूची, तालिका और तस्वीरों सहित DOCX से PDF।"],
+bn:["Word থেকে PDF (DOCX)","শিরোনাম, তালিকা, টেবিল ও ছবিসহ DOCX থেকে PDF।"],
+ur:["Word سے PDF (DOCX)","عنوانات، فہرست، جداول اور تصاویر سمیت DOCX سے PDF۔"],
+es:["Word a PDF (DOCX)","DOCX a PDF con títulos, listas, tablas e imágenes."],
+fr:["Word vers PDF (DOCX)","DOCX en PDF avec titres, listes, tableaux et images."],
+de:["Word zu PDF (DOCX)","DOCX zu PDF mit Überschriften, Listen, Tabellen und Bildern."],
+pt:["Word para PDF (DOCX)","DOCX para PDF com títulos, listas, tabelas e imagens."],
+ar:["Word إلى PDF (DOCX)","DOCX إلى PDF مع عناوين وقوائم وجداول وصور."],
+id:["Word ke PDF (DOCX)","DOCX ke PDF dengan judul, daftar, tabel, dan gambar."],
+ja:["WordをPDF（DOCX）に","見出し、リスト、表、画像付きでDOCXをPDFに。"],
+zh:["Word 转 PDF (DOCX)","DOCX 转 PDF，含标题、列表、表格和图片。"]},
+"excel-to-pdf":{
+hi:["Excel से PDF","XLSX, XLS, ODS या CSV शीट साफ PDF तालिका के रूप में।"],
+bn:["Excel থেকে PDF","XLSX, XLS, ODS বা CSV শিট পরিষ্কার PDF টেবিল হিসেবে।"],
+ur:["Excel سے PDF","XLSX، XLS، ODS یا CSV شیٹس صاف PDF جداول کے طور پر۔"],
+es:["Excel a PDF","Hojas XLSX, XLS, ODS o CSV como tablas PDF limpias."],
+fr:["Excel vers PDF","Feuilles XLSX, XLS, ODS ou CSV en tableaux PDF propres."],
+de:["Excel zu PDF","XLSX-, XLS-, ODS- oder CSV-Blätter als saubere PDF-Tabellen."],
+pt:["Excel para PDF","Planilhas XLSX, XLS, ODS ou CSV como tabelas PDF limpas."],
+ar:["Excel إلى PDF","أوراق XLSX أو XLS أو ODS أو CSV كجداول PDF نظيفة."],
+id:["Excel ke PDF","Lembar XLSX, XLS, ODS, atau CSV sebagai tabel PDF rapi."],
+ja:["ExcelをPDFに","XLSX、XLS、ODS、CSVシートをきれいなPDF表に。"],
+zh:["Excel 转 PDF","将 XLSX、XLS、ODS 或 CSV 表格转为整洁的 PDF 表格。"]},
+"pptx-to-pdf":{
+hi:["PowerPoint से PDF","PPTX स्लाइड PDF या स्लाइड इमेज में: हर स्लाइड टेक्स्ट, तालिका और तस्वीरें।"],
+bn:["PowerPoint থেকে PDF","PPTX স্লাইড PDF বা স্লাইড ছবিতে: প্রতি স্লাইডে টেক্সট, টেবিল ও ছবি।"],
+ur:["PowerPoint سے PDF","PPTX سلائیڈز PDF یا سلائیڈ تصاویر میں: ہر سلائیڈ متن، جداول اور تصاویر۔"],
+es:["PowerPoint a PDF","Diapositivas PPTX a PDF o imágenes: texto, tablas e imágenes por diapositiva."],
+fr:["PowerPoint vers PDF","Diapositives PPTX en PDF ou images : texte, tableaux et images par diapositive."],
+de:["PowerPoint zu PDF","PPTX-Folien als PDF oder Folienbilder: Text, Tabellen und Bilder je Folie."],
+pt:["PowerPoint para PDF","Slides PPTX para PDF ou imagens: texto, tabelas e imagens por slide."],
+ar:["PowerPoint إلى PDF","شرائح PPTX إلى PDF أو صور شرائح: نص وجداول وصور لكل شريحة."],
+id:["PowerPoint ke PDF","Slide PPTX ke PDF atau gambar slide: teks, tabel, gambar per slide."],
+ja:["PowerPointをPDFに","PPTXスライドをPDFまたはスライド画像に：テキスト、表、画像。"],
+zh:["PowerPoint 转 PDF","PPTX 幻灯片转 PDF 或幻灯片图片：每页文字、表格和图片。"]},
+"pdf-to-excel":{
+hi:["PDF से Excel (XLSX)","पहचानी PDF तालिकाएं संपादन योग्य Excel में, हर तालिका अलग शीट।"],
+bn:["PDF থেকে Excel (XLSX)","শনাক্ত PDF টেবিল সম্পাদনযোগ্য Excel-এ, প্রতি টেবিল আলাদা শিট।"],
+ur:["PDF سے Excel (XLSX)","شناخت شدہ PDF جداول قابلِ تدوین Excel میں، ہر جدول الگ شیٹ۔"],
+es:["PDF a Excel (XLSX)","Tablas PDF detectadas en Excel editable, una hoja por tabla."],
+fr:["PDF vers Excel (XLSX)","Tableaux PDF détectés en Excel modifiable, une feuille par tableau."],
+de:["PDF zu Excel (XLSX)","Erkannte PDF-Tabellen als editierbares Excel, ein Blatt je Tabelle."],
+pt:["PDF para Excel (XLSX)","Tabelas PDF detectadas em Excel editável, uma planilha por tabela."],
+ar:["PDF إلى Excel (XLSX)","جداول PDF المكتشفة في Excel قابل للتحرير، ورقة لكل جدول."],
+id:["PDF ke Excel (XLSX)","Tabel PDF terdeteksi ke Excel yang bisa diedit, satu lembar per tabel."],
+ja:["PDFをExcel（XLSX）に","検出したPDF表を編集可能なExcelに、表ごとにシート。"],
+zh:["PDF 转 Excel (XLSX)","将检测到的 PDF 表格转为可编辑 Excel，每表一页。"]},
+"html-to-pdf":{
+hi:["HTML से PDF","वेब पेज फ़ाइल या चिपकाया HTML PDF में। स्क्रिप्ट कभी नहीं चलती।"],
+bn:["HTML থেকে PDF","ওয়েব পৃষ্ঠা ফাইল বা পেস্ট করা HTML PDF-এ। স্ক্রিপ্ট কখনো চলে না।"],
+ur:["HTML سے PDF","ویب صفحہ فائل یا چسپاں HTML PDF میں۔ اسکرپٹ کبھی نہیں چلتی۔"],
+es:["HTML a PDF","Archivo de página web o HTML pegado a PDF. Los scripts nunca se ejecutan."],
+fr:["HTML vers PDF","Fichier de page web ou HTML collé en PDF. Les scripts ne s'exécutent jamais."],
+de:["HTML zu PDF","Webseiten-Datei oder eingefügtes HTML als PDF. Skripte laufen nie."],
+pt:["HTML para PDF","Arquivo de página web ou HTML colado para PDF. Scripts nunca executam."],
+ar:["HTML إلى PDF","ملف صفحة ويب أو HTML ملصق إلى PDF. لا تعمل البرامج النصية أبدًا."],
+id:["HTML ke PDF","File halaman web atau HTML tempelan ke PDF. Skrip tidak pernah berjalan."],
+ja:["HTMLをPDFに","Webページファイルや貼り付けHTMLをPDFに。スクリプトは実行されません。"],
+zh:["HTML 转 PDF","网页文件或粘贴的 HTML 转 PDF。脚本永不运行。"]},
+"markdown-convert":{
+hi:["Markdown से PDF / Word","Markdown फ़ाइल या टेक्स्ट PDF, संपादन योग्य Word या HTML में।"],
+bn:["Markdown থেকে PDF / Word","Markdown ফাইল বা টেক্সট PDF, সম্পাদনযোগ্য Word বা HTML-এ।"],
+ur:["Markdown سے PDF / Word","Markdown فائل یا متن PDF، قابلِ تدوین Word یا HTML میں۔"],
+es:["Markdown a PDF / Word","Archivo Markdown o texto a PDF, Word editable o HTML."],
+fr:["Markdown vers PDF / Word","Fichier Markdown ou texte en PDF, Word modifiable ou HTML."],
+de:["Markdown zu PDF / Word","Markdown-Datei oder Text als PDF, editierbares Word oder HTML."],
+pt:["Markdown para PDF / Word","Arquivo Markdown ou texto para PDF, Word editável ou HTML."],
+ar:["Markdown إلى PDF / Word","ملف Markdown أو نص إلى PDF أو Word قابل للتحرير أو HTML."],
+id:["Markdown ke PDF / Word","File Markdown atau teks ke PDF, Word yang bisa diedit, atau HTML."],
+ja:["MarkdownをPDF／Wordに","MarkdownファイルやテキストをPDF、編集可能Word、HTMLに。"],
+zh:["Markdown 转 PDF / Word","Markdown 文件或文本转 PDF、可编辑 Word 或 HTML。"]},
+"video-editor":{
+hi:["वीडियो एडिटर","क्लिप जोड़ें, काटें, घुमाएं/क्रॉप, गति, कैप्शन और सबटाइटल, ऑडियो म्यूट/बदलें, GIF रूपांतरण।"],
+bn:["ভিডিও এডিটর","ক্লিপ জোড়া, কাটা, ঘোরানো/ক্রপ, গতি, ক্যাপশন ও সাবটাইটেল, অডিও মিউট/বদল, GIF রূপান্তর।"],
+ur:["ویڈیو ایڈیٹر","کلپس جوڑیں، کاٹیں، گردش/کراپ، رفتار، کیپشن اور سب ٹائٹل، آڈیو میوٹ/تبدیل، GIF تبدیلی۔"],
+es:["Editor de vídeo","Une clips, recorta, gira/recorta, velocidad, subtítulos, silencia/reemplaza audio, GIF."],
+fr:["Éditeur vidéo","Fusionnez, découpez, tournez/recadrez, vitesse, sous-titres, audio muet/remplacé, GIF."],
+de:["Video-Editor","Clips verbinden, trimmen, drehen/zuschneiden, Tempo, Untertitel, Audio stumm/ersetzen, GIF."],
+pt:["Editor de vídeo","Una clipes, corte, gire/recorte, velocidade, legendas, silencie/substitua áudio, GIF."],
+ar:["محرر الفيديو","ادمج المقاطع، قص، أدر/اقتص، السرعة، التعليقات والترجمة، كتم/استبدال الصوت، GIF."],
+id:["Editor video","Gabung klip, potong, putar/pangkas, kecepatan, caption & subtitle, bisu/ganti audio, GIF."],
+ja:["動画エディター","クリップ結合、カット、回転・切り抜き、速度、字幕、音声ミュート／差し替え、GIF変換。"],
+zh:["视频编辑器","合并片段、剪切、旋转/裁剪、速度、字幕、静音/替换音频、GIF 转换。"]},
+"photo-design":{
+hi:["फोटो डिज़ाइन एडिटर","लेयर, टेक्स्ट, स्टिकर, फ्रेम, रीटच प्रीसेट, बैकग्राउंड बदलें, सटीक KB निर्यात।"],
+bn:["ফটো ডিজাইন এডিটর","লেয়ার, টেক্সট, স্টিকার, ফ্রেম, রিটাচ প্রিসেট, ব্যাকগ্রাউন্ড বদল, সঠিক KB রপ্তানি।"],
+ur:["فوٹو ڈیزائن ایڈیٹر","لیئرز، متن، اسٹیکرز، فریم، ری ٹچ پریسیٹ، پس منظر تبدیلی، درست KB برآمد۔"],
+es:["Editor de diseño fotográfico","Capas, texto, pegatinas, marcos, retoque, cambiar fondo, exportar KB exacto."],
+fr:["Éditeur de design photo","Calques, texte, autocollants, cadres, retouche, fond, export KB exact."],
+de:["Foto-Design-Editor","Ebenen, Text, Sticker, Rahmen, Retusche, Hintergrund, exakter KB-Export."],
+pt:["Editor de design de fotos","Camadas, texto, adesivos, molduras, retoque, trocar fundo, exportar KB exato."],
+ar:["محرر تصميم الصور","طبقات ونص وملصقات وإطارات وتنقيح واستبدال خلفية وتصدير KB دقيق."],
+id:["Editor desain foto","Lapisan, teks, stiker, bingkai, preset retouch, ganti latar, ekspor KB tepat."],
+ja:["写真デザインエディター","レイヤー、テキスト、ステッカー、フレーム、レタッチ、背景変更、指定KB書き出し。"],
+zh:["照片设计编辑器","图层、文字、贴纸、相框、修图预设、更换背景、精确 KB 导出。"]},
+"heic-to-jpg":{
+hi:["HEIC से JPG","iPhone HEIC/HEIF फोटो JPG, PNG या WebP में — आपके डिवाइस पर डिकोड।"],
+bn:["HEIC থেকে JPG","iPhone HEIC/HEIF ছবি JPG, PNG বা WebP-তে — আপনার ডিভাইসে ডিকোড।"],
+ur:["HEIC سے JPG","iPhone HEIC/HEIF تصاویر JPG، PNG یا WebP میں — آپ کے آلے پر ڈیکوڈ۔"],
+es:["HEIC a JPG","Fotos HEIC/HEIF de iPhone a JPG, PNG o WebP, decodificadas en tu dispositivo."],
+fr:["HEIC vers JPG","Photos HEIC/HEIF iPhone en JPG, PNG ou WebP, décodées sur votre appareil."],
+de:["HEIC zu JPG","iPhone-HEIC/HEIF-Fotos als JPG, PNG oder WebP, auf Ihrem Gerät dekodiert."],
+pt:["HEIC para JPG","Fotos HEIC/HEIF do iPhone para JPG, PNG ou WebP, decodificadas no aparelho."],
+ar:["HEIC إلى JPG","صور HEIC/HEIF من آيفون إلى JPG أو PNG أو WebP، تُفك على جهازك."],
+id:["HEIC ke JPG","Foto HEIC/HEIF iPhone ke JPG, PNG, atau WebP — didekode di perangkatmu."],
+ja:["HEICをJPGに","iPhoneのHEIC/HEIF写真をJPG、PNG、WebPに。端末上でデコード。"],
+zh:["HEIC 转 JPG","iPhone HEIC/HEIF 照片转 JPG、PNG 或 WebP，在设备上解码。"]},
+"one-stop-workflow":{
+hi:["वन-स्टॉप वर्कफ़्लो","स्कैन/फोटो/PDF से OCR टेक्स्ट, संपादन योग्य Word और KB लक्ष्य के अंदर शेयर-आकार PDF।"],
+bn:["ওয়ান-স্টপ ওয়ার্কফ্লো","স্ক্যান/ছবি/PDF থেকে OCR টেক্সট, সম্পাদনযোগ্য Word ও KB লক্ষ্যের মধ্যে শেয়ার-আকার PDF।"],
+ur:["ون اسٹاپ ورک فلو","اسکین/فوٹو/PDF سے OCR متن، قابلِ تدوین Word اور KB ہدف کے اندر شیئر سائز PDF۔"],
+es:["Flujo todo en uno","Escaneo/foto/PDF a texto OCR, Word editable y PDF de tamaño para compartir bajo tu KB."],
+fr:["Flux tout-en-un","Scan/photo/PDF vers texte OCR, Word modifiable et PDF partageable sous votre cible KB."],
+de:["Alles-in-einem-Ablauf","Scan/Foto/PDF zu OCR-Text, editierbarem Word und teilbarem PDF unter Ihrem KB-Ziel."],
+pt:["Fluxo tudo em um","Scan/foto/PDF para texto OCR, Word editável e PDF compartilhável abaixo do seu KB."],
+ar:["سير عمل شامل","مسح/صورة/PDF إلى نص OCR وWord قابل للتحرير وPDF قابل للمشاركة تحت هدف KB."],
+id:["Alur kerja satu pintu","Pindaian/foto/PDF ke teks OCR, Word yang bisa diedit, dan PDF siap bagikan di bawah target KB."],
+ja:["ワンストップワークフロー","スキャン／写真／PDFからOCRテキスト、編集可能Word、KB目標内の共有PDFへ。"],
+zh:["一站式工作流","扫描/照片/PDF 转 OCR 文字、可编辑 Word 和 KB 目标内的分享 PDF。"]},
+"scholarship-forms":{
+hi:["छात्रवृत्ति और फ़ॉर्म प्रीसेट","परीक्षा से अलग: पहले कस्टम आकार/KB, फिर भारत और विश्व की छात्रवृत्ति तथा फ़ॉर्म/ID प्रीसेट सटीक पिक्सेल/cm और KB पर।"],
+bn:["বৃত্তি ও ফর্ম প্রিসেট","পরীক্ষা থেকে আলাদা: প্রথমে কাস্টম আকার/KB, তারপর ভারত ও বিশ্বের বৃত্তি এবং ফর্ম/ID প্রিসেট সঠিক পিক্সেল/cm ও KB-তে।"],
+ur:["اسکالرشپ اور فارم پریسیٹس","امتحان سے الگ: پہلے کسٹم سائز/KB، پھر بھارت اور دنیا کی اسکالرشپ اور فارم/ID پریسیٹس درست پکسل/cm اور KB پر۔"],
+es:["Presets de becas y formularios","Separado de exámenes: tamaño/KB personalizado primero, luego becas de India y del mundo y formularios/ID en píxeles/cm y KB exactos."],
+fr:["Préréglages bourses et formulaires","Séparé des examens : taille/KB personnalisée d'abord, puis bourses d'Inde et du monde et formulaires/ID en pixels/cm et KB exacts."],
+de:["Stipendien- & Formular-Presets","Getrennt von Prüfungen: zuerst eigene Größe/KB, dann Stipendien aus Indien und weltweit sowie Formulare/IDs in exakten Pixeln/cm und KB."],
+pt:["Presets de bolsas e formulários","Separado de exames: tamanho/KB personalizado primeiro, depois bolsas da Índia e do mundo e formulários/ID em pixels/cm e KB exatos."],
+ar:["إعدادات المنح والنماذج","منفصل عن الامتحانات: حجم/KB مخصص أولًا، ثم منح الهند والعالم ونماذج/هويات ببكسل/سم وKB دقيق."],
+id:["Preset beasiswa & formulir","Terpisah dari ujian: ukuran/KB kustom dulu, lalu beasiswa India dan dunia serta formulir/ID dalam piksel/cm dan KB tepat."],
+ja:["奨学金・フォームプリセット","試験とは別：まずカスタムサイズ／KB、次にインドと世界の奨学金、フォーム／IDを正確なピクセル・cm・KBで。"],
+zh:["奖学金与表单预设","与考试分开：先自定义尺寸/KB，然后印度与全球奖学金及表单/证件的精确像素/cm 和 KB 预设。"]}
+};
+
 function toolText(tool){
   const list = TOOL_I18N[currentLanguage];
-  if (!list) return { name:tool.name, desc:tool.desc };
   const idx = TOOL_I18N_ORDER.indexOf(tool.id);
-  const pair = idx >= 0 ? list[idx] : null;
-  return pair ? { name:pair[0], desc:pair[1] || tool.desc } : { name:tool.name, desc:tool.desc };
+  const pair = list && idx >= 0 ? list[idx] : null;
+  let name = pair ? pair[0] : tool.name;
+  let desc = pair && pair[1] ? pair[1] : tool.desc;
+  const extra = TOOL_I18N_EXTRA[tool.id] && TOOL_I18N_EXTRA[tool.id][currentLanguage];
+  if (extra){
+    if (extra[0]) name = extra[0];
+    if (extra[1]) desc = extra[1];
+  }
+  return { name, desc };
 }
 function categoryLabel(id){
   const browseCats = (BROWSE_I18N[currentLanguage] && BROWSE_I18N[currentLanguage].cats) || {};
@@ -2538,22 +3371,96 @@ function detectLanguage(includeConfig){
   for (const region of regions) if (byRegion[region]) return byRegion[region];
   return "en";
 }
+/* Word-level fallback for short workspace labels/buttons that do not have
+   an exact phrase translation yet, so every control changes language.
+   Long notes and guides keep their exact translations or English. */
+const WORD_I18N = {
+hi:{add:"जोड़ें",remove:"हटाएं",delete:"मिटाएं",edit:"संपादित करें",save:"सेव करें",download:"डाउनलोड",upload:"अपलोड",select:"चुनें",choose:"चुनें",file:"फ़ाइल",files:"फ़ाइलें",image:"इमेज",images:"इमेज",photo:"फोटो",photos:"फोटो",page:"पेज",pages:"पेज",text:"टेक्स्ट",size:"आकार",width:"चौड़ाई",height:"ऊंचाई",colour:"रंग",color:"रंग",background:"बैकग्राउंड",format:"फ़ॉर्मेट",quality:"गुणवत्ता",output:"आउटपुट",input:"इनपुट",name:"नाम",title:"शीर्षक",author:"लेखक",date:"तारीख",time:"समय",start:"शुरू",end:"अंत",first:"पहला",last:"आखिरी",next:"अगला",previous:"पिछला",back:"वापस",cancel:"रद्द करें",clear:"साफ़ करें",reset:"रीसेट",apply:"लागू करें",preview:"प्रीव्यू",before:"पहले",after:"बाद में",marked:"चिह्नित",brush:"ब्रश",rectangle:"आयत",circle:"वृत्त",eraser:"इरेज़र",undo:"पूर्ववत",redo:"फिर करें",zoom:"ज़ूम",fit:"फिट",move:"हिलाएं",scroll:"स्क्रॉल",rotate:"घुमाएं",flip:"पलटें",crop:"क्रॉप",resize:"आकार बदलें",compress:"छोटा करें",convert:"बदलें",merge:"जोड़ें",split:"बांटें",extract:"निकालें",create:"बनाएं",make:"बनाएं",generate:"बनाएं",check:"जांचें",compare:"तुलना",search:"खोजें",find:"खोजें",replace:"बदलें",copy:"कॉपी",paste:"चिपकाएं",type:"प्रकार",language:"भाषा",settings:"सेटिंग",options:"विकल्प",all:"सभी",selected:"चुने हुए",current:"वर्तमान",only:"केवल",each:"प्रत्येक",new:"नया",original:"मूल",result:"परिणाम",watermark:"वॉटरमार्क",signature:"हस्ताक्षर",password:"पासवर्ड",document:"दस्तावेज़",documents:"दस्तावेज़",form:"फ़ॉर्म",forms:"फ़ॉर्म",exam:"परीक्षा",scholarship:"छात्रवृत्ति",tool:"टूल",tools:"टूल",free:"मुफ़्त",device:"डिवाइस",stamp:"स्टैम्प",highlight:"हाइलाइट",draw:"बनाएं",shape:"आकार",layer:"लेयर",sticker:"स्टिकर",frame:"फ्रेम",filter:"फ़िल्टर",effect:"प्रभाव",brightness:"चमक",contrast:"कंट्रास्ट",sharpness:"तीक्ष्णता",strength:"मजबूती",mode:"मोड",style:"शैली",position:"स्थिति",layout:"लेआउट",columns:"कॉलम",rows:"पंक्तियां",sheet:"शीट",copies:"कॉपी",margin:"मार्जिन",unit:"इकाई",value:"मान",number:"संख्या",word:"शब्द",words:"शब्द",character:"अक्षर",line:"पंक्ति",table:"तालिका",chart:"चार्ट",data:"डेटा",audio:"ऑडियो",video:"वीडियो",speed:"गति",volume:"वॉल्यूम",language2:"भाषा",open:"खोलें",close:"बंद करें",show:"दिखाएं",hide:"छिपाएं",auto:"ऑटो",detect:"पहचानें",light:"हल्का",protect:"सुरक्षित करें",inside:"अंदर",mark:"निशान",cleanup:"सफाई",engine:"इंजन",available:"उपलब्ध",best:"सर्वोत्तम",built:"बिल्ट-इन",working:"कार्य",smaller:"छोटा",sharpest:"सबसे तेज़",recommended:"अनुशंसित",balanced:"संतुलित",sharper:"अधिक तेज़",large:"बड़ा",fastest:"सबसे तेज़",safest:"सबसे सुरक्षित",phones:"फोन",entire:"पूरी",chosen:"चुने हुए",list:"सूची",below:"नीचे",above:"ऊपर",here:"यहां",drop:"छोड़ें",browse:"ब्राउज़ करें",tap:"टैप करें",click:"क्लिक करें",drag:"खींचें",place:"रखें",placed:"रखा गया",type2:"लिखें",your:"आपका",you:"आप",with:"के साथ",without:"बिना",from:"से",into:"में",for:"के लिए",and:"और",or:"या",the:"",a:"",an:"",to:"को",of:"का",in:"में",on:"पर",per:"प्रति",under:"नीचे",over:"ऊपर",between:"बीच",every:"हर",many:"कई",one:"एक",two:"दो",how:"कैसे",what:"क्या",when:"कब",why:"क्यों",questions:"प्रश्न",frequently:"अक्सर",asked:"पूछे गए",works:"काम करता है",how2:"कैसे",lasso:"लासो",cover:"ढकें",box:"बॉक्स",prev:"पिछला",it:"इसे"},
+bn:{add:"যোগ করুন",remove:"সরান",delete:"মুছুন",edit:"সম্পাদনা",save:"সেভ করুন",download:"ডাউনলোড",upload:"আপলোড",select:"নির্বাচন",choose:"বাছুন",file:"ফাইল",files:"ফাইল",image:"ছবি",images:"ছবি",photo:"ছবি",photos:"ছবি",page:"পৃষ্ঠা",pages:"পৃষ্ঠা",text:"টেক্সট",size:"আকার",width:"প্রস্থ",height:"উচ্চতা",colour:"রঙ",color:"রঙ",background:"ব্যাকগ্রাউন্ড",format:"ফরম্যাট",quality:"মান",output:"আউটপুট",input:"ইনপুট",name:"নাম",title:"শিরোনাম",author:"লেখক",date:"তারিখ",time:"সময়",start:"শুরু",end:"শেষ",first:"প্রথম",last:"শেষ",next:"পরবর্তী",previous:"আগের",back:"ফিরুন",cancel:"বাতিল",clear:"পরিষ্কার",reset:"রিসেট",apply:"প্রয়োগ",preview:"প্রিভিউ",before:"আগে",after:"পরে",marked:"চিহ্নিত",brush:"ব্রাশ",rectangle:"আয়তক্ষেত্র",circle:"বৃত্ত",eraser:"ইরেজার",undo:"পূর্বাবস্থা",redo:"আবার",zoom:"জুম",fit:"ফিট",move:"সরান",scroll:"স্ক্রল",rotate:"ঘোরান",flip:"উল্টান",crop:"ক্রপ",resize:"আকার বদলান",compress:"ছোট করুন",convert:"রূপান্তর",merge:"জোড়া দিন",split:"ভাগ করুন",extract:"বের করুন",create:"তৈরি করুন",make:"তৈরি করুন",generate:"তৈরি করুন",check:"যাচাই",compare:"তুলনা",search:"খুঁজুন",find:"খুঁজুন",replace:"বদলান",copy:"কপি",paste:"পেস্ট",type:"ধরন",language:"ভাষা",settings:"সেটিংস",options:"বিকল্প",all:"সব",selected:"নির্বাচিত",current:"বর্তমান",only:"শুধু",each:"প্রতিটি",new:"নতুন",original:"মূল",result:"ফলাফল",watermark:"ওয়াটারমার্ক",signature:"স্বাক্ষর",password:"পাসওয়ার্ড",document:"নথি",documents:"নথি",form:"ফর্ম",forms:"ফর্ম",exam:"পরীক্ষা",scholarship:"বৃত্তি",tool:"টুল",tools:"টুল",free:"বিনামূল্যে",device:"ডিভাইস",stamp:"স্ট্যাম্প",highlight:"হাইলাইট",draw:"আঁকুন",shape:"আকার",layer:"লেয়ার",sticker:"স্টিকার",frame:"ফ্রেম",filter:"ফিল্টার",effect:"প্রভাব",brightness:"উজ্জ্বলতা",contrast:"কনট্রাস্ট",sharpness:"তীক্ষ্ণতা",strength:"শক্তি",mode:"মোড",style:"শৈলী",position:"অবস্থান",layout:"লেআউট",columns:"কলাম",rows:"সারি",sheet:"শিট",copies:"কপি",margin:"মার্জিন",unit:"একক",value:"মান",number:"সংখ্যা",word:"শব্দ",words:"শব্দ",character:"অক্ষর",line:"লাইন",table:"টেবিল",chart:"চার্ট",data:"ডেটা",audio:"অডিও",video:"ভিডিও",speed:"গতি",volume:"ভলিউম",open:"খুলুন",close:"বন্ধ",show:"দেখান",hide:"লুকান",auto:"অটো",detect:"শনাক্ত",light:"হালকা",protect:"সুরক্ষিত করুন",inside:"ভেতরে",mark:"দাগ",cleanup:"পরিষ্কার",engine:"ইঞ্জিন",available:"উপলব্ধ",best:"সেরা",working:"কাজের",smaller:"ছোট",sharpest:"সবচেয়ে তীক্ষ্ণ",recommended:"প্রস্তাবিত",balanced:"ভারসাম্যপূর্ণ",sharper:"আরও তীক্ষ্ণ",large:"বড়",fastest:"দ্রুততম",entire:"সম্পূর্ণ",chosen:"নির্বাচিত",list:"তালিকা",below:"নিচে",above:"উপরে",here:"এখানে",drop:"ছাড়ুন",browse:"ব্রাউজ",tap:"ট্যাপ",drag:"টানুন",place:"বসান",your:"আপনার",with:"সহ",without:"ছাড়া",from:"থেকে",for:"জন্য",and:"ও",or:"বা",to:"তে",of:"এর",in:"এ",on:"এ",per:"প্রতি",under:"নিচে",every:"প্রতিটি",many:"অনেক",one:"এক",two:"দুই",how:"কীভাবে",what:"কী",questions:"প্রশ্ন",frequently:"প্রায়ই",asked:"জিজ্ঞাসিত",works:"কাজ করে",lasso:"ল্যাসো",cover:"ঢাকুন",box:"বক্স",prev:"আগের",it:"এটি"},
+ur:{add:"شامل کریں",remove:"ہٹائیں",delete:"حذف کریں",edit:"تدوین",save:"محفوظ کریں",download:"ڈاؤن لوڈ",upload:"اپ لوڈ",select:"منتخب کریں",choose:"چنیں",file:"فائل",files:"فائلیں",image:"تصویر",images:"تصاویر",photo:"فوٹو",photos:"فوٹو",page:"صفحہ",pages:"صفحات",text:"متن",size:"سائز",width:"چوڑائی",height:"اونچائی",colour:"رنگ",color:"رنگ",background:"پس منظر",format:"فارمیٹ",quality:"معیار",output:"آؤٹ پٹ",input:"ان پٹ",name:"نام",title:"عنوان",author:"مصنف",date:"تاریخ",time:"وقت",start:"شروع",end:"اختتام",first:"پہلا",last:"آخری",next:"اگلا",previous:"پچھلا",back:"واپس",cancel:"منسوخ",clear:"صاف کریں",reset:"ری سیٹ",apply:"لاگو کریں",preview:"پری ویو",before:"پہلے",after:"بعد",marked:"نشان زدہ",brush:"برش",rectangle:"مستطیل",circle:"دائرہ",eraser:"ایریزر",undo:"واپس لیں",redo:"دوبارہ",zoom:"زوم",fit:"فٹ",move:"ہلائیں",scroll:"اسکرول",rotate:"گھمائیں",flip:"الٹیں",crop:"کراپ",resize:"سائز بدلیں",compress:"چھوٹا کریں",convert:"تبدیل کریں",merge:"جوڑیں",split:"تقسیم کریں",extract:"نکالیں",create:"بنائیں",make:"بنائیں",generate:"بنائیں",check:"جانچیں",compare:"موازنہ",search:"تلاش",find:"تلاش",replace:"بدلیں",copy:"کاپی",paste:"چسپاں",type:"قسم",language:"زبان",settings:"ترتیبات",options:"اختیارات",all:"تمام",selected:"منتخب",current:"موجودہ",only:"صرف",each:"ہر",new:"نیا",original:"اصل",result:"نتیجہ",watermark:"واٹر مارک",signature:"دستخط",password:"پاس ورڈ",document:"دستاویز",documents:"دستاویزات",form:"فارم",forms:"فارم",exam:"امتحان",scholarship:"اسکالرشپ",tool:"ٹول",tools:"ٹولز",free:"مفت",device:"آلہ",stamp:"اسٹیمپ",highlight:"ہائی لائٹ",draw:"بنائیں",shape:"شکل",layer:"لیئر",sticker:"اسٹیکر",frame:"فریم",filter:"فلٹر",effect:"اثر",brightness:"چمک",contrast:"کنٹراسٹ",sharpness:"تیزی",strength:"مضبوطی",mode:"موڈ",style:"انداز",position:"مقام",layout:"لے آؤٹ",columns:"کالم",rows:"قطاریں",sheet:"شیٹ",copies:"نقلیں",margin:"مارجن",unit:"اکائی",value:"قدر",number:"عدد",word:"لفظ",words:"الفاظ",character:"حرف",line:"سطر",table:"جدول",chart:"چارٹ",data:"ڈیٹا",audio:"آڈیو",video:"ویڈیو",speed:"رفتار",volume:"حجم",open:"کھولیں",close:"بند کریں",show:"دکھائیں",hide:"چھپائیں",auto:"خودکار",detect:"شناخت",light:"ہلکا",protect:"محفوظ کریں",inside:"اندر",mark:"نشان",cleanup:"صفائی",engine:"انجن",available:"دستیاب",best:"بہترین",working:"کام",smaller:"چھوٹا",recommended:"تجویز کردہ",balanced:"متوازن",large:"بڑا",entire:"مکمل",list:"فہرست",below:"نیچے",above:"اوپر",here:"یہاں",drop:"چھوڑیں",browse:"براؤز",tap:"ٹیپ",drag:"کھینچیں",place:"رکھیں",your:"آپ کا",with:"کے ساتھ",without:"بغیر",from:"سے",for:"کے لیے",and:"اور",or:"یا",to:"کو",of:"کا",in:"میں",on:"پر",per:"فی",under:"نیچے",every:"ہر",many:"کئی",one:"ایک",two:"دو",how:"کیسے",what:"کیا",questions:"سوالات",frequently:"اکثر",asked:"پوچھے گئے",works:"کام کرتا ہے",lasso:"لاسو",cover:"ڈھانپیں",box:"باکس",prev:"پچھلا",it:"اسے"},
+es:{add:"Añadir",remove:"Quitar",delete:"Eliminar",edit:"Editar",save:"Guardar",download:"Descargar",upload:"Subir",select:"Seleccionar",choose:"Elegir",file:"archivo",files:"archivos",image:"imagen",images:"imágenes",photo:"foto",photos:"fotos",page:"página",pages:"páginas",text:"texto",size:"tamaño",width:"ancho",height:"alto",colour:"color",color:"color",background:"fondo",format:"formato",quality:"calidad",output:"salida",input:"entrada",name:"nombre",title:"título",author:"autor",date:"fecha",time:"hora",start:"inicio",end:"fin",first:"primero",last:"último",next:"siguiente",previous:"anterior",back:"volver",cancel:"Cancelar",clear:"Limpiar",reset:"Restablecer",apply:"Aplicar",preview:"Vista previa",before:"antes",after:"después",marked:"marcado",brush:"pincel",rectangle:"rectángulo",circle:"círculo",eraser:"borrador",undo:"Deshacer",redo:"Rehacer",zoom:"zoom",fit:"ajustar",move:"mover",scroll:"desplazar",rotate:"girar",flip:"voltear",crop:"recortar",resize:"redimensionar",compress:"comprimir",convert:"convertir",merge:"unir",split:"dividir",extract:"extraer",create:"crear",make:"hacer",generate:"generar",check:"comprobar",compare:"comparar",search:"buscar",find:"buscar",replace:"reemplazar",copy:"copiar",paste:"pegar",type:"tipo",language:"idioma",settings:"ajustes",options:"opciones",all:"todo",selected:"seleccionado",current:"actual",only:"solo",each:"cada",new:"nuevo",original:"original",result:"resultado",watermark:"marca de agua",signature:"firma",password:"contraseña",document:"documento",documents:"documentos",form:"formulario",forms:"formularios",exam:"examen",scholarship:"beca",tool:"herramienta",tools:"herramientas",free:"gratis",device:"dispositivo",stamp:"sello",highlight:"resaltar",draw:"dibujar",shape:"forma",layer:"capa",sticker:"pegatina",frame:"marco",filter:"filtro",effect:"efecto",brightness:"brillo",contrast:"contraste",sharpness:"nitidez",strength:"fuerza",mode:"modo",style:"estilo",position:"posición",layout:"diseño",columns:"columnas",rows:"filas",sheet:"hoja",copies:"copias",margin:"margen",unit:"unidad",value:"valor",number:"número",word:"palabra",words:"palabras",character:"carácter",line:"línea",table:"tabla",chart:"gráfico",data:"datos",audio:"audio",video:"vídeo",speed:"velocidad",volume:"volumen",open:"abrir",close:"cerrar",show:"mostrar",hide:"ocultar",auto:"automático",detect:"detectar",light:"ligero",protect:"proteger",inside:"dentro",mark:"marca",cleanup:"limpieza",engine:"motor",available:"disponible",best:"mejor",working:"trabajo",smaller:"más pequeño",recommended:"recomendado",balanced:"equilibrado",large:"grande",entire:"completo",list:"lista",below:"abajo",above:"arriba",here:"aquí",drop:"suelta",browse:"explorar",tap:"toca",drag:"arrastra",place:"colocar",your:"tu",with:"con",without:"sin",from:"desde",for:"para",and:"y",or:"o",to:"a",of:"de",in:"en",on:"en",per:"por",under:"bajo",every:"cada",many:"muchos",one:"uno",two:"dos",how:"cómo",what:"qué",questions:"preguntas",frequently:"frecuentes",asked:"preguntadas",works:"funciona",lasso:"lazo",cover:"cubrir",box:"caja",prev:"anterior",it:"lo"},
+fr:{add:"Ajouter",remove:"Retirer",delete:"Supprimer",edit:"Éditer",save:"Enregistrer",download:"Télécharger",upload:"Envoyer",select:"Sélectionner",choose:"Choisir",file:"fichier",files:"fichiers",image:"image",images:"images",photo:"photo",photos:"photos",page:"page",pages:"pages",text:"texte",size:"taille",width:"largeur",height:"hauteur",colour:"couleur",color:"couleur",background:"arrière-plan",format:"format",quality:"qualité",output:"sortie",input:"entrée",name:"nom",title:"titre",author:"auteur",date:"date",time:"heure",start:"début",end:"fin",first:"premier",last:"dernier",next:"suivant",previous:"précédent",back:"retour",cancel:"Annuler",clear:"Effacer",reset:"Réinitialiser",apply:"Appliquer",preview:"Aperçu",before:"avant",after:"après",marked:"marqué",brush:"pinceau",rectangle:"rectangle",circle:"cercle",eraser:"gomme",undo:"Annuler",redo:"Rétablir",zoom:"zoom",fit:"ajuster",move:"déplacer",scroll:"défiler",rotate:"tourner",flip:"retourner",crop:"recadrer",resize:"redimensionner",compress:"compresser",convert:"convertir",merge:"fusionner",split:"diviser",extract:"extraire",create:"créer",make:"faire",generate:"générer",check:"vérifier",compare:"comparer",search:"rechercher",find:"trouver",replace:"remplacer",copy:"copier",paste:"coller",type:"type",language:"langue",settings:"réglages",options:"options",all:"tout",selected:"sélectionné",current:"actuel",only:"seulement",each:"chaque",new:"nouveau",original:"original",result:"résultat",watermark:"filigrane",signature:"signature",password:"mot de passe",document:"document",documents:"documents",form:"formulaire",forms:"formulaires",exam:"examen",scholarship:"bourse",tool:"outil",tools:"outils",free:"gratuit",device:"appareil",stamp:"tampon",highlight:"surligner",draw:"dessiner",shape:"forme",layer:"calque",sticker:"autocollant",frame:"cadre",filter:"filtre",effect:"effet",brightness:"luminosité",contrast:"contraste",sharpness:"netteté",strength:"force",mode:"mode",style:"style",position:"position",layout:"mise en page",columns:"colonnes",rows:"lignes",sheet:"feuille",copies:"copies",margin:"marge",unit:"unité",value:"valeur",number:"nombre",word:"mot",words:"mots",character:"caractère",line:"ligne",table:"tableau",chart:"graphique",data:"données",audio:"audio",video:"vidéo",speed:"vitesse",volume:"volume",open:"ouvrir",close:"fermer",show:"afficher",hide:"masquer",auto:"automatique",detect:"détecter",light:"léger",protect:"protéger",inside:"à l'intérieur",mark:"marque",cleanup:"nettoyage",engine:"moteur",available:"disponible",best:"meilleur",working:"travail",smaller:"plus petit",recommended:"recommandé",balanced:"équilibré",large:"grand",entire:"entier",list:"liste",below:"ci-dessous",above:"ci-dessus",here:"ici",drop:"déposez",browse:"parcourir",tap:"touchez",drag:"glissez",place:"placer",your:"votre",with:"avec",without:"sans",from:"de",for:"pour",and:"et",or:"ou",to:"à",of:"de",in:"dans",on:"sur",per:"par",under:"sous",every:"chaque",many:"plusieurs",one:"un",two:"deux",how:"comment",what:"quoi",questions:"questions",frequently:"fréquentes",asked:"posées",works:"fonctionne",lasso:"lasso",cover:"couvrir",box:"boîte",prev:"précédent",it:"le"},
+de:{add:"Hinzufügen",remove:"Entfernen",delete:"Löschen",edit:"Bearbeiten",save:"Speichern",download:"Herunterladen",upload:"Hochladen",select:"Auswählen",choose:"Wählen",file:"Datei",files:"Dateien",image:"Bild",images:"Bilder",photo:"Foto",photos:"Fotos",page:"Seite",pages:"Seiten",text:"Text",size:"Größe",width:"Breite",height:"Höhe",colour:"Farbe",color:"Farbe",background:"Hintergrund",format:"Format",quality:"Qualität",output:"Ausgabe",input:"Eingabe",name:"Name",title:"Titel",author:"Autor",date:"Datum",time:"Zeit",start:"Start",end:"Ende",first:"erste",last:"letzte",next:"nächste",previous:"vorherige",back:"zurück",cancel:"Abbrechen",clear:"Leeren",reset:"Zurücksetzen",apply:"Anwenden",preview:"Vorschau",before:"vorher",after:"nachher",marked:"markiert",brush:"Pinsel",rectangle:"Rechteck",circle:"Kreis",eraser:"Radierer",undo:"Rückgängig",redo:"Wiederholen",zoom:"Zoom",fit:"Anpassen",move:"Verschieben",scroll:"Scrollen",rotate:"Drehen",flip:"Spiegeln",crop:"Zuschneiden",resize:"Größe ändern",compress:"Komprimieren",convert:"Konvertieren",merge:"Zusammenführen",split:"Teilen",extract:"Extrahieren",create:"Erstellen",make:"Erstellen",generate:"Generieren",check:"Prüfen",compare:"Vergleichen",search:"Suchen",find:"Finden",replace:"Ersetzen",copy:"Kopieren",paste:"Einfügen",type:"Typ",language:"Sprache",settings:"Einstellungen",options:"Optionen",all:"alle",selected:"ausgewählt",current:"aktuell",only:"nur",each:"jede",new:"neu",original:"Original",result:"Ergebnis",watermark:"Wasserzeichen",signature:"Signatur",password:"Passwort",document:"Dokument",documents:"Dokumente",form:"Formular",forms:"Formulare",exam:"Prüfung",scholarship:"Stipendium",tool:"Werkzeug",tools:"Werkzeuge",free:"kostenlos",device:"Gerät",stamp:"Stempel",highlight:"Markieren",draw:"Zeichnen",shape:"Form",layer:"Ebene",sticker:"Sticker",frame:"Rahmen",filter:"Filter",effect:"Effekt",brightness:"Helligkeit",contrast:"Kontrast",sharpness:"Schärfe",strength:"Stärke",mode:"Modus",style:"Stil",position:"Position",layout:"Layout",columns:"Spalten",rows:"Zeilen",sheet:"Blatt",copies:"Kopien",margin:"Rand",unit:"Einheit",value:"Wert",number:"Nummer",word:"Wort",words:"Wörter",character:"Zeichen",line:"Zeile",table:"Tabelle",chart:"Diagramm",data:"Daten",audio:"Audio",video:"Video",speed:"Geschwindigkeit",volume:"Lautstärke",open:"öffnen",close:"schließen",show:"zeigen",hide:"ausblenden",auto:"automatisch",detect:"erkennen",light:"hell",protect:"schützen",inside:"innen",mark:"Markierung",cleanup:"Bereinigung",engine:"Engine",available:"verfügbar",best:"beste",working:"Arbeits",smaller:"kleiner",recommended:"empfohlen",balanced:"ausgewogen",large:"groß",entire:"gesamte",list:"Liste",below:"unten",above:"oben",here:"hier",drop:"ablegen",browse:"durchsuchen",tap:"tippen",drag:"ziehen",place:"platzieren",your:"Ihre",with:"mit",without:"ohne",from:"von",for:"für",and:"und",or:"oder",to:"zu",of:"von",in:"in",on:"auf",per:"pro",under:"unter",every:"jede",many:"viele",one:"eins",two:"zwei",how:"wie",what:"was",questions:"Fragen",frequently:"häufig",asked:"gestellt",works:"funktioniert",lasso:"Lasso",cover:"abdecken",box:"Box",prev:"zurück",it:"es"},
+pt:{add:"Adicionar",remove:"Remover",delete:"Excluir",edit:"Editar",save:"Salvar",download:"Baixar",upload:"Enviar",select:"Selecionar",choose:"Escolher",file:"arquivo",files:"arquivos",image:"imagem",images:"imagens",photo:"foto",photos:"fotos",page:"página",pages:"páginas",text:"texto",size:"tamanho",width:"largura",height:"altura",colour:"cor",color:"cor",background:"fundo",format:"formato",quality:"qualidade",output:"saída",input:"entrada",name:"nome",title:"título",author:"autor",date:"data",time:"hora",start:"início",end:"fim",first:"primeiro",last:"último",next:"próximo",previous:"anterior",back:"voltar",cancel:"Cancelar",clear:"Limpar",reset:"Redefinir",apply:"Aplicar",preview:"Prévia",before:"antes",after:"depois",marked:"marcado",brush:"pincel",rectangle:"retângulo",circle:"círculo",eraser:"borracha",undo:"Desfazer",redo:"Refazer",zoom:"zoom",fit:"ajustar",move:"mover",scroll:"rolar",rotate:"girar",flip:"inverter",crop:"cortar",resize:"redimensionar",compress:"comprimir",convert:"converter",merge:"unir",split:"dividir",extract:"extrair",create:"criar",make:"fazer",generate:"gerar",check:"verificar",compare:"comparar",search:"buscar",find:"encontrar",replace:"substituir",copy:"copiar",paste:"colar",type:"tipo",language:"idioma",settings:"configurações",options:"opções",all:"tudo",selected:"selecionado",current:"atual",only:"apenas",each:"cada",new:"novo",original:"original",result:"resultado",watermark:"marca d'água",signature:"assinatura",password:"senha",document:"documento",documents:"documentos",form:"formulário",forms:"formulários",exam:"exame",scholarship:"bolsa",tool:"ferramenta",tools:"ferramentas",free:"grátis",device:"aparelho",stamp:"carimbo",highlight:"destacar",draw:"desenhar",shape:"forma",layer:"camada",sticker:"adesivo",frame:"moldura",filter:"filtro",effect:"efeito",brightness:"brilho",contrast:"contraste",sharpness:"nitidez",strength:"força",mode:"modo",style:"estilo",position:"posição",layout:"layout",columns:"colunas",rows:"linhas",sheet:"planilha",copies:"cópias",margin:"margem",unit:"unidade",value:"valor",number:"número",word:"palavra",words:"palavras",character:"caractere",line:"linha",table:"tabela",chart:"gráfico",data:"dados",audio:"áudio",video:"vídeo",speed:"velocidade",volume:"volume",open:"abrir",close:"fechar",show:"mostrar",hide:"ocultar",auto:"automático",detect:"detectar",light:"leve",protect:"proteger",inside:"dentro",mark:"marca",cleanup:"limpeza",engine:"motor",available:"disponível",best:"melhor",working:"trabalho",smaller:"menor",recommended:"recomendado",balanced:"equilibrado",large:"grande",entire:"inteiro",list:"lista",below:"abaixo",above:"acima",here:"aqui",drop:"solte",browse:"navegar",tap:"toque",drag:"arraste",place:"colocar",your:"seu",with:"com",without:"sem",from:"de",for:"para",and:"e",or:"ou",to:"para",of:"de",in:"em",on:"em",per:"por",under:"sob",every:"cada",many:"muitos",one:"um",two:"dois",how:"como",what:"o quê",questions:"perguntas",frequently:"frequentes",asked:"feitas",works:"funciona",lasso:"laço",cover:"cobrir",box:"caixa",prev:"anterior",it:"o"},
+ar:{add:"إضافة",remove:"إزالة",delete:"حذف",edit:"تحرير",save:"حفظ",download:"تنزيل",upload:"رفع",select:"تحديد",choose:"اختيار",file:"ملف",files:"ملفات",image:"صورة",images:"صور",photo:"صورة",photos:"صور",page:"صفحة",pages:"صفحات",text:"نص",size:"حجم",width:"عرض",height:"ارتفاع",colour:"لون",color:"لون",background:"خلفية",format:"صيغة",quality:"جودة",output:"إخراج",input:"إدخال",name:"اسم",title:"عنوان",author:"مؤلف",date:"تاريخ",time:"وقت",start:"بداية",end:"نهاية",first:"أول",last:"آخر",next:"التالي",previous:"السابق",back:"عودة",cancel:"إلغاء",clear:"مسح",reset:"إعادة تعيين",apply:"تطبيق",preview:"معاينة",before:"قبل",after:"بعد",marked:"محدد",brush:"فرشاة",rectangle:"مستطيل",circle:"دائرة",eraser:"ممحاة",undo:"تراجع",redo:"إعادة",zoom:"تكبير",fit:"ملاءمة",move:"نقل",scroll:"تمرير",rotate:"تدوير",flip:"قلب",crop:"قص",resize:"تغيير الحجم",compress:"ضغط",convert:"تحويل",merge:"دمج",split:"تقسيم",extract:"استخراج",create:"إنشاء",make:"صنع",generate:"توليد",check:"فحص",compare:"مقارنة",search:"بحث",find:"بحث",replace:"استبدال",copy:"نسخ",paste:"لصق",type:"نوع",language:"لغة",settings:"إعدادات",options:"خيارات",all:"الكل",selected:"محدد",current:"حالي",only:"فقط",each:"كل",new:"جديد",original:"أصلي",result:"نتيجة",watermark:"علامة مائية",signature:"توقيع",password:"كلمة مرور",document:"مستند",documents:"مستندات",form:"نموذج",forms:"نماذج",exam:"امتحان",scholarship:"منحة",tool:"أداة",tools:"أدوات",free:"مجاني",device:"جهاز",stamp:"ختم",highlight:"تمييز",draw:"رسم",shape:"شكل",layer:"طبقة",sticker:"ملصق",frame:"إطار",filter:"مرشح",effect:"تأثير",brightness:"سطوع",contrast:"تباين",sharpness:"حدة",strength:"قوة",mode:"وضع",style:"نمط",position:"موضع",layout:"تخطيط",columns:"أعمدة",rows:"صفوف",sheet:"ورقة",copies:"نسخ",margin:"هامش",unit:"وحدة",value:"قيمة",number:"رقم",word:"كلمة",words:"كلمات",character:"حرف",line:"سطر",table:"جدول",chart:"رسم",data:"بيانات",audio:"صوت",video:"فيديو",speed:"سرعة",volume:"حجم الصوت",open:"فتح",close:"إغلاق",show:"إظهار",hide:"إخفاء",auto:"تلقائي",detect:"اكتشاف",light:"خفيف",protect:"حماية",inside:"داخل",mark:"علامة",cleanup:"تنظيف",engine:"محرك",available:"متاح",best:"أفضل",working:"عمل",smaller:"أصغر",recommended:"موصى به",balanced:"متوازن",large:"كبير",entire:"كامل",list:"قائمة",below:"أسفل",above:"أعلى",here:"هنا",drop:"أفلت",browse:"تصفح",tap:"انقر",drag:"اسحب",place:"ضع",your:"خاصتك",with:"مع",without:"بدون",from:"من",for:"لأجل",and:"و",or:"أو",to:"إلى",of:"من",in:"في",on:"على",per:"لكل",under:"تحت",every:"كل",many:"كثير",one:"واحد",two:"اثنان",how:"كيف",what:"ماذا",questions:"أسئلة",frequently:"شائعة",asked:"مطروحة",works:"يعمل",lasso:"لاسو",cover:"تغطية",box:"صندوق",prev:"السابق",it:"ه"},
+id:{add:"Tambah",remove:"Hapus",delete:"Hapus",edit:"Edit",save:"Simpan",download:"Unduh",upload:"Unggah",select:"Pilih",choose:"Pilih",file:"file",files:"file",image:"gambar",images:"gambar",photo:"foto",photos:"foto",page:"halaman",pages:"halaman",text:"teks",size:"ukuran",width:"lebar",height:"tinggi",colour:"warna",color:"warna",background:"latar",format:"format",quality:"kualitas",output:"keluaran",input:"masukan",name:"nama",title:"judul",author:"penulis",date:"tanggal",time:"waktu",start:"mulai",end:"akhir",first:"pertama",last:"terakhir",next:"berikutnya",previous:"sebelumnya",back:"kembali",cancel:"Batal",clear:"Bersihkan",reset:"Atur ulang",apply:"Terapkan",preview:"Pratinjau",before:"sebelum",after:"sesudah",marked:"ditandai",brush:"kuas",rectangle:"persegi panjang",circle:"lingkaran",eraser:"penghapus",undo:"Urungkan",redo:"Ulangi",zoom:"zoom",fit:"pas",move:"pindah",scroll:"gulir",rotate:"putar",flip:"balik",crop:"potong",resize:"ubah ukuran",compress:"kompres",convert:"konversi",merge:"gabung",split:"bagi",extract:"ekstrak",create:"buat",make:"buat",generate:"buat",check:"periksa",compare:"bandingkan",search:"cari",find:"temukan",replace:"ganti",copy:"salin",paste:"tempel",type:"jenis",language:"bahasa",settings:"pengaturan",options:"opsi",all:"semua",selected:"terpilih",current:"saat ini",only:"hanya",each:"setiap",new:"baru",original:"asli",result:"hasil",watermark:"watermark",signature:"tanda tangan",password:"kata sandi",document:"dokumen",documents:"dokumen",form:"formulir",forms:"formulir",exam:"ujian",scholarship:"beasiswa",tool:"alat",tools:"alat",free:"gratis",device:"perangkat",stamp:"stempel",highlight:"sorot",draw:"gambar",shape:"bentuk",layer:"lapisan",sticker:"stiker",frame:"bingkai",filter:"filter",effect:"efek",brightness:"kecerahan",contrast:"kontras",sharpness:"ketajaman",strength:"kekuatan",mode:"mode",style:"gaya",position:"posisi",layout:"tata letak",columns:"kolom",rows:"baris",sheet:"lembar",copies:"salinan",margin:"margin",unit:"satuan",value:"nilai",number:"angka",word:"kata",words:"kata",character:"karakter",line:"baris",table:"tabel",chart:"grafik",data:"data",audio:"audio",video:"video",speed:"kecepatan",volume:"volume",open:"buka",close:"tutup",show:"tampilkan",hide:"sembunyikan",auto:"otomatis",detect:"deteksi",light:"ringan",protect:"lindungi",inside:"di dalam",mark:"tanda",cleanup:"pembersihan",engine:"mesin",available:"tersedia",best:"terbaik",working:"kerja",smaller:"lebih kecil",recommended:"disarankan",balanced:"seimbang",large:"besar",entire:"seluruh",list:"daftar",below:"di bawah",above:"di atas",here:"di sini",drop:"letakkan",browse:"jelajahi",tap:"ketuk",drag:"seret",place:"letakkan",your:"kamu",with:"dengan",without:"tanpa",from:"dari",for:"untuk",and:"dan",or:"atau",to:"ke",of:"dari",in:"di",on:"di",per:"per",under:"di bawah",every:"setiap",many:"banyak",one:"satu",two:"dua",how:"bagaimana",what:"apa",questions:"pertanyaan",frequently:"sering",asked:"ditanyakan",works:"bekerja",lasso:"laso",cover:"tutup",box:"kotak",prev:"sebelumnya",it:"itu"},
+ja:{add:"追加",remove:"削除",delete:"削除",edit:"編集",save:"保存",download:"ダウンロード",upload:"アップロード",select:"選択",choose:"選ぶ",file:"ファイル",files:"ファイル",image:"画像",images:"画像",photo:"写真",photos:"写真",page:"ページ",pages:"ページ",text:"テキスト",size:"サイズ",width:"幅",height:"高さ",colour:"色",color:"色",background:"背景",format:"形式",quality:"品質",output:"出力",input:"入力",name:"名前",title:"タイトル",author:"著者",date:"日付",time:"時刻",start:"開始",end:"終了",first:"最初",last:"最後",next:"次",previous:"前",back:"戻る",cancel:"キャンセル",clear:"クリア",reset:"リセット",apply:"適用",preview:"プレビュー",before:"前",after:"後",marked:"マーク済み",brush:"ブラシ",rectangle:"長方形",circle:"円",eraser:"消しゴム",undo:"元に戻す",redo:"やり直す",zoom:"ズーム",fit:"合わせる",move:"移動",scroll:"スクロール",rotate:"回転",flip:"反転",crop:"切り抜き",resize:"サイズ変更",compress:"圧縮",convert:"変換",merge:"結合",split:"分割",extract:"抽出",create:"作成",make:"作成",generate:"生成",check:"確認",compare:"比較",search:"検索",find:"探す",replace:"置換",copy:"コピー",paste:"貼り付け",type:"種類",language:"言語",settings:"設定",options:"オプション",all:"すべて",selected:"選択済み",current:"現在",only:"のみ",each:"各",new:"新規",original:"元の",result:"結果",watermark:"透かし",signature:"署名",password:"パスワード",document:"文書",documents:"文書",form:"フォーム",forms:"フォーム",exam:"試験",scholarship:"奨学金",tool:"ツール",tools:"ツール",free:"無料",device:"端末",stamp:"スタンプ",highlight:"ハイライト",draw:"描く",shape:"図形",layer:"レイヤー",sticker:"ステッカー",frame:"フレーム",filter:"フィルター",effect:"効果",brightness:"明るさ",contrast:"コントラスト",sharpness:"シャープさ",strength:"強さ",mode:"モード",style:"スタイル",position:"位置",layout:"レイアウト",columns:"列",rows:"行",sheet:"シート",copies:"コピー",margin:"余白",unit:"単位",value:"値",number:"数",word:"単語",words:"単語",character:"文字",line:"行",table:"表",chart:"グラフ",data:"データ",audio:"音声",video:"動画",speed:"速度",volume:"音量",open:"開く",close:"閉じる",show:"表示",hide:"隠す",auto:"自動",detect:"検出",light:"薄い",protect:"保護",inside:"中",mark:"マーク",cleanup:"クリーンアップ",engine:"エンジン",available:"利用可能",best:"最適",working:"作業",smaller:"小さい",recommended:"推奨",balanced:"バランス",large:"大きい",entire:"全体",list:"リスト",below:"下",above:"上",here:"ここ",drop:"ドロップ",browse:"参照",tap:"タップ",drag:"ドラッグ",place:"配置",your:"あなたの",with:"付き",without:"なし",from:"から",for:"用",and:"と",or:"または",to:"へ",of:"の",in:"内",on:"上",per:"あたり",under:"下",every:"各",many:"多数",one:"1つ",two:"2つ",how:"方法",what:"何",questions:"質問",frequently:"よくある",asked:"質問",works:"仕組み",lasso:"投げ縄",cover:"カバー",box:"ボックス",prev:"前",it:"それ"},
+zh:{add:"添加",remove:"移除",delete:"删除",edit:"编辑",save:"保存",download:"下载",upload:"上传",select:"选择",choose:"选择",file:"文件",files:"文件",image:"图片",images:"图片",photo:"照片",photos:"照片",page:"页面",pages:"页面",text:"文字",size:"大小",width:"宽度",height:"高度",colour:"颜色",color:"颜色",background:"背景",format:"格式",quality:"质量",output:"输出",input:"输入",name:"名称",title:"标题",author:"作者",date:"日期",time:"时间",start:"开始",end:"结束",first:"第一",last:"最后",next:"下一",previous:"上一",back:"返回",cancel:"取消",clear:"清除",reset:"重置",apply:"应用",preview:"预览",before:"之前",after:"之后",marked:"已标记",brush:"画笔",rectangle:"矩形",circle:"圆形",eraser:"橡皮擦",undo:"撤销",redo:"重做",zoom:"缩放",fit:"适应",move:"移动",scroll:"滚动",rotate:"旋转",flip:"翻转",crop:"裁剪",resize:"调整大小",compress:"压缩",convert:"转换",merge:"合并",split:"拆分",extract:"提取",create:"创建",make:"制作",generate:"生成",check:"检查",compare:"比较",search:"搜索",find:"查找",replace:"替换",copy:"复制",paste:"粘贴",type:"类型",language:"语言",settings:"设置",options:"选项",all:"全部",selected:"已选",current:"当前",only:"仅",each:"每个",new:"新",original:"原始",result:"结果",watermark:"水印",signature:"签名",password:"密码",document:"文档",documents:"文档",form:"表单",forms:"表单",exam:"考试",scholarship:"奖学金",tool:"工具",tools:"工具",free:"免费",device:"设备",stamp:"印章",highlight:"高亮",draw:"绘制",shape:"形状",layer:"图层",sticker:"贴纸",frame:"相框",filter:"滤镜",effect:"效果",brightness:"亮度",contrast:"对比度",sharpness:"锐度",strength:"强度",mode:"模式",style:"样式",position:"位置",layout:"布局",columns:"列",rows:"行",sheet:"表",copies:"副本",margin:"边距",unit:"单位",value:"值",number:"数字",word:"词",words:"词",character:"字符",line:"行",table:"表格",chart:"图表",data:"数据",audio:"音频",video:"视频",speed:"速度",volume:"音量",open:"打开",close:"关闭",show:"显示",hide:"隐藏",auto:"自动",detect:"检测",light:"浅色",protect:"保护",inside:"内部",mark:"标记",cleanup:"清理",engine:"引擎",available:"可用",best:"最佳",working:"工作",smaller:"更小",recommended:"推荐",balanced:"均衡",large:"大",entire:"整个",list:"列表",below:"下方",above:"上方",here:"这里",drop:"拖放",browse:"浏览",tap:"点按",drag:"拖动",place:"放置",your:"您的",with:"带",without:"无",from:"从",for:"用于",and:"和",or:"或",to:"到",of:"的",in:"在",on:"在",per:"每",under:"以下",every:"每个",many:"许多",one:"一",two:"二",how:"如何",what:"什么",questions:"问题",frequently:"常见",asked:"问题",works:"工作",lasso:"套索",cover:"遮盖",box:"框",prev:"上一个",it:"它"}
+};
+function translateShortText(text){
+  const dict = WORD_I18N[currentLanguage];
+  if (!dict) return text;
+  const trimmed = String(text).trim();
+  if (!trimmed || trimmed.length > 90) return text;
+  const tokens = trimmed.split(/(\s+)/);
+  let alpha = 0, hit = 0;
+  const out = tokens.map(tok => {
+    const m = tok.match(/^([^A-Za-z]*)([A-Za-z][A-Za-z'-]*)([^A-Za-z]*)$/);
+    if (!m) return tok;
+    alpha++;
+    const w = dict[m[2].toLowerCase()];
+    if (w === undefined) return tok;
+    hit++;
+    return m[1] + w + m[3];
+  });
+  if (!alpha || hit / alpha < 0.5) return text;
+  return out.join("").replace(/\s{2,}/g, " ").trim() || text;
+}
+
 const originalOptionText = new WeakMap();
+const originalAttrText = new WeakMap();
+function translateNodeText(node){
+  if (!originalOptionText.has(node)) originalOptionText.set(node, node.nodeValue);
+  const original = originalOptionText.get(node);
+  if (currentLanguage === "en"){ node.nodeValue = original; return; }
+  const trimmed = original.trim();
+  if (!trimmed) return;
+  const key = PHRASE_MAP[trimmed];
+  if (key){
+    const idx = PHRASE_KEYS.indexOf(key);
+    const translated = PHRASE_I18N[currentLanguage] && PHRASE_I18N[currentLanguage][idx];
+    if (translated){ node.nodeValue = original.replace(trimmed, translated); return; }
+  }
+  const parent = node.parentElement;
+  if (parent && parent.closest(".note,.wm-hint,.wm-status,.status,.spec-card")) return;
+  if (trimmed.length <= 64 && trimmed.split(/\s+/).length <= 7){
+    const translated = translateShortText(trimmed);
+    if (translated !== trimmed) node.nodeValue = original.replace(trimmed, translated);
+  }
+}
 function translateOptionsInPlace(){
   const box = $("optionsBox");
   if (!box) return;
   const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(node => {
-    if (!originalOptionText.has(node)) originalOptionText.set(node, node.nodeValue);
-    const original = originalOptionText.get(node);
-    const trimmed = original.trim();
-    const key = PHRASE_MAP[trimmed];
-    if (!key || currentLanguage === "en"){ node.nodeValue = original; return; }
-    const idx = PHRASE_KEYS.indexOf(key);
-    const translated = PHRASE_I18N[currentLanguage] && PHRASE_I18N[currentLanguage][idx];
-    if (translated) node.nodeValue = original.replace(trimmed, translated);
+  nodes.forEach(translateNodeText);
+  box.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el => {
+    ["placeholder", "aria-label", "title"].forEach(attr => {
+      if (!el.hasAttribute(attr)) return;
+      let store = originalAttrText.get(el);
+      if (!store){ store = {}; originalAttrText.set(el, store); }
+      if (!(attr in store)) store[attr] = el.getAttribute(attr);
+      const original = store[attr];
+      el.setAttribute(attr, currentLanguage === "en" ? original
+        : translateShortText(original));
+    });
+  });
+}
+/* Headings, buttons and labels outside the workspace that do not carry a
+   data-i18n key yet (FAQ summaries, cards, sheets, bottom bar). */
+function translateStaticShortText(){
+  const els = document.querySelectorAll(
+    "h2,h3,summary,button,label,.job-card p,.coverage-card h3,.faq summary");
+  els.forEach(el => {
+    if (el.closest("#optionsBox,#toolGrid,#catTabs,#browseCats,#languageGrid,select")) return;
+    if (el.hasAttribute("data-i18n") || el.hasAttribute("data-start") ||
+        el.hasAttribute("data-jump") || el.hasAttribute("data-lang-option")) return;
+    if (el.querySelector("[data-i18n]")) return;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(translateNodeText);
   });
 }
 function refreshWorkspaceText(){
@@ -2627,6 +3534,7 @@ function applyLanguage(code, opts){
   refreshWorkspaceText();
   renderFiles();
   translateOptionsInPlace();
+  translateStaticShortText();
   if (opts && opts.updateUrl){
     try {
       const params = new URLSearchParams(window.location.search);
@@ -7120,7 +8028,7 @@ const wmState = {
   mode:null, items:[], itemsByKey:{}, pdf:null, current:0,
   tool:"brush", brush:38, sensitivity:50, view:"marked", zoom:1,
   settings:{ engine:"auto", format:"jpg", workSize:2048, dpi:150,
-             scope:"all", shared:true, autoEach:false, pages:"" },
+             scope:"all", shared:true, autoEach:false, pages:"", protect:true },
   busy:false, cancel:false, loadToken:0, drawing:false, shape:null,
   lastPoint:null, hover:null, pointers:new Map(), pinch:null, panStart:null,
   cursor:{ x:0.5, y:0.5, show:false }, tint:null, raf:0, mixed:false
@@ -7211,14 +8119,93 @@ async function wmUndoRedo(which){
                                : "Redone. The red area is what will be cleaned.");
 }
 
-/* ---- auto-detect: propose a mask for faint / low-opacity marks ----
-   Heuristic, not AI: a watermark pixel sits a small-to-moderate distance
-   from its local background (large-radius blur), while real text/photos
-   usually differ strongly. Candidate blobs are then filtered by size and
-   repetition (repeated similar-sized blobs, like tiled watermark letters,
-   are kept more readily than one huge blob). The result is only a
-   proposal shown in red for review and editing. */
-function wmAutoMask(source, sensitivity){
+/* ---- find the watermark: propose a mask for faint / low-opacity marks ----
+   How it works (plain version): a watermark is usually a see-through
+   overlay, so its pixels sit a small, even distance away from the picture
+   underneath, and its strokes are wide. Real text and photo detail are
+   either much stronger or much thinner. So we measure, for every pixel,
+   how far it is from a "background" estimate made with large-area
+   morphology (closing for darker-than-background marks, opening for
+   brighter ones), reject thin structures with a small-area top-hat, then
+   keep blob-shaped components from whichever side (darker or brighter)
+   explains the picture better. The result is only a proposal shown in
+   red; the user can paint, rub out or undo before anything is applied.
+   The same evidence "tightens" a rough hand-drawn circle down to just
+   the watermark strokes, so text/photo inside the circle is protected. */
+let wmEvidenceCache = { source:null, ev:null };
+function wmSlidePass(src, w, h, r, wantMax, horizontal){
+  const out = new src.constructor(w * h);
+  const deque = new Int32Array(Math.max(w, h) + 2);
+  if (horizontal){
+    for (let y = 0; y < h; y++){
+      const row = y * w;
+      let head = 0, tail = 0;
+      for (let i = 0; i < w + r; i++){
+        if (i < w){
+          const v = src[row + i];
+          while (tail > head){
+            const bv = src[row + deque[tail - 1]];
+            if (wantMax ? bv <= v : bv >= v) tail--; else break;
+          }
+          deque[tail++] = i;
+        }
+        if (deque[head] <= i - 2 * r - 1) head++;
+        if (i >= r) out[row + i - r] = src[row + deque[head]];
+      }
+    }
+  } else {
+    for (let x = 0; x < w; x++){
+      let head = 0, tail = 0;
+      for (let i = 0; i < h + r; i++){
+        if (i < h){
+          const v = src[i * w + x];
+          while (tail > head){
+            const bv = src[deque[tail - 1] * w + x];
+            if (wantMax ? bv <= v : bv >= v) tail--; else break;
+          }
+          deque[tail++] = i;
+        }
+        if (deque[head] <= i - 2 * r - 1) head++;
+        if (i >= r) out[(i - r) * w + x] = src[deque[head] * w + x];
+      }
+    }
+  }
+  return out;
+}
+function wmGreyDilate(src, w, h, r){
+  return wmSlidePass(wmSlidePass(src, w, h, r, true, true), w, h, r, true, false);
+}
+function wmGreyErode(src, w, h, r){
+  return wmSlidePass(wmSlidePass(src, w, h, r, false, true), w, h, r, false, false);
+}
+function wmGreyClosing(src, w, h, r){ return wmGreyErode(wmGreyDilate(src, w, h, r), w, h, r); }
+function wmGreyOpening(src, w, h, r){ return wmGreyDilate(wmGreyErode(src, w, h, r), w, h, r); }
+function wmMedian3(data, w, h, channel){
+  /* separable median-of-3 (across, then down): kills camera/JPEG noise
+     while keeping real edges sharp, and is fast on phones */
+  const tmp = new Float32Array(w * h);
+  const out = new Float32Array(w * h);
+  const med3 = (a, b, c) => a < b ? (b < c ? b : (a < c ? c : a))
+                                  : (a < c ? a : (b < c ? c : b));
+  for (let y = 0; y < h; y++){
+    const row = y * w;
+    for (let x = 0; x < w; x++){
+      const x0 = x > 0 ? x - 1 : 0, x1 = x < w - 1 ? x + 1 : w - 1;
+      tmp[row + x] = med3(data[(row + x0) * 4 + channel],
+                          data[(row + x) * 4 + channel],
+                          data[(row + x1) * 4 + channel]);
+    }
+  }
+  for (let y = 0; y < h; y++){
+    const y0 = (y > 0 ? y - 1 : 0) * w, y1 = (y < h - 1 ? y + 1 : h - 1) * w, row = y * w;
+    for (let x = 0; x < w; x++)
+      out[row + x] = med3(tmp[y0 + x], tmp[row + x], tmp[y1 + x]);
+  }
+  return out;
+}
+function wmEvidence(source){
+  if (wmEvidenceCache.source === source && wmEvidenceCache.ev)
+    return wmEvidenceCache.ev;
   const maxDim = 900;
   const scale = Math.min(1, maxDim / Math.max(source.width, source.height));
   const w = Math.max(2, Math.round(source.width * scale));
@@ -7228,109 +8215,274 @@ function wmAutoMask(source, sensitivity){
   sctx.fillStyle = "#ffffff"; sctx.fillRect(0, 0, w, h);
   sctx.drawImage(source, 0, 0, w, h);
   const px = sctx.getImageData(0, 0, w, h).data;
-  /* integral images for fast local-background means */
-  const iw = w + 1;
-  const intR = new Float64Array(iw * (h + 1));
-  const intG = new Float64Array(iw * (h + 1));
-  const intB = new Float64Array(iw * (h + 1));
-  for (let y = 0; y < h; y++){
-    let sr = 0, sg = 0, sb = 0;
-    for (let x = 0; x < w; x++){
-      const i = (y * w + x) * 4;
-      sr += px[i]; sg += px[i + 1]; sb += px[i + 2];
-      const o = (y + 1) * iw + x + 1, above = y * iw + x + 1;
-      intR[o] = intR[above] + sr; intG[o] = intG[above] + sg; intB[o] = intB[above] + sb;
-    }
+  /* dominant background colour: pixels that ARE the paper/background
+     are not a watermark sitting on it */
+  const bins = new Map();
+  for (let p = 0; p < w * h; p++){
+    const code = ((px[p * 4] >> 4) << 8) | ((px[p * 4 + 1] >> 4) << 4) | (px[p * 4 + 2] >> 4);
+    bins.set(code, (bins.get(code) || 0) + 1);
   }
-  const boxMean = (integ, x0, y0, x1, y1) =>
-    (integ[y1 * iw + x1] - integ[y0 * iw + x1] - integ[y1 * iw + x0] + integ[y0 * iw + x0]) /
-    Math.max(1, (x1 - x0) * (y1 - y0));
-  const sens = Math.max(0, Math.min(100, sensitivity));
-  const low = 34 - sens * 0.26;          /* faintness floor */
-  const high = 72 + sens * 1.05;         /* stronger = probably real content */
-  const radius = Math.max(9, Math.round(Math.min(w, h) * 0.05));
-  const cand = new Uint8Array(w * h);
-  for (let y = 0; y < h; y++){
-    const y0 = Math.max(0, y - radius), y1 = Math.min(h, y + radius + 1);
-    for (let x = 0; x < w; x++){
-      const x0 = Math.max(0, x - radius), x1 = Math.min(w, x + radius + 1);
-      const i = (y * w + x) * 4;
-      const dr = px[i] - boxMean(intR, x0, y0, x1, y1);
-      const dg = px[i + 1] - boxMean(intG, x0, y0, x1, y1);
-      const db = px[i + 2] - boxMean(intB, x0, y0, x1, y1);
-      const dev = Math.sqrt(dr * dr + dg * dg + db * db) / 1.732;
-      if (dev >= low && dev <= high) cand[y * w + x] = 1;
-    }
+  let topCode = 0, topCount = 0;
+  bins.forEach((count, code) => { if (count > topCount){ topCount = count; topCode = code; } });
+  const bgR = ((topCode >> 8) & 15) * 16 + 8;
+  const bgG = ((topCode >> 4) & 15) * 16 + 8;
+  const bgB = (topCode & 15) * 16 + 8;
+  const channels = [0, 1, 2].map(c => wmMedian3(px, w, h, c));
+  const gray = new Float32Array(w * h);
+  const nearBg = new Uint8Array(w * h);
+  for (let p = 0; p < w * h; p++){
+    gray[p] = (channels[0][p] + channels[1][p] + channels[2][p]) / 3;
+    const dr = channels[0][p] - bgR, dg = channels[1][p] - bgG, db = channels[2][p] - bgB;
+    if (dr * dr + dg * dg + db * db < 18 * 18) nearBg[p] = 1;
   }
-  /* connected components (iterative flood fill) */
+  const rBig = Math.max(7, Math.round(Math.min(w, h) * 0.0225));
+  const rSmall = Math.max(2, Math.round(Math.min(w, h) * 0.005));
+  const devDark = new Float32Array(w * h);
+  const devBright = new Float32Array(w * h);
+  channels.forEach(ch => {
+    const closing = wmGreyClosing(ch, w, h, rBig);
+    const opening = wmGreyOpening(ch, w, h, rBig);
+    for (let p = 0; p < w * h; p++){
+      const dd = closing[p] - ch[p], db = ch[p] - opening[p];
+      if (dd > devDark[p]) devDark[p] = dd;
+      if (db > devBright[p]) devBright[p] = db;
+    }
+  });
+  const closeSmall = wmGreyClosing(gray, w, h, rSmall);
+  const openSmall = wmGreyOpening(gray, w, h, rSmall);
+  const topDark = new Float32Array(w * h);
+  const topBright = new Float32Array(w * h);
+  for (let p = 0; p < w * h; p++){
+    topDark[p] = closeSmall[p] - gray[p];
+    topBright[p] = gray[p] - openSmall[p];
+  }
+  /* Strong content cores (real black text, white text on a dark photo):
+     downscaling lightens thin text strokes into the watermark deviation
+     band, but they still hug a very dark core. A light watermark does
+     not. Remember where those cores are so candidate components made of
+     text strokes can be rejected. */
+  const bgGray = (bgR + bgG + bgB) / 3;
+  /* Only on near-white paper (black text) or a near-black background
+     (white text): on a photo the watermark itself is the strong core,
+     and guarding there would reject the very thing we want. */
+  const strongDark = new Uint8Array(w * h), strongBright = new Uint8Array(w * h);
+  for (let p = 0; p < w * h; p++){
+    if (bgGray > 200 && gray[p] < bgGray - 110) strongDark[p] = 1;
+    if (bgGray < 55 && gray[p] > bgGray + 110) strongBright[p] = 1;
+  }
+  const ev = { w, h, gray, nearBg, devDark, devBright, topDark, topBright,
+               bgGray,
+               nearStrongDark: wmBinaryDilate(strongDark, w, h, 2),
+               nearStrongBright: wmBinaryDilate(strongBright, w, h, 2),
+               srcW: source.width, srcH: source.height };
+  wmEvidenceCache = { source, ev };
+  return ev;
+}
+function wmCandidates(ev, sensitivity){
+  /* slider 0..100 -> working sensitivity; the top end is capped because
+     beyond it real content starts merging into the proposal */
+  const sens = 12 + Math.max(0, Math.min(100, sensitivity)) * 0.58;
+  const low = 18 - sens * 0.12;
+  const high = 70 + sens * 0.7;
+  const thin = 22 + sens * 0.22;
+  const n = ev.w * ev.h;
+  const candDark = new Uint8Array(n), candBright = new Uint8Array(n);
+  const growDark = new Uint8Array(n), growBright = new Uint8Array(n);
+  for (let p = 0; p < n; p++){
+    if (ev.nearBg[p]) continue;
+    const dd = ev.devDark[p], db = ev.devBright[p];
+    /* a dark watermark is darker than the dominant background, a bright
+       one brighter — without this, anti-aliased text edges on white
+       paper vote as a "bright watermark" and flip the polarity */
+    if (ev.gray[p] > 10 && ev.gray[p] > ev.bgGray - 125 && ev.gray[p] < ev.bgGray - 8 && dd >= low && dd <= high && ev.topDark[p] <= thin) candDark[p] = 1;
+    if (ev.gray[p] < 248 && ev.gray[p] < ev.bgGray + 125 && ev.gray[p] > ev.bgGray + 8 && db >= low && db <= high && ev.topBright[p] <= thin) candBright[p] = 1;
+    if (dd >= low * 0.7 && dd <= high * 1.2 && ev.topDark[p] <= thin * 1.5) growDark[p] = 1;
+    if (db >= low * 0.7 && db <= high * 1.2 && ev.topBright[p] <= thin * 1.5) growBright[p] = 1;
+  }
+  return { candDark, candBright, growDark, growBright, low, high, thin };
+}
+function wmBinaryDilate(mask, w, h, r){
+  return wmSlidePass(wmSlidePass(mask, w, h, r, true, true), w, h, r, true, false);
+}
+function wmBinaryErode(mask, w, h, r){
+  return wmSlidePass(wmSlidePass(mask, w, h, r, false, true), w, h, r, false, false);
+}
+function wmComponents(cand, dev, top, w, h, nearStrong){
+  const closed = wmBinaryErode(wmBinaryDilate(cand, w, h, 1), w, h, 1);
   const label = new Int32Array(w * h).fill(-1);
   const comps = [];
   const stack = [];
   for (let start = 0; start < w * h; start++){
-    if (!cand[start] || label[start] >= 0) continue;
+    if (!closed[start] || label[start] >= 0) continue;
     const id = comps.length;
-    let area = 0, minX = w, maxX = 0, minY = h, maxY = 0;
+    let area = 0, minX = w, maxX = 0, minY = h, maxY = 0, devSum = 0, topSum = 0, strongAdj = 0;
     stack.length = 0; stack.push(start); label[start] = id;
     while (stack.length){
       const p = stack.pop();
       const x = p % w, y = (p / w) | 0;
-      area++;
+      area++; devSum += dev[p]; topSum += top[p];
+      if (nearStrong && nearStrong[p]) strongAdj++;
       if (x < minX) minX = x; if (x > maxX) maxX = x;
       if (y < minY) minY = y; if (y > maxY) maxY = y;
-      if (x > 0 && cand[p - 1] && label[p - 1] < 0){ label[p - 1] = id; stack.push(p - 1); }
-      if (x < w - 1 && cand[p + 1] && label[p + 1] < 0){ label[p + 1] = id; stack.push(p + 1); }
-      if (y > 0 && cand[p - w] && label[p - w] < 0){ label[p - w] = id; stack.push(p - w); }
-      if (y < h - 1 && cand[p + w] && label[p + w] < 0){ label[p + w] = id; stack.push(p + w); }
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++){
+        if (!dx && !dy) continue;
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        const q = ny * w + nx;
+        if (closed[q] && label[q] < 0){ label[q] = id; stack.push(q); }
+      }
     }
-    comps.push({ area, minX, maxX, minY, maxY });
+    comps.push({ area, minX, maxX, minY, maxY, devSum, topSum, strongAdj });
   }
   const total = w * h;
-  const buckets = {};
-  comps.forEach(c => {
-    const b = Math.round(Math.log2(Math.max(1, c.area)));
-    buckets[b] = (buckets[b] || 0) + 1;
-  });
   const keep = comps.map(c => {
-    const frac = c.area / total;
-    const repeated = buckets[Math.round(Math.log2(Math.max(1, c.area)))] >= 3;
-    if (c.area < Math.max(10, total * 0.000015)) return false;      /* noise */
-    if (frac > (repeated ? 0.085 : 0.045)) return false;            /* background/texture */
-    if ((c.maxX - c.minX) > w * 0.94 && (c.maxY - c.minY) > h * 0.94) return false;
+    const bw = c.maxX - c.minX + 1, bh = c.maxY - c.minY + 1;
+    if (c.area < Math.max(36, total * 0.00006)) return false;
+    if (c.area / total > 0.14) return false;
+    if (bw > w * 0.97 && bh > h * 0.97) return false;
+    if (Math.min(bw, bh) <= 4 && Math.max(bw, bh) > Math.min(w, h) * 0.22) return false;
+    const ratio = (c.topSum / c.area) / Math.max(1, c.devSum / c.area);
+    if (ratio > 0.58 && c.area < total * 0.0025) return false;
+    /* text-stroke components hug a strong dark/bright core; a light
+       watermark letter does not (large opaque logos are exempt) */
+    if (c.area < total * 0.0025 && c.strongAdj / c.area > 0.35) return false;
     return true;
   });
-  const analysis = wmCanvas(w, h);
+  const mask = new Uint8Array(w * h);
+  let score = 0;
+  /* size-weighted: a few large watermark letters must outvote many
+     small text fragments of the opposite polarity */
+  comps.forEach((c, i) => { if (keep[i]) score += c.area * Math.sqrt(c.area); });
+  for (let p = 0; p < w * h; p++)
+    if (label[p] >= 0 && keep[label[p]]) mask[p] = 1;
+  return { mask, score, comps, keep, label };
+}
+function wmAutoMaskArray(ev, sensitivity){
+  const c = wmCandidates(ev, sensitivity);
+  const dark = wmComponents(c.candDark, ev.devDark, ev.topDark, ev.w, ev.h, ev.nearStrongDark);
+  const bright = wmComponents(c.candBright, ev.devBright, ev.topBright, ev.w, ev.h, ev.nearStrongBright);
+  const primaryDark = dark.score >= bright.score;
+  let mask = primaryDark ? dark.mask : bright.mask;
+  const grow = primaryDark ? c.growDark : c.growBright;
+  const other = primaryDark ? c.candBright : c.candDark;
+  for (let i = 0; i < 2; i++){
+    const dilated = wmBinaryDilate(mask, ev.w, ev.h, 1);
+    for (let p = 0; p < mask.length; p++)
+      if (dilated[p] && grow[p]) mask[p] = 1;
+  }
+  /* watermark parts crossing strong content flip side; take the bits of
+     the other side that touch the main mark, not the whole other side */
+  const near = wmBinaryDilate(mask, ev.w, ev.h, 3);
+  for (let p = 0; p < mask.length; p++)
+    if (other[p] && near[p]) mask[p] = 1;
+  const dilated = wmBinaryDilate(mask, ev.w, ev.h, 1);
+  for (let p = 0; p < mask.length; p++)
+    if (dilated[p] && grow[p]) mask[p] = 1;
+  return { mask, grow, candidates: c, primaryDark };
+}
+function wmMaskCanvasFromArray(mask, ev){
+  const analysis = wmCanvas(ev.w, ev.h);
   const actx = analysis.getContext("2d");
-  const out = actx.createImageData(w, h);
-  for (let p = 0; p < w * h; p++){
-    if (cand[p] && keep[label[p]]){
+  const out = actx.createImageData(ev.w, ev.h);
+  for (let p = 0; p < ev.w * ev.h; p++){
+    if (mask[p]){
       const i = p * 4;
       out.data[i] = 255; out.data[i + 1] = 255; out.data[i + 2] = 255; out.data[i + 3] = 255;
     }
   }
   actx.putImageData(out, 0, 0);
-  /* dilate a little so stroke edges are covered, then scale to source */
-  const dilated = wmCanvas(w, h);
-  const dctx = dilated.getContext("2d");
-  const d = Math.max(1, Math.round(Math.min(w, h) * 0.004));
-  for (let dy = -d; dy <= d; dy++)
-    for (let dx = -d; dx <= d; dx++)
-      if (dx * dx + dy * dy <= d * d + 1) dctx.drawImage(analysis, dx, dy);
-  const mask = wmCanvas(source.width, source.height);
-  const mctx = mask.getContext("2d");
-  mctx.imageSmoothingEnabled = true;
-  mctx.drawImage(dilated, 0, 0, source.width, source.height);
-  return mask;
+  const full = wmCanvas(ev.srcW, ev.srcH);
+  const fctx = full.getContext("2d");
+  fctx.imageSmoothingEnabled = true;
+  fctx.drawImage(analysis, 0, 0, ev.srcW, ev.srcH);
+  return full;
 }
-
+function wmAutoMask(source, sensitivity){
+  const ev = wmEvidence(source);
+  return wmMaskCanvasFromArray(wmAutoMaskArray(ev, sensitivity).mask, ev);
+}
+/* Shrink a rough hand mark (a big circle/box) down to just the watermark
+   strokes inside it, so the words/photo inside the circle survive.
+   Returns { mask:canvas, tightened:boolean }. If we cannot find the
+   watermark inside the mark (opaque logo, busy pattern), the user's own
+   mark is used as-is. */
+function wmTightenMask(source, maskCanvas, sensitivity){
+  const ev = wmEvidence(source);
+  const { w, h } = ev;
+  const small = wmCanvas(w, h);
+  small.getContext("2d").drawImage(maskCanvas, 0, 0, w, h);
+  const mdata = small.getContext("2d").getImageData(0, 0, w, h).data;
+  const manual = new Uint8Array(w * h);
+  let manualArea = 0;
+  for (let p = 0; p < w * h; p++)
+    if (mdata[p * 4 + 3] > 40){ manual[p] = 1; manualArea++; }
+  if (!manualArea) return { mask: maskCanvas, tightened: false };
+  const auto = wmAutoMaskArray(ev, sensitivity);
+  const manualDilated = wmBinaryDilate(manual, w, h, 2);
+  const tight = new Uint8Array(w * h);
+  let tightArea = 0;
+  for (let p = 0; p < w * h; p++)
+    if (auto.mask[p] && manualDilated[p]){ tight[p] = 1; tightArea++; }
+  /* opaque parts of a logo are too strong for the faint-mark finder;
+     add back strong, wide blobs inside the mark that touch the find */
+  const c = auto.candidates;
+  const strong = new Uint8Array(w * h);
+  for (let p = 0; p < w * h; p++){
+    if (!manual[p] || ev.nearBg[p]) continue;
+    const dd = ev.devDark[p], db = ev.devBright[p];
+    if ((dd > c.high && ev.topDark[p] <= c.thin * 1.5) ||
+        (db > c.high && ev.topBright[p] <= c.thin * 1.5)) strong[p] = 1;
+  }
+  const devMax = new Float32Array(w * h);
+  const topMin = new Float32Array(w * h);
+  for (let p = 0; p < w * h; p++){
+    devMax[p] = Math.max(ev.devDark[p], ev.devBright[p]);
+    topMin[p] = Math.min(ev.topDark[p], ev.topBright[p]);
+  }
+  const strongComps = wmComponents(strong, devMax, topMin, w, h);
+  const tightNear = wmBinaryDilate(tight, w, h, 3);
+  const touching = new Set();
+  for (let p = 0; p < w * h; p++)
+    if (strongComps.mask[p] && tightNear[p] && strongComps.label[p] >= 0)
+      touching.add(strongComps.label[p]);
+  for (let p = 0; p < w * h; p++){
+    if (strongComps.label[p] >= 0 && touching.has(strongComps.label[p]) &&
+        strongComps.comps[strongComps.label[p]].area >= w * h * 0.0015 && !tight[p]){
+      tight[p] = 1; tightArea++;
+    }
+  }
+  if (tightArea < Math.max(30, manualArea * 0.02))
+    return { mask: maskCanvas, tightened: false };
+  if (manualArea < tightArea * 2.2){
+    /* the user's mark is already tight; just catch the faint halo
+       immediately around it */
+    const halo = wmBinaryDilate(manual, w, h, 3);
+    const merged = new Uint8Array(manual);
+    for (let p = 0; p < w * h; p++)
+      if (halo[p] && auto.grow[p]) merged[p] = 1;
+    return { mask: wmMaskCanvasFromArray(merged, ev), tightened: false };
+  }
+  const grown = wmBinaryDilate(tight, w, h, 2);
+  for (let p = 0; p < w * h; p++)
+    if (grown[p] && auto.grow[p] && manualDilated[p]) tight[p] = 1;
+  return { mask: wmMaskCanvasFromArray(tight, ev), tightened: true };
+}
 /* ---- inpainting ---- */
 let wmOpenCvPromise = null;
 function wmLoadOpenCv(timeoutMs){
   if (window.cv && window.cv.Mat) return Promise.resolve(true);
   if (!wmOpenCvPromise){
     wmOpenCvPromise = (async () => {
-      try {
-        await loadScript("https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js");
-      } catch (e) { return false; }
+      const urls = [
+        "https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js",
+        "https://unpkg.com/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js"
+      ];
+      let loaded = false;
+      for (const url of urls){
+        try { await loadScript(url, 60000); loaded = true; break; }
+        catch (e) { /* try the next CDN */ }
+      }
+      if (!loaded) return false;
       const started = Date.now();
       while (Date.now() - started < (timeoutMs || 25000)){
         if (window.cv && window.cv.Mat) return true;
@@ -7344,12 +8496,19 @@ function wmLoadOpenCv(timeoutMs){
 function wmDilatedMask(mask, w, h){
   const scaled = wmScaledMask(mask, w, h);
   const d = Math.max(1, Math.min(3, Math.round(Math.min(w, h) * 0.002)));
-  const out = wmCanvas(w, h);
-  const ctx = out.getContext("2d");
-  for (let dy = -d; dy <= d; dy++)
-    for (let dx = -d; dx <= d; dx++)
-      if (dx * dx + dy * dy <= d * d + 1) ctx.drawImage(scaled, dx, dy);
-  return out;
+  const ctx = scaled.getContext("2d");
+  const img = ctx.getImageData(0, 0, w, h);
+  const bin = new Uint8Array(w * h);
+  for (let p = 0; p < w * h; p++)
+    if (img.data[p * 4 + 3] > 10) bin[p] = 1;
+  const dilated = wmBinaryDilate(bin, w, h, d);
+  for (let p = 0; p < w * h; p++){
+    const v = dilated[p] ? 255 : 0;
+    img.data[p * 4] = v; img.data[p * 4 + 1] = v; img.data[p * 4 + 2] = v;
+    img.data[p * 4 + 3] = v;
+  }
+  ctx.putImageData(img, 0, 0);
+  return scaled;
 }
 function wmInpaintOpenCv(source, mask){
   const cv = window.cv;
@@ -7404,29 +8563,28 @@ async function wmInpaintDiffusion(source, mask, opts){
   if (!maskCount) return out;
   if (maskCount > w * h * 0.92)
     throw new Error("Almost the whole picture is marked — there is no surrounding area left to rebuild from. Mark only the watermark itself.");
+  /* float working copy so relaxation does not round at every sweep */
+  const rgb = new Float32Array(w * h * 3);
+  for (let p = 0; p < w * h; p++){
+    rgb[p * 3] = data[p * 4]; rgb[p * 3 + 1] = data[p * 4 + 1]; rgb[p * 3 + 2] = data[p * 4 + 2];
+  }
   const order = new Int32Array(maskCount);
   const seen = new Uint8Array(w * h);
   const queue = new Int32Array(maskCount);
   let qHead = 0, qTail = 0, orderLen = 0, maxDist = 0;
-  const neighbours = p => {
-    const x = p % w;
-    const list = [];
-    if (x > 0) list.push(p - 1);
-    if (x < w - 1) list.push(p + 1);
-    if (p >= w) list.push(p - w);
-    if (p < w * (h - 1)) list.push(p + w);
-    return list;
-  };
-  for (let p = 0; p < w * h; p++){
-    if (!isMask[p]) continue;
-    const known = neighbours(p).filter(n => !isMask[n]);
-    if (known.length){
-      seen[p] = 1; queue[qTail++] = p;
-      let r = 0, g = 0, b = 0;
-      known.forEach(n => { r += data[n * 4]; g += data[n * 4 + 1]; b += data[n * 4 + 2]; });
-      data[p * 4] = r / known.length;
-      data[p * 4 + 1] = g / known.length;
-      data[p * 4 + 2] = b / known.length;
+  for (let y = 0; y < h; y++){
+    for (let x = 0; x < w; x++){
+      const p = y * w + x;
+      if (!isMask[p]) continue;
+      let r = 0, g = 0, b = 0, n = 0;
+      if (x > 0 && !isMask[p - 1]){ r += rgb[(p - 1) * 3]; g += rgb[(p - 1) * 3 + 1]; b += rgb[(p - 1) * 3 + 2]; n++; }
+      if (x < w - 1 && !isMask[p + 1]){ r += rgb[(p + 1) * 3]; g += rgb[(p + 1) * 3 + 1]; b += rgb[(p + 1) * 3 + 2]; n++; }
+      if (y > 0 && !isMask[p - w]){ r += rgb[(p - w) * 3]; g += rgb[(p - w) * 3 + 1]; b += rgb[(p - w) * 3 + 2]; n++; }
+      if (y < h - 1 && !isMask[p + w]){ r += rgb[(p + w) * 3]; g += rgb[(p + w) * 3 + 1]; b += rgb[(p + w) * 3 + 2]; n++; }
+      if (n){
+        seen[p] = 1; queue[qTail++] = p;
+        rgb[p * 3] = r / n; rgb[p * 3 + 1] = g / n; rgb[p * 3 + 2] = b / n;
+      }
     }
   }
   while (qHead < qTail){
@@ -7435,14 +8593,17 @@ async function wmInpaintDiffusion(source, mask, opts){
     while (qHead < layerEnd){
       const p = queue[qHead++];
       order[orderLen++] = p;
-      neighbours(p).forEach(n => {
-        if (isMask[n] && !seen[n]){
-          seen[n] = 1; queue[qTail++] = n;
-          data[n * 4] = data[p * 4];
-          data[n * 4 + 1] = data[p * 4 + 1];
-          data[n * 4 + 2] = data[p * 4 + 2];
+      const x = p % w, y = (p / w) | 0;
+      const visit = q => {
+        if (isMask[q] && !seen[q]){
+          seen[q] = 1; queue[qTail++] = q;
+          rgb[q * 3] = rgb[p * 3]; rgb[q * 3 + 1] = rgb[p * 3 + 1]; rgb[q * 3 + 2] = rgb[p * 3 + 2];
         }
-      });
+      };
+      if (x > 0) visit(p - 1);
+      if (x < w - 1) visit(p + 1);
+      if (y > 0) visit(p - w);
+      if (y < h - 1) visit(p + w);
     }
   }
   /* any masked island with no known neighbour (full-bleed mark) */
@@ -7458,20 +8619,19 @@ async function wmInpaintDiffusion(source, mask, opts){
     for (let k = 0; k < orderLen; k++){
       const p = order[forward ? k : orderLen - 1 - k];
       const x = p % w;
-      let r = 0, g = 0, b = 0, n = 0;
-      const add = q => { r += data[q * 4]; g += data[q * 4 + 1]; b += data[q * 4 + 2]; n++; };
-      if (x > 0) add(p - 1);
-      if (x < w - 1) add(p + 1);
-      if (p >= w) add(p - w);
-      if (p < w * (h - 1)) add(p + w);
+      let r = 0, g = 0, b = 0, n = 0, q;
+      if (x > 0){ q = (p - 1) * 3; r += rgb[q]; g += rgb[q + 1]; b += rgb[q + 2]; n++; }
+      if (x < w - 1){ q = (p + 1) * 3; r += rgb[q]; g += rgb[q + 1]; b += rgb[q + 2]; n++; }
+      if (p >= w){ q = (p - w) * 3; r += rgb[q]; g += rgb[q + 1]; b += rgb[q + 2]; n++; }
+      if (p < w * (h - 1)){ q = (p + w) * 3; r += rgb[q]; g += rgb[q + 1]; b += rgb[q + 2]; n++; }
       if (!n) continue;
-      const i = p * 4, relax = 1.55;
-      const nr = data[i] + relax * (r / n - data[i]);
-      const ng = data[i + 1] + relax * (g / n - data[i + 1]);
-      const nb = data[i + 2] + relax * (b / n - data[i + 2]);
-      const change = Math.max(Math.abs(nr - data[i]), Math.abs(ng - data[i + 1]), Math.abs(nb - data[i + 2]));
+      const i = p * 3, relax = 1.55;
+      const nr = rgb[i] + relax * (r / n - rgb[i]);
+      const ng = rgb[i + 1] + relax * (g / n - rgb[i + 1]);
+      const nb = rgb[i + 2] + relax * (b / n - rgb[i + 2]);
+      const change = Math.max(Math.abs(nr - rgb[i]), Math.abs(ng - rgb[i + 1]), Math.abs(nb - rgb[i + 2]));
       if (change > maxChange) maxChange = change;
-      data[i] = nr; data[i + 1] = ng; data[i + 2] = nb;
+      rgb[i] = nr; rgb[i + 1] = ng; rgb[i + 2] = nb;
     }
     if (s > 24 && maxChange < 0.35) break;
     if (Date.now() - lastYield > 34){
@@ -7480,33 +8640,86 @@ async function wmInpaintDiffusion(source, mask, opts){
       await new Promise(r => setTimeout(r, 0));
     }
   }
+  for (let k = 0; k < orderLen; k++){
+    const p = order[k];
+    data[p * 4] = rgb[p * 3]; data[p * 4 + 1] = rgb[p * 3 + 1]; data[p * 4 + 2] = rgb[p * 3 + 2];
+  }
   ctx.putImageData(img, 0, 0);
   return out;
+}
+function wmMaskBBox(mask){
+  const w = mask.width, h = mask.height;
+  const data = mask.getContext("2d").getImageData(0, 0, w, h).data;
+  let minX = w, maxX = -1, minY = h, maxY = -1;
+  for (let y = 0; y < h; y += 2){
+    for (let x = 0; x < w; x += 2){
+      if (data[(y * w + x) * 4 + 3] > 10){
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) return null;
+  return { minX, maxX, minY, maxY };
 }
 async function wmInpaint(source, mask, opts){
   opts = opts || {};
   const engine = opts.engine || wmState.settings.engine;
+  let useMask = mask;
+  if (wmState.settings.protect !== false && !opts.noTighten){
+    try {
+      const tightened = wmTightenMask(source, mask, wmState.sensitivity);
+      useMask = tightened.mask;
+      if (tightened.tightened && opts.onStatus)
+        opts.onStatus("Shrunk your mark to just the watermark, so your words and photo inside it stay safe. Cleaning…");
+    } catch (e) { useMask = mask; }
+  }
+  /* clean only the marked area (plus a margin) at full quality and paste
+     it back — faster, gentler on phone memory, and everything outside
+     the mark stays pixel-for-pixel the same */
+  let workSource = source, workMask = useMask, crop = null;
+  const bbox = wmMaskBBox(useMask);
+  if (bbox){
+    const margin = Math.max(40, Math.round(Math.min(source.width, source.height) * 0.06));
+    const x0 = Math.max(0, bbox.minX - margin), y0 = Math.max(0, bbox.minY - margin);
+    const x1 = Math.min(source.width, bbox.maxX + margin + 1);
+    const y1 = Math.min(source.height, bbox.maxY + margin + 1);
+    if ((x1 - x0) * (y1 - y0) < source.width * source.height * 0.8){
+      crop = { x0, y0, w: x1 - x0, h: y1 - y0 };
+      workSource = wmCanvas(crop.w, crop.h);
+      workSource.getContext("2d").drawImage(source, x0, y0, crop.w, crop.h, 0, 0, crop.w, crop.h);
+      workMask = wmCanvas(crop.w, crop.h);
+      workMask.getContext("2d").drawImage(useMask, x0, y0, crop.w, crop.h, 0, 0, crop.w, crop.h);
+    }
+  }
+  const finish = (canvas, engineName) => {
+    if (!crop) return { canvas, engine: engineName };
+    const out = wmCloneCanvas(source);
+    out.getContext("2d").drawImage(canvas, crop.x0, crop.y0);
+    return { canvas: out, engine: engineName };
+  };
   if (engine !== "builtin"){
-    if (opts.onStatus) opts.onStatus("Loading the OpenCV inpainting engine (one-time download, about 8 MB)…");
-    const ready = await wmLoadOpenCv(25000);
+    if (!(window.cv && window.cv.Mat) && opts.onStatus)
+      opts.onStatus("Getting the best-quality cleaner ready (one-time download, about 8 MB)…");
+    const ready = await wmLoadOpenCv(60000);
     if (opts.isCancelled && opts.isCancelled())
       throw new Error("Cancelled — no file was made. Your marks are still here.");
     if (ready){
       try {
-        if (opts.onStatus) opts.onStatus("Cleaning with OpenCV Telea inpainting…");
+        if (opts.onStatus) opts.onStatus("Cleaning the watermark…");
         await new Promise(r => setTimeout(r, 10));
-        return { canvas: wmInpaintOpenCv(source, mask), engine: "OpenCV Telea inpainting" };
+        return finish(wmInpaintOpenCv(workSource, workMask), "best-quality cleanup");
       } catch (e) {
-        if (opts.onStatus) opts.onStatus("OpenCV could not run here — using the built-in diffusion fill instead.");
+        if (opts.onStatus) opts.onStatus("Best-quality cleaner could not run here — using the built-in cleaner instead.");
       }
     } else {
       wmOpenCvPromise = null; /* a later clean can retry the download */
       if (opts.onStatus)
-        opts.onStatus("OpenCV engine unavailable (offline or blocked) — using the built-in diffusion fill.");
+        opts.onStatus("Best-quality cleaner could not download (offline?) — using the built-in cleaner.");
     }
   }
-  const canvas = await wmInpaintDiffusion(source, mask, opts);
-  return { canvas, engine: "built-in diffusion fill" };
+  const canvas = await wmInpaintDiffusion(workSource, workMask, opts);
+  return finish(canvas, "built-in cleanup");
 }
 
 /* ---- editor UI ---- */
@@ -7543,10 +8756,10 @@ function wmOptionsHTML(){
       '" aria-label="Auto-detect sensitivity"></label>' +
       '<button type="button" class="wm-btn wm-auto" id="wmAutoBtn">Auto-detect light watermark</button>' +
     "</div>" +
-    '<p class="wm-hint">Paint or circle exactly over the watermark — tighter marks clean up ' +
-    'better. Auto-detect is an assist for faint, low-opacity marks, not perfect AI: it only ' +
-    '<b>proposes</b> the red area, and you can brush, erase or undo before applying. ' +
-    'Pinch or use + / − to zoom; choose Move to scroll a zoomed page.</p>' +
+    '<p class="wm-hint">Paint or circle over the watermark, or use Auto-detect and check the ' +
+    'red area it proposes — brush to add, eraser to trim, Undo to revert. A rough circle is ' +
+    'fine: cleanup first shrinks the mark to just the watermark strokes, so text and photo ' +
+    'inside the circle are protected. Pinch or use + / − to zoom; choose Move to scroll.</p>' +
     '<div class="wm-stage" id="wmStage"><div class="wm-sizer" id="wmSizer">' +
     '<canvas id="wmCanvas" width="800" height="520" tabindex="0" role="img" ' +
     'aria-label="Watermark marking canvas. Use the marking tools, or focus here and use arrow keys to move the brush and Space to mark."></canvas>' +
@@ -7601,6 +8814,10 @@ function wmOptionsHTML(){
         '<option value="200"' + sel(200, s.dpi) + '>200 dpi — sharper</option>' +
         '<option value="250"' + sel(250, s.dpi) + '>250 dpi — sharpest, large file</option>' +
       "</select></label>" +
+      '<div class="wm-toggles">' +
+        '<button type="button" class="wm-btn wm-toggle" id="wmProtect" aria-pressed="' + s.protect + '">' +
+        'Protect text/photo inside mark</button>' +
+      "</div>" +
       '<div class="wm-toggles" id="wmPdfToggles" hidden>' +
         '<button type="button" class="wm-btn wm-toggle" id="wmShared" aria-pressed="' + s.shared + '">' +
         'Use this page’s mark on every cleaned page</button>' +
@@ -7747,6 +8964,8 @@ function wmUpdateLabels(){
   ["wmScopeWrap", "wmDpiWrap", "wmPdfToggles"].forEach(id => { const el = $(id); if (el) el.hidden = wmState.mode !== "pdf"; });
   const pagesWrap = $("wmPagesWrap");
   if (pagesWrap) pagesWrap.hidden = !(wmState.mode === "pdf" && wmState.settings.scope === "selected");
+  const protect = $("wmProtect");
+  if (protect) protect.setAttribute("aria-pressed", String(wmState.settings.protect));
   const shared = $("wmShared"), autoEach = $("wmAutoEach");
   if (shared) shared.setAttribute("aria-pressed", String(wmState.settings.shared));
   if (autoEach) autoEach.setAttribute("aria-pressed", String(wmState.settings.autoEach));
@@ -7951,6 +9170,7 @@ function wmBindEditor(){
     wmSetStatus("Mark copied to all " + wmState.items.length + " images (scaled to each). Check each one with Next →.");
   });
   $("wmAutoBtn").addEventListener("click", async () => {
+    if (wmState.settings.engine !== "builtin") wmLoadOpenCv(60000);
     const entry = wmEntry();
     if (!entry || wmState.busy){
       if (!entry) wmSetStatus("Add an image or PDF first, then auto-detect can look for a faint watermark.", "error");
@@ -7960,14 +9180,28 @@ function wmBindEditor(){
     wmSetStatus("Looking for faint, low-opacity marks…");
     await new Promise(r => setTimeout(r, 20));
     try {
-      const proposed = wmAutoMask(entry.source, wmState.sensitivity);
-      const coverage = wmMaskCoverage(proposed);
+      let proposed = wmAutoMask(entry.source, wmState.sensitivity);
+      let coverage = wmMaskCoverage(proposed);
+      if (coverage <= 0.0005 || coverage > 0.25){
+        const altSens = coverage <= 0.0005
+          ? Math.min(100, wmState.sensitivity + 30)
+          : Math.max(0, wmState.sensitivity - 30);
+        const alt = wmAutoMask(entry.source, altSens);
+        const altCoverage = wmMaskCoverage(alt);
+        if (altCoverage > 0.0005 && altCoverage <= 0.25){
+          proposed = alt; coverage = altCoverage;
+          wmState.sensitivity = altSens;
+          const sensEl = $("wmSens"), sensVal = $("wmSensVal");
+          if (sensEl) sensEl.value = altSens;
+          if (sensVal) sensVal.textContent = altSens;
+        }
+      }
       wmSnapshot(entry);
       entry.mask = proposed;
       entry.cleaned = null; wmState.view = "marked";
       wmDraw();
       if (coverage <= 0.0005)
-        wmSetStatus("Auto-detect found nothing convincing at this sensitivity. Raise sensitivity, or paint/circle the watermark yourself — manual marking always works.", "error");
+        wmSetStatus("Auto-detect could not find a faint watermark here. Paint or circle it yourself — a rough circle is fine, cleanup protects the text/photo inside it.", "error");
       else if (coverage > 0.30)
         wmSetStatus("Auto-detect proposed a very large area (" + Math.round(coverage * 100) +
           "%). That is probably too much — lower sensitivity, erase the wrong parts, or Undo and mark manually.", "error");
@@ -8043,6 +9277,12 @@ function wmBindEditor(){
     reloaded.forEach(item => { wmState.itemsByKey[item.key] = item; });
     wmDraw(); wmUpdateLabels();
     wmSetStatus("Working size updated. Check the mark still lines up, then preview.");
+  });
+  $("wmProtect").addEventListener("click", () => {
+    wmState.settings.protect = !wmState.settings.protect; wmUpdateLabels();
+    wmSetStatus(wmState.settings.protect
+      ? "Protection on: cleanup shrinks your mark to just the watermark strokes first."
+      : "Protection off: the whole marked area will be rebuilt, including anything inside it.");
   });
   $("wmShared").addEventListener("click", () => {
     wmState.settings.shared = !wmState.settings.shared; wmUpdateLabels();
@@ -8740,7 +9980,38 @@ async function ocrRun(){
 
 /* ---------- PDF editor / form filler ---------- */
 const peState = { key:"", doc:null, numPages:0, current:0, order:[], anns:{},
-  selected:null, tool:"select", fields:[], drag:null, shapeStart:null, drawPoints:null, sigDrawn:false };
+  selected:null, tool:"select", fields:[], drag:null, shapeStart:null, drawPoints:null, sigDrawn:false,
+  zoom:1, history:[] };
+function pePushHistory(){
+  const anns = {};
+  Object.keys(peState.anns).forEach(k => {
+    anns[k] = peState.anns[k].map(a => Object.assign({}, a,
+      a.points ? { points:a.points.map(p => ({ x:p.x, y:p.y })) } : {}));
+  });
+  peState.history.push({ anns, order:peState.order.map(o => Object.assign({}, o)),
+                         current:peState.current });
+  if (peState.history.length > 30) peState.history.shift();
+  const undo = $("peUndo");
+  if (undo) undo.disabled = false;
+}
+function peUndo(){
+  const prev = peState.history.pop();
+  if (!prev){ xStatus("peStatus", "Nothing to undo."); return; }
+  peState.anns = prev.anns; peState.order = prev.order;
+  peState.current = Math.min(prev.current, Math.max(0, peState.order.length - 1));
+  peState.selected = null; peState.drag = null;
+  peState.shapeStart = null; peState.drawPoints = null;
+  const undo = $("peUndo");
+  if (undo) undo.disabled = !peState.history.length;
+  peRender();
+  xStatus("peStatus", "Undone.");
+}
+function peSetZoom(zoom){
+  peState.zoom = Math.max(0.5, Math.min(3, zoom));
+  const sizer = $("peSizer"), val = $("peZoomVal");
+  if (sizer) sizer.style.width = (peState.zoom * 100) + "%";
+  if (val) val.textContent = Math.round(peState.zoom * 100) + "%";
+}
 function peOptionsHTML(){
   return '<div class="field wide wm-editor">' +
     '<div class="note">Edit visually: add text, images, shapes, highlights, drawings, a signature ' +
@@ -8755,6 +10026,17 @@ function peOptionsHTML(){
           '" aria-pressed="' + (peState.tool === bits[0]) + '">' + bits[1] + "</button>";
       }).join("") +
     "</div>" +
+    '<div class="wm-stage" id="peStage"><div class="wm-sizer" id="peSizer"><canvas id="peCanvas" width="800" height="1000" tabindex="0" ' +
+    'aria-label="PDF page editor canvas. Arrow keys nudge the selected item, Delete removes it, Ctrl+Z undoes." style="display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:#fff"></canvas></div></div>' +
+    '<div class="wm-status" id="peStatus" aria-live="polite"></div>' +
+    '<div class="wm-bar"><button type="button" class="wm-btn" id="pePrev" disabled>← Prev page</button>' +
+    '<span class="wm-item-label" id="pePageLabel">Add a PDF to begin</span>' +
+    '<button type="button" class="wm-btn" id="peNext" disabled>Next page →</button>' +
+    '<button type="button" class="wm-btn" id="peZoomOut" aria-label="Zoom out">−</button>' +
+    '<span class="wm-zoom-val" id="peZoomVal">100%</span>' +
+    '<button type="button" class="wm-btn" id="peZoomIn" aria-label="Zoom in">+</button>' +
+    '<button type="button" class="wm-btn" id="peZoomFit">Fit</button>' +
+    '<button type="button" class="wm-btn" id="peUndo" disabled>↩ Undo</button></div>' +
     '<div class="wm-settings">' +
       '<label>Text to add<input id="peText" type="text" value="Your text" aria-label="Text to add"></label>' +
       '<label>Colour<input id="peColor" type="color" value="#e5322d" aria-label="Annotation colour"></label>' +
@@ -8772,12 +10054,6 @@ function peOptionsHTML(){
     '<canvas class="sig-pad" id="peSigPad" width="900" height="260" aria-label="Signature drawing area"></canvas></label>' +
     '<div class="wm-bar"><button type="button" class="wm-btn" id="peAddSigDraw">Place drawn signature</button>' +
     '<button type="button" class="wm-btn" id="peClearSig">Clear signature pad</button></div>' +
-    '<div class="wm-stage"><div class="wm-sizer"><canvas id="peCanvas" width="800" height="1000" tabindex="0" ' +
-    'aria-label="PDF page editor canvas" style="display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:#fff"></canvas></div></div>' +
-    '<div class="wm-status" id="peStatus" aria-live="polite"></div>' +
-    '<div class="wm-bar"><button type="button" class="wm-btn" id="pePrev">← Prev page</button>' +
-    '<span class="wm-item-label" id="pePageLabel">Add a PDF to begin</span>' +
-    '<button type="button" class="wm-btn" id="peNext">Next page →</button></div>' +
     '<div class="wm-bar" role="group" aria-label="Page operations">' +
       '<button type="button" class="wm-btn" id="pePageLeft">Move page ←</button>' +
       '<button type="button" class="wm-btn" id="pePageRight">Move page →</button>' +
@@ -8788,6 +10064,7 @@ function peOptionsHTML(){
     '<div id="peAnnList" class="wm-hint"></div>' +
     '<div id="peFormFields"></div>' +
     '<p class="wm-hint">Drag an added item to move it; use Selected size to resize. ' +
+    'Arrow keys nudge the selected item, Delete removes it, Ctrl+Z undoes. ' +
     'Tap <b>Save edited PDF</b> below when finished.</p></div>';
 }
 function pePageAnns(){
@@ -8869,8 +10146,18 @@ async function peRender(){
   }
   document.querySelectorAll("[data-pe-tool]").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.peTool === peState.tool)));
+  const prev = $("pePrev"), next = $("peNext");
+  if (prev) prev.disabled = peState.current <= 0;
+  if (next) next.disabled = peState.current >= peState.order.length - 1;
+  const undo = $("peUndo");
+  if (undo) undo.disabled = !peState.history.length;
+  const size = $("peSize");
+  const sel = pePageAnns().find(a => a.id === peState.selected);
+  if (size && document.activeElement !== size)
+    size.value = sel && sel.baseW ? Math.round(sel.w / sel.baseW * 100) : 100;
 }
 function peAddAnn(ann){
+  pePushHistory();
   ann.id = Date.now() + Math.random();
   pePageAnns().push(ann);
   peState.selected = ann.id;
@@ -8882,6 +10169,37 @@ async function initPdfEditor(){
   if (!canvas) return;
   document.querySelectorAll("[data-pe-tool]").forEach(b =>
     b.addEventListener("click", () => { peState.tool = b.dataset.peTool; peRender(); }));
+  peSetZoom(peState.zoom);
+  $("peZoomIn").addEventListener("click", () => peSetZoom(peState.zoom * 1.3));
+  $("peZoomOut").addEventListener("click", () => peSetZoom(peState.zoom / 1.3));
+  $("peZoomFit").addEventListener("click", () => {
+    peSetZoom(1);
+    const stage = $("peStage");
+    if (stage){ stage.scrollLeft = 0; stage.scrollTop = 0; }
+  });
+  $("peUndo").addEventListener("click", peUndo);
+  canvas.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){
+      e.preventDefault(); peUndo(); return;
+    }
+    const ann = pePageAnns().find(a => a.id === peState.selected);
+    if (!ann) return;
+    const step = e.shiftKey ? 0.02 : 0.005;
+    if (e.key === "Delete" || e.key === "Backspace"){
+      e.preventDefault(); pePushHistory();
+      const anns = pePageAnns();
+      anns.splice(anns.indexOf(ann), 1);
+      peState.selected = null; peRender();
+    } else if (e.key.startsWith("Arrow")){
+      e.preventDefault();
+      const dx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
+      const dy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
+      ann.x = Math.max(0, Math.min(0.98, ann.x + dx));
+      ann.y = Math.max(0, Math.min(0.98, ann.y + dy));
+      if (ann.points) ann.points = ann.points.map(p => ({ x:p.x + dx, y:p.y + dy }));
+      peRender();
+    }
+  });
   $("peAddText").addEventListener("click", () => {
     if (!peState.order.length){ xStatus("peStatus", "Add a PDF first.", "error"); return; }
     peAddAnn({ type:"text", text:$("peText").value || "Your text", color:$("peColor").value,
@@ -8898,6 +10216,7 @@ async function initPdfEditor(){
     const anns = pePageAnns();
     const i = anns.findIndex(a => a.id === peState.selected);
     if (i < 0){ xStatus("peStatus", "Select an added item on the page first.", "error"); return; }
+    pePushHistory();
     anns.splice(i, 1); peState.selected = null; peRender();
   });
   $("peDupAnn").addEventListener("click", () => {
@@ -8946,25 +10265,27 @@ async function initPdfEditor(){
     xStatus("peStatus", "Signature placed — drag it into position.");
   });
   const pageOp = fn => () => { if (peState.order.length){ fn(); peRender(); } };
+  const pageEdit = fn => () => { if (peState.order.length){ pePushHistory(); fn(); peRender(); } };
   $("pePrev").addEventListener("click", pageOp(() => {
     peState.current = Math.max(0, peState.current - 1); peState.selected = null; }));
   $("peNext").addEventListener("click", pageOp(() => {
     peState.current = Math.min(peState.order.length - 1, peState.current + 1); peState.selected = null; }));
-  $("pePageLeft").addEventListener("click", pageOp(() => {
+  $("pePageLeft").addEventListener("click", pageEdit(() => {
     const i = peState.current; if (i > 0){ [peState.order[i - 1], peState.order[i]] =
       [peState.order[i], peState.order[i - 1]]; peState.current--; } }));
-  $("pePageRight").addEventListener("click", pageOp(() => {
+  $("pePageRight").addEventListener("click", pageEdit(() => {
     const i = peState.current; if (i < peState.order.length - 1){
       [peState.order[i + 1], peState.order[i]] = [peState.order[i], peState.order[i + 1]];
       peState.current++; } }));
-  $("pePageDup").addEventListener("click", pageOp(() => {
+  $("pePageDup").addEventListener("click", pageEdit(() => {
     peState.order.splice(peState.current + 1, 0,
       Object.assign({}, peState.order[peState.current])); peState.current++; }));
-  $("pePageRotate").addEventListener("click", pageOp(() => {
+  $("pePageRotate").addEventListener("click", pageEdit(() => {
     const item = peState.order[peState.current];
     item.rotation = (item.rotation + 90) % 360; }));
-  $("pePageDelete").addEventListener("click", pageOp(() => {
-    if (peState.order.length <= 1){ xStatus("peStatus", "A PDF needs at least one page.", "error"); return; }
+  $("pePageDelete").addEventListener("click", pageEdit(() => {
+    if (peState.order.length <= 1){ peState.history.pop();
+      xStatus("peStatus", "A PDF needs at least one page.", "error"); return; }
     peState.order.splice(peState.current, 1);
     peState.current = Math.min(peState.current, peState.order.length - 1); }));
   const point = e => { const r = canvas.getBoundingClientRect();
@@ -9001,6 +10322,7 @@ async function initPdfEditor(){
         : p.x >= a.x - 0.01 && p.x <= a.x + Math.max(a.w, 0.08) &&
           p.y >= a.y - 0.01 && p.y <= a.y + Math.max(a.h, 0.05);
       if (hit){
+        pePushHistory();
         peState.selected = a.id;
         peState.drag = { ann:a, dx:p.x - a.x, dy:p.y - a.y,
           points:a.points ? a.points.map(pt => ({ x:pt.x, y:pt.y })) : null };
@@ -9048,12 +10370,14 @@ async function initPdfEditor(){
 
   if (!files.length){
     peState.key = ""; peState.doc = null; peState.order = []; peState.anns = {};
+    peState.history = [];
     xStatus("peStatus", "Add a PDF above to start editing.");
     return;
   }
   const key = wmFileKey(files[0].file);
   if (peState.key === key && peState.doc){ peRender(); return; }
   peState.key = key; peState.anns = {}; peState.selected = null; peState.current = 0;
+  peState.history = [];
   xStatus("peStatus", "Opening PDF on your device…");
   try {
     await ensureEngines();
@@ -14973,8 +16297,8 @@ function initMailSheet(){
 
 /* ================= advertise: details open like the mail sheet =================
    Clicking the homepage sponsorship strip (or any "Advertise with us"
-   link) opens the advertising details — placement, plans and pricing
-   by the hour/day — in a sheet, the same way "Mail us" opens its
+   link) opens the advertising details — placement and duration options
+   (pricing by the hours booked, quoted by email) — in a sheet, the same way "Mail us" opens its
    options. Each plan's Book button then opens the mail, pre-written. */
 function initAdvertiseSheet(){
   const sheet = $("advertiseSheet");
@@ -15020,6 +16344,50 @@ function initAdvertiseSheet(){
   openFromHash();
 }
 
+/* ================= terms: opens like the mail/advertise sheets ================= */
+function initTermsSheet(){
+  const sheet = $("termsSheet");
+  const closeBtn = $("termsSheetClose");
+  const triggers = [...document.querySelectorAll("[data-terms-open]")];
+  if (!sheet || !closeBtn || !triggers.length) return;
+  const panel = sheet.querySelector(".mail-panel");
+  let lastFocus = null;
+  const open = trigger => {
+    lastFocus = trigger || document.activeElement;
+    sheet.hidden = false;
+    triggers.forEach(t => t.setAttribute("aria-expanded", "true"));
+    document.body.style.overflow = "hidden";
+    if (panel) panel.scrollTop = 0;
+    closeBtn.focus({ preventScroll:true });
+  };
+  const close = () => {
+    sheet.hidden = true;
+    triggers.forEach(t => t.setAttribute("aria-expanded", "false"));
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
+  };
+  triggers.forEach(t => t.addEventListener("click", e => {
+    e.preventDefault(); open(t);
+  }));
+  closeBtn.addEventListener("click", close);
+  sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
+  document.addEventListener("keydown", e => {
+    if (sheet.hidden) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab" || !panel) return;
+    const focusable = [...panel.querySelectorAll("a[href],button")];
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  const openFromHash = () => {
+    if (location.hash === "#terms" && sheet.hidden) open(triggers[0]);
+  };
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
+}
+
 /* ================= init ================= */
 initSupport();
 applySiteConfig();
@@ -15033,6 +16401,7 @@ initBackToTop();
 initCopyDeveloperEmail();
 initMailSheet();
 initAdvertiseSheet();
+initTermsSheet();
 </script>
 </body>
 </html>
