@@ -999,8 +999,8 @@ window.SITE_CONFIG = {
       <button type="button" class="start-btn" data-start="compress-pdf" data-label-en="Compress PDF">
         <b>Compress PDF</b><span>Make a PDF smaller</span>
       </button>
-      <button type="button" class="start-btn" data-start="image-to-pdf" data-label-en="Image to PDF">
-        <b>Image to PDF</b><span>JPG or PNG → PDF</span>
+      <button type="button" class="start-btn" data-start="image-to-pdf" data-label-en="JPG/PNG to PDF">
+        <b>JPG/PNG to PDF</b><span>Image to PDF — turn photos into one PDF</span>
       </button>
       <button type="button" class="start-btn" data-start="ocr-text" data-label-en="OCR — image to text">
         <b>OCR — image to text</b><span>Photo or PDF → editable text</span>
@@ -1080,8 +1080,10 @@ window.SITE_CONFIG = {
     <div class="quick-row" aria-label="Popular searches" data-i18n-attr="aria-label:popularSearches">
       <span data-i18n="popular">Popular:</span>
       <button type="button" data-jump="merge">Merge PDF</button>
-      <button type="button" data-jump="image-to-pdf">JPG to PDF</button>
-      <button type="button" data-jump="pdf-to-image">PDF to JPG</button>
+      <button type="button" data-jump="image-to-pdf">JPG/PNG to PDF</button>
+      <button type="button" data-jump="image-to-pdf" data-label-en="Image to PDF">Image to PDF</button>
+      <button type="button" data-jump="pdf-to-image">PDF to JPG/PNG</button>
+      <button type="button" data-jump="pdf-to-image" data-label-en="PDF to Image">PDF to Image</button>
       <button type="button" data-jump="image-convert">PNG to JPG</button>
       <button type="button" data-jump="compress-pdf">Compress PDF</button>
       <button type="button" data-jump="image-resize">Resize image</button>
@@ -1122,11 +1124,11 @@ window.SITE_CONFIG = {
     </div>
     <div class="job-grid">
       <div class="job-card"><h3>Assignments &amp; projects</h3><p>Combine, shrink and submit coursework without watermarks.</p>
-        <div class="job-tools"><button type="button" data-job="merge">Merge PDF</button><button type="button" data-job="image-to-pdf">Image to PDF</button><button type="button" data-job="compress-pdf">Compress PDF</button><button type="button" data-job="markdown-editor">Markdown editor</button></div></div>
+        <div class="job-tools"><button type="button" data-job="merge">Merge PDF</button><button type="button" data-job="image-to-pdf">JPG/PNG to PDF</button><button type="button" data-job="image-to-pdf">Image to PDF</button><button type="button" data-job="compress-pdf">Compress PDF</button><button type="button" data-job="markdown-editor">Markdown editor</button></div></div>
       <div class="job-card"><h3>Office documents</h3><p>Sign, protect, stamp and convert everyday paperwork.</p>
         <div class="job-tools"><button type="button" data-job="pdf-to-word">PDF to Word</button><button type="button" data-job="word-to-pdf">Word to PDF</button><button type="button" data-job="excel-to-pdf">Excel to PDF</button><button type="button" data-job="pptx-to-pdf">PowerPoint to PDF</button></div></div>
       <div class="job-card"><h3>Images &amp; social</h3><p>Resize, convert and design posts in seconds.</p>
-        <div class="job-tools"><button type="button" data-job="photo-design">Photo design</button><button type="button" data-job="video-editor">Video editor</button><button type="button" data-job="heic-to-jpg">HEIC to JPG</button><button type="button" data-job="social-image">Social image</button></div></div>
+        <div class="job-tools"><button type="button" data-job="photo-design">Photo design</button><button type="button" data-job="video-editor">Video editor</button><button type="button" data-job="heic-to-jpg">HEIC to JPG</button><button type="button" data-job="pdf-to-image">PDF to JPG/PNG</button><button type="button" data-job="pdf-to-image">PDF to Image</button><button type="button" data-job="social-image">Social image</button></div></div>
       <div class="job-card"><h3>Data &amp; developer</h3><p>Clean CSVs, format JSON and decode tokens locally.</p>
         <div class="job-tools"><button type="button" data-job="csv-studio">CSV studio</button><button type="button" data-job="json-tools">JSON tools</button><button type="button" data-job="jwt-decoder">JWT decoder</button><button type="button" data-job="regex-tester">Regex tester</button></div></div>
       <div class="job-card"><h3>Business</h3><p>Invoices, quotes and the numbers behind them.</p>
@@ -1199,7 +1201,7 @@ window.SITE_CONFIG = {
     <p class="sub"></p>
     <details class="faq"><summary>Is DodoFile free to use?</summary><p>Yes. Processing takes place on your device, so there are no subscriptions or daily limits. Very large files may require more memory and time, particularly on mobile devices.</p></details>
     <details class="faq"><summary>Are my documents private?</summary><p>Your files are never uploaded. They are opened, processed and saved entirely inside this browser tab, and are gone when you close it. That makes this safe for admit cards, ID scans and mark sheets.</p></details>
-    <details class="faq"><summary>What about Word, Excel and PowerPoint conversion?</summary><p>Yes — in the <b>Office convert</b> group: PDF to editable Word, Word to PDF, Excel/CSV to PDF, PowerPoint to PDF or slide images, PDF tables to Excel, plus HTML and Markdown to PDF/Word. Everything runs on your device; headings, paragraphs, lists, tables and pictures are rebuilt cleanly, but fonts, pagination and slide themes can differ from Microsoft Office — it is not pixel-identical, and animations, charts and SmartArt are not carried over. For scanned PDFs, use OCR or the One-stop workflow first, then download the Word file.</p></details>
+    <details class="faq"><summary>What about Word, Excel and PowerPoint conversion?</summary><p>Yes — in the <b>Office convert</b> group: PDF to editable Word, Word to PDF, Excel/CSV to PDF, PowerPoint to PDF or slide images, PDF tables to Excel, plus HTML and Markdown to PDF/Word. Everything runs on your device; headings, paragraphs, lists, tables and pictures are rebuilt cleanly, but fonts, pagination and slide themes can differ from Microsoft Office — it is not pixel-identical, and animations, charts and SmartArt are not carried over. For scanned PDFs, PDF to Word's Complete mode OCR-reads the scanned pages automatically before converting; Exact-look mode keeps each page as a picture when appearance matters more than editing.</p></details>
     <details class="faq"><summary>Can DodoFile password-protect or unlock a PDF?</summary><p>Yes — the Protect / unlock PDF tool adds an AES-256 open password, or removes protection when you type the correct password (leave it blank for owner-restriction-only files). It runs on your device, so the password is never sent anywhere. It cannot crack or recover a forgotten password, and without the password a protected file cannot be opened — keep it safe.</p></details>
     <details class="faq"><summary>Can DodoFile remove a watermark from an image or PDF?</summary><p>Yes — the <b>Watermark Remover</b> tool cleans images and PDF pages on your device. Paint, rectangle, circle or lasso exactly over the watermark, or tap <b>Auto-detect light watermark</b> and check the red area it proposes for faint, low-opacity marks (an assist, not perfect AI — manual marking is the reliable path). For a PDF you can clean the current page, selected pages, or every page with the same mark. Cleanup is real inpainting (OpenCV Telea when it can load, otherwise a built-in diffusion fill). Cleaned PDF pages become sharp page images, so their text is no longer selectable; pages you do not clean are copied unchanged. Only use it on files you own or have permission to edit — it does not bypass passwords or DRM.</p></details>
     <details class="faq"><summary>Can DodoFile scan a document and read its text (OCR)?</summary><p>Yes. <b>Scan document</b> uses your camera (or page photos), lets you drag the corners, straightens the page and exports a clean PDF/JPG. <b>OCR — image &amp; PDF to text</b> then reads English, Hindi and other selectable languages on your device, with copy, find-in-text and TXT/DOCX download. Clear, straight, high-contrast pages work best; handwriting and tiny print are unreliable. The OCR engine and language data download once from a public CDN when you first use it.</p></details>
@@ -1889,11 +1891,11 @@ const TOOLS = [
   { id:"pagenumbers", cat:"pdf", icon:"pagenum", color:"var(--teal)", name:"Page numbers",
     desc:"Add “Page 1 of 10” numbering in the position you pick.", action:"Add page numbers",
     accept:PDF_ACCEPT, multiple:false, kind:"pdf", dz:"Drop a PDF here" },
-  { id:"image-to-pdf", cat:"convert", icon:"imgpdf", color:"var(--red)", name:"JPG / PNG to PDF",
-    desc:"Turn JPG, PNG, WebP photos and scans into one tidy PDF — tick Fit to page for full-page images.", action:"Create PDF",
-    accept:IMG_ACCEPT, multiple:true, kind:"image", dz:"Drop images here" },
-  { id:"pdf-to-image", cat:"convert", icon:"pdfimg", color:"var(--blue)", name:"PDF to JPG / PNG",
-    desc:"Save each page as a sharp image, zipped when there are many.", action:"Convert to images",
+  { id:"image-to-pdf", cat:"convert", icon:"imgpdf", color:"var(--red)", name:"JPG/PNG to PDF",
+    desc:"Image to PDF: turn your JPG/PNG photos and scans into one tidy PDF — tick Fit to page for full-page images.", action:"Create PDF",
+    accept:IMG_ACCEPT, multiple:true, kind:"image", dz:"Drop your JPG/PNG photos here" },
+  { id:"pdf-to-image", cat:"convert", icon:"pdfimg", color:"var(--blue)", name:"PDF to JPG/PNG",
+    desc:"PDF to image: save each page as a sharp JPG/PNG image, zipped when there are many.", action:"Convert to images",
     accept:PDF_ACCEPT, multiple:false, kind:"pdf", dz:"Drop a PDF here" },
   { id:"pdf-to-text", cat:"convert", icon:"text", color:"var(--amber)", name:"PDF to text",
     desc:"Extract the selectable text from a PDF into a .txt file.", action:"Extract text",
@@ -2211,7 +2213,7 @@ const EXTRA_TOOLS = [
     kw:"audio video trim extract audio from video compress video resize video convert mp4 webm gif from video frames thumbnail mp3 wav" },
   { id:"pdf-to-word", cat:"office", cats:["office","pdf","convert"], icon:"textpdf", color:"var(--blue)",
     name:"PDF to Word (DOCX)",
-    desc:"Editable Word from a PDF: headings, paragraphs and detected tables rebuilt from selectable text. Not pixel-identical; scans need OCR.",
+    desc:"Complete PDF to editable Word: text, headings, tables and pictures — scanned pages are OCR-read automatically when needed. Exact-look mode keeps pages as pictures.",
     action:"Convert to Word", accept:PDF_ACCEPT, multiple:false, kind:"pdf",
     dz:"Drop a PDF here",
     kw:"pdf to word pdf to docx convert pdf word editable document office microsoft word file" },
@@ -2296,8 +2298,8 @@ CATS.push(
 const TOOL_META = {
   "merge":{pop:1,kw:"combine join pdfs ek saath unir fusionner zusammenführen mesclar gabung دمج جوڑیں জোড়া जोड़ें 結合 合并"},
   "exam-photo":{kw:"cat iim mba common admission test ssc ibps sbi rbi upsc rrb railway jee neet cuet gate ctet ugc net photo signature thumb impression declaration document upload size kb pixels form sarkari naukri foto firma assinatura unterschrift توقيع دستخط স্বাক্ষর हस्ताक्षर 写真 照片"},
-  "image-to-pdf":{pop:2,kw:"jpg to pdf jpeg png photo scan document"},
-  "pdf-to-image":{pop:3,kw:"pdf to jpg png page photo"},
+  "image-to-pdf":{pop:2,kw:"jpg to pdf png to pdf image to pdf images to pdf photo to pdf picture to pdf jpeg jpg png photo scan document img"},
+  "pdf-to-image":{pop:3,kw:"pdf to image pdf to jpg pdf to png jpg png page photo picture img convert"},
   "compress-pdf":{pop:4,kw:"shrink reduce size kb mb email upload limit comprimir compresser komprimieren ضغط چھوٹا ছোট छोटा 圧縮 压缩"},
   "image-convert":{pop:5,kw:"png to jpg jpg to png webp bmp avif svg gif extension format change convert convertir converter konvertieren تحويل تبدیل রূপান্তর बदलें 変換 转换"},
   "image-resize":{pop:6,kw:"resize compress kb pixels dimensions photo size chota redimensionar redimensionner skalieren redimensionar ubah ukuran تغيير حجم سائز আকার आकार サイズ 尺寸"},
@@ -2582,11 +2584,21 @@ function applyLanguage(code, opts){
     label.textContent = btn.classList.contains("exam-strip") ? t("examSideTitle")
       : next === "en" && btn.dataset.labelEn ? btn.dataset.labelEn
       : tool.id === "exam-photo" ? t("quickExam") : toolText(tool).name;
-    if (sub && next !== "en" && tool.id !== "exam-photo") sub.textContent = toolText(tool).desc;
+    if (sub && tool.id !== "exam-photo"){
+      if (!sub.dataset.enText) sub.dataset.enText = sub.textContent;
+      sub.textContent = next === "en" ? sub.dataset.enText : toolText(tool).desc;
+    }
   });
   document.querySelectorAll("[data-jump]").forEach(btn => {
     const tool = TOOLS.find(x => x.id === btn.dataset.jump);
     if (!tool) return;
+    /* alternate English label for the same tool (e.g. "Image to PDF" beside
+       "JPG/PNG to PDF") — shown in English, hidden where it would duplicate */
+    if (btn.dataset.labelEn){
+      btn.hidden = next !== "en";
+      btn.textContent = btn.dataset.labelEn;
+      return;
+    }
     btn.textContent = tool.id === "exam-photo" ? t("quickExam") : toolText(tool).name;
   });
   renderCats();
@@ -9913,7 +9925,7 @@ function batchOptionsHTML(){
         '<option value="resize">Resize + convert images</option>' +
         '<option value="rename">Rename files with a pattern</option>' +
         '<option value="watermark">Add watermark text / logo to images</option>' +
-        '<option value="topdf">Images to PDF (one PDF per image, or combined)</option>' +
+        '<option value="topdf">JPG/PNG to PDF (one PDF per image, or combined)</option>' +
       "</select></label>" +
       '<label>Each image under (KB)<input id="batchKb" type="number" value="200" min="10" aria-label="Each image under KB"></label>' +
       '<label>Width (px, blank = keep)<input id="batchW" type="number" min="16" placeholder="e.g. 1200" aria-label="Batch width"></label>' +
@@ -9924,7 +9936,7 @@ function batchOptionsHTML(){
       '<label>Rename pattern<input id="batchPattern" type="text" value="dodofile-{n}" aria-label="Rename pattern"></label>' +
       '<label>Watermark text<input id="batchText" type="text" value="© My Name" aria-label="Batch watermark text"></label>' +
       '<label>Logo image (optional)<input id="batchLogo" type="file" accept="image/png,image/jpeg" aria-label="Batch logo image"></label>' +
-      '<label>Images to PDF mode<select id="batchPdfMode" aria-label="Images to PDF mode">' +
+      '<label>JPG/PNG to PDF mode<select id="batchPdfMode" aria-label="JPG/PNG to PDF mode">' +
         '<option value="each" selected>One PDF per image (ZIP)</option>' +
         '<option value="combined">One combined PDF</option></select></label>' +
     "</div>" +
@@ -11133,12 +11145,19 @@ async function oxDocxFromBlocks(blocks, title){
   ];
   let imgN = 0;
   const runXml = r => '<w:r><w:rPr>' + (r.bold ? "<w:b/>" : "") + (r.italic ? "<w:i/>" : "") +
-    (r.code ? '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>' : "") + "</w:rPr>" +
+    (r.code ? '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>' : "") +
+    (r.size ? '<w:sz w:val="' + Math.round(r.size * 2) + '"/><w:szCs w:val="' +
+      Math.round(r.size * 2) + '"/>' : "") + "</w:rPr>" +
     String(r.text).split("\n").map((part, i) =>
       (i ? "<w:br/>" : "") + '<w:t xml:space="preserve">' + oxEscXml(part) + "</w:t>").join("") + "</w:r>";
   const paraXml = (b, style, prefix) => {
     const runs = b.runs && b.runs.length ? b.runs : [{ text:b.text || "" }];
-    return "<w:p>" + (style ? '<w:pPr><w:pStyle w:val="' + style + '"/></w:pPr>' : "") +
+    let pPr = "";
+    if (style) pPr += '<w:pStyle w:val="' + style + '"/>';
+    if (b.type === "li") pPr += '<w:ind w:left="420" w:hanging="240"/>';
+    if (b.align === "center" || b.align === "right")
+      pPr += '<w:jc w:val="' + b.align + '"/>';
+    return "<w:p>" + (pPr ? "<w:pPr>" + pPr + "</w:pPr>" : "") +
       (prefix ? runXml({ text:prefix }) : "") + runs.map(runXml).join("") + "</w:p>";
   };
   const parts = [];
@@ -11185,9 +11204,19 @@ async function oxDocxFromBlocks(blocks, title){
         zip.file("word/" + name, bytes);
         const rid = "rIdImg" + imgN;
         rels.push('<Relationship Id="' + rid + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="' + name + '"/>');
-        const maxCx = 5486400; /* 6 inch in EMU */
-        const scale = Math.min(1, maxCx / (dims[0] * 9525));
-        const cx = Math.round(dims[0] * 9525 * scale), cy = Math.round(dims[1] * 9525 * scale);
+        let cx, cy;
+        if (b.widthIn){
+          /* placed size from the PDF (or full page width in Exact-look mode) */
+          cx = Math.round(Math.min(6.5, b.widthIn) * 914400);
+          cy = Math.round(cx * dims[1] / dims[0]);
+          const maxCy = Math.round(9.9 * 914400);
+          if (cy > maxCy){ cx = Math.round(cx * maxCy / cy); cy = maxCy; }
+        } else {
+          const maxCx = 5486400; /* 6 inch in EMU */
+          const scale = Math.min(1, maxCx / (dims[0] * 9525));
+          cx = Math.round(dims[0] * 9525 * scale);
+          cy = Math.round(dims[1] * 9525 * scale);
+        }
         parts.push('<w:p><w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">' +
           '<wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + imgN + '" name="Image ' + imgN + '"/>' +
           '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
@@ -11495,6 +11524,53 @@ async function oxPdfFromBlocks(blocks, opts){
 }
 
 /* ---- PDF selectable-text extraction with positions ---- */
+/* One visual line from its text items: plain text, table cells split on
+   wide gaps, and styled runs (bold / italic / size) for Word. */
+function oxBuildLine(items, y){
+  const sorted = items.slice().sort((a, b) => a.x - b.x);
+  const size = Math.max(...sorted.map(i => i.size), 1);
+  const cells = [];
+  let cell = "", prev = null;
+  sorted.forEach(it => {
+    if (prev){
+      const gap = it.x - (prev.x + prev.w);
+      if (gap > Math.max(14, size * 1.9)){ cells.push(cell.trim()); cell = ""; }
+      else if (gap > size * 0.18 && cell && !cell.endsWith(" ")) cell += " ";
+    }
+    cell += it.str;
+    prev = it;
+  });
+  if (cell.trim()) cells.push(cell.trim());
+  const cleanCells = cells.filter(Boolean);
+  const runs = [];
+  let prevIt = null;
+  sorted.forEach(it => {
+    let text = it.str;
+    if (prevIt){
+      const gap = it.x - (prevIt.x + prevIt.w);
+      if (gap > size * 0.18 && runs.length &&
+          !/\s$/.test(runs[runs.length - 1].text) && !/^\s/.test(text))
+        text = " " + text;
+    }
+    const last = runs[runs.length - 1];
+    if (last && last.bold === it.bold && last.italic === it.italic &&
+        Math.abs(last.size - it.size) < 0.6) last.text += text;
+    else runs.push({ text, bold:!!it.bold, italic:!!it.italic, size:it.size });
+    prevIt = it;
+  });
+  runs.forEach(r => { r.text = r.text.replace(/\s+/g, " "); });
+  while (runs.length && !runs[0].text.trim()) runs.shift();
+  while (runs.length && !runs[runs.length - 1].text.trim()) runs.pop();
+  if (runs.length) runs[0].text = runs[0].text.replace(/^\s+/, "");
+  if (runs.length) runs[runs.length - 1].text = runs[runs.length - 1].text.replace(/\s+$/, "");
+  return { y, items:sorted, size,
+    x0:Math.min(...sorted.map(i => i.x)),
+    x1:Math.max(...sorted.map(i => i.x + i.w)),
+    bold:sorted.some(i => i.bold),
+    cells:cleanCells,
+    text:cleanCells.join(" ").replace(/\s+/g, " ").trim(),
+    runs:runs.filter(r => r.text) };
+}
 async function oxPdfPages(file, pagesStr, statusCb){
   const pdf = await loadPdfJs(file);
   const listed = parsePages(pagesStr || "", pdf.numPages);
@@ -11508,10 +11584,18 @@ async function oxPdfPages(file, pagesStr, statusCb){
     const page = await pdf.getPage(n);
     const vp = page.getViewport({ scale:1 });
     const content = await page.getTextContent();
+    const seenItems = new Set();
     const items = content.items.filter(it => it.str && it.str.trim()).map(it => {
       const size = Math.abs(it.transform[3]) || it.height || 10;
       return { str:it.str, x:it.transform[4], y:it.transform[5],
-        w:it.width || 0, size, bold:/bold|black|heavy/i.test(it.fontName || "") };
+        w:it.width || 0, size, bold:/bold|black|heavy/i.test(it.fontName || ""),
+        italic:/italic|oblique/i.test(it.fontName || "") };
+    }).filter(it => {
+      /* some PDFs draw the same text twice (fake bold) — keep one copy */
+      const key = it.str + "|" + Math.round(it.x) + "|" + Math.round(it.y);
+      if (seenItems.has(key)) return false;
+      seenItems.add(key);
+      return true;
     });
     items.sort((a, b) => (b.y - a.y) || (a.x - b.x));
     const lines = [];
@@ -11523,70 +11607,234 @@ async function oxPdfPages(file, pagesStr, statusCb){
       line.size = Math.max(line.size, it.size);
     });
     lines.sort((a, b) => b.y - a.y);
-    lines.forEach(line => {
-      line.items.sort((a, b) => a.x - b.x);
-      line.x0 = Math.min(...line.items.map(i => i.x));
-      line.x1 = Math.max(...line.items.map(i => i.x + i.w));
-      line.bold = line.items.some(i => i.bold);
-      const cells = [];
-      let cell = "", prev = null;
-      line.items.forEach(it => {
-        if (prev){
-          const gap = it.x - (prev.x + prev.w);
-          if (gap > Math.max(14, line.size * 1.9)){ cells.push(cell.trim()); cell = ""; }
-          else if (gap > line.size * 0.18 && cell && !cell.endsWith(" ")) cell += " ";
-        }
-        cell += it.str;
-        prev = it;
-      });
-      if (cell.trim()) cells.push(cell.trim());
-      line.cells = cells.filter(Boolean);
-      line.text = line.cells.join(" ").replace(/\s+/g, " ").trim();
-    });
+    const builtLines = lines.map(line => oxBuildLine(line.items, line.y));
     pages.push({ n, width:vp.width, height:vp.height,
-      lines:lines.filter(l => l.text) });
+      lines:builtLines.filter(l => l.text) });
     if (page.cleanup) page.cleanup();
   }
   return { pages, numPages:pdf.numPages };
 }
-function oxBlocksFromPdfPages(pages, pageBreaks){
+function oxLineAlign(line, pageWidth){
+  if (!pageWidth) return null;
+  const leftGap = line.x0, rightGap = pageWidth - line.x1;
+  if (line.x1 - line.x0 > pageWidth * 0.82) return null;
+  if (leftGap > pageWidth * 0.18 && Math.abs(leftGap - rightGap) < pageWidth * 0.09)
+    return "center";
+  if (rightGap < pageWidth * 0.16 && leftGap > pageWidth * 0.5) return "right";
+  return null;
+}
+/* Two-column pages (papers, newsletters): items from both columns share a
+   baseline, so a clear empty gutter near the middle means each visual line
+   must be split and read left column first, then right. Full-width lines
+   (titles) stay in place as separators. Guards (prose-length lines on both
+   sides) keep label/value forms and wide tables from being split. */
+function oxOrderPageLines(lines, pageWidth, bodySize){
+  if (!pageWidth || lines.length < 8) return lines;
+  let best = null;
+  for (let gx = pageWidth * 0.34; gx <= pageWidth * 0.66; gx += 6){
+    let spanning = 0, leftOnly = 0, rightOnly = 0, crossing = 0;
+    lines.forEach(l => {
+      const items = l.items || [];
+      if (!items.length || l.size >= bodySize * 1.45) return;
+      const left = items.filter(it => it.x + it.w / 2 < gx);
+      const right = items.filter(it => it.x + it.w / 2 >= gx);
+      if (items.some(it => it.x < gx - 2 && it.x + it.w > gx + 2)) crossing++;
+      if (left.length && right.length){
+        const gap = Math.min(...right.map(it => it.x)) -
+          Math.max(...left.map(it => it.x + it.w));
+        if (gap >= 18) spanning++;
+      } else if (left.length) leftOnly++;
+      else if (right.length) rightOnly++;
+    });
+    const score = spanning * 2 + Math.min(leftOnly, rightOnly);
+    if (spanning >= 5 && crossing <= Math.max(2, lines.length * 0.15) &&
+        (!best || score > best.score)) best = { gx, score };
+  }
+  if (!best) return lines;
+  const gx = best.gx;
+  const expanded = [];
+  let leftWords = 0, rightWords = 0, leftCount = 0, rightCount = 0;
+  const wordCount = s => s.split(/\s+/).filter(Boolean).length;
+  lines.forEach(l => {
+    const items = l.items || [];
+    const left = items.filter(it => it.x + it.w / 2 < gx);
+    const right = items.filter(it => it.x + it.w / 2 >= gx);
+    const gap = left.length && right.length
+      ? Math.min(...right.map(it => it.x)) - Math.max(...left.map(it => it.x + it.w)) : 0;
+    if (l.size >= bodySize * 1.45){
+      l.col = -1; expanded.push(l);
+    } else if (left.length && right.length && gap >= 18){
+      const ll = oxBuildLine(left, l.y); ll.col = 0;
+      const rl = oxBuildLine(right, l.y); rl.col = 1;
+      expanded.push(ll, rl);
+      leftWords += wordCount(ll.text); leftCount++;
+      rightWords += wordCount(rl.text); rightCount++;
+    } else if (left.length && right.length){
+      l.col = -1; expanded.push(l);
+    } else {
+      l.col = left.length ? 0 : 1; expanded.push(l);
+      if (l.col === 0){ leftWords += wordCount(l.text); leftCount++; }
+      else { rightWords += wordCount(l.text); rightCount++; }
+    }
+  });
+  if (leftCount < 5 || rightCount < 5) return lines;
+  if (leftWords / leftCount < 3.5 || rightWords / rightCount < 3.5) return lines;
+  const ordered = [];
+  let segment = [];
+  const flush = () => {
+    ordered.push(...segment.filter(l => l.col === 0),
+                 ...segment.filter(l => l.col === 1));
+    segment = [];
+  };
+  expanded.forEach(l => {
+    if (l.col === -1){ flush(); ordered.push(l); }
+    else segment.push(l);
+  });
+  flush();
+  return ordered;
+}
+/* Drop the same header/footer line repeated at the top/bottom of most pages
+   (page numbers differ, so digits are ignored when comparing). */
+function oxStripRepeated(pages){
+  if (pages.length < 3) return;
+  const norm = s => s.toLowerCase().replace(/\d+/g, "#").replace(/\s+/g, " ").trim();
+  const counts = {};
+  pages.forEach(p => {
+    const seen = new Set();
+    p.lines.forEach(l => {
+      if (!(l.y > p.height * 0.90 || l.y < p.height * 0.10)) return;
+      const key = norm(l.text);
+      if (key && !seen.has(key)){ seen.add(key); counts[key] = (counts[key] || 0) + 1; }
+    });
+  });
+  const need = Math.max(3, Math.ceil(pages.length * 0.6));
+  pages.forEach(p => {
+    p.lines = p.lines.filter(l =>
+      !((l.y > p.height * 0.90 || l.y < p.height * 0.10) && counts[norm(l.text)] >= need));
+  });
+}
+function oxStripRunPrefix(runs, count){
+  const out = runs.map(r => Object.assign({}, r));
+  let left = count;
+  while (left > 0 && out.length){
+    if (out[0].text.length <= left){ left -= out[0].text.length; out.shift(); }
+    else { out[0].text = out[0].text.slice(left); left = 0; }
+  }
+  if (out.length) out[0].text = out[0].text.replace(/^\s+/, "");
+  return out.filter(r => r.text);
+}
+/* opts: { clean, ocrTextByPage:Map(pageNo->text),
+           imagesByPage:Map(pageNo->[{y, block}]) } — all optional, so the
+   One-stop workflow keeps its previous behaviour. */
+function oxBlocksFromPdfPages(pages, pageBreaks, opts){
+  opts = opts || {};
+  if (opts.clean) oxStripRepeated(pages);
   const sizes = [];
   pages.forEach(p => p.lines.forEach(l => sizes.push(l.size)));
   sizes.sort((a, b) => a - b);
   const body = sizes.length ? sizes[Math.floor(sizes.length / 2)] : 11;
+  const normRuns = (runs, heading) => (runs && runs.length ? runs : []).map(r => {
+    const out = { text:r.text, bold:heading ? true : !!r.bold, italic:!!r.italic };
+    if (!heading && r.size){
+      let s = Math.abs(r.size - body) <= 0.75 ? body : r.size;
+      out.size = Math.max(7, Math.min(28, Math.round(s * 2) / 2));
+    }
+    return out;
+  }).filter(r => r.text);
   const blocks = [];
   pages.forEach((p, pi) => {
     if (pi > 0 && pageBreaks) blocks.push({ type:"pagebreak" });
+    const ocrText = opts.ocrTextByPage && opts.ocrTextByPage.get(p.n);
+    if (ocrText){
+      ocrText.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).forEach(par => {
+        const text = par.replace(/\s*\n\s*/g, " ");
+        blocks.push({ type:"p", text, runs:[{ text }] });
+      });
+      return;
+    }
+    let lines = p.lines;
+    if (opts.clean && pages.length > 1 && lines.length > 2)
+      lines = lines.filter(l => !((l.y > p.height * 0.88 || l.y < p.height * 0.12) &&
+        /^[-–—]?\s*(page\s*)?\d{1,4}(\s*(of|\/)\s*\d{1,4})?\s*[-–—]?$/i.test(l.text)));
+    lines = oxOrderPageLines(lines, p.width, body);
+    const images = (opts.imagesByPage && opts.imagesByPage.get(p.n)) || [];
+    let imgIdx = 0;
     let para = null, prev = null, tableRun = [];
     const flushPara = () => { if (para){ blocks.push(para); para = null; } };
     const flushTable = () => {
       if (tableRun.length >= 2) blocks.push({ type:"table", rows:tableRun });
-      else tableRun.forEach(r => blocks.push({ type:"p", text:r.join("  ") }));
+      else tableRun.forEach(r =>
+        blocks.push({ type:"p", text:r.join("  "), runs:[{ text:r.join("  ") }] }));
       tableRun = [];
     };
-    p.lines.forEach(line => {
+    const appendLine = line => {
+      const runs = normRuns(line.runs && line.runs.length ? line.runs : [{ text:line.text }]);
+      const last = para.runs[para.runs.length - 1];
+      if (/-$/.test(para.text) && /[A-Za-z]$/.test(para.text.slice(0, -1))){
+        para.text = para.text.slice(0, -1) + line.text;
+        if (last) last.text = last.text.replace(/-$/, "");
+      } else {
+        para.text += " " + line.text;
+        if (last && !/\s$/.test(last.text)) last.text += " ";
+      }
+      runs.forEach(r => {
+        const tail = para.runs[para.runs.length - 1];
+        if (tail && tail.bold === r.bold && tail.italic === r.italic &&
+            tail.size === r.size) tail.text += r.text;
+        else para.runs.push(Object.assign({}, r));
+      });
+    };
+    lines.forEach(line => {
+      while (imgIdx < images.length && images[imgIdx].y > line.y){
+        flushPara(); flushTable();
+        blocks.push(images[imgIdx].block);
+        imgIdx++; prev = null;
+      }
       const isTableRow = line.cells.length >= 3 ||
         (line.cells.length === 2 && tableRun.length > 0);
       if (isTableRow){ flushPara(); tableRun.push(line.cells); prev = line; return; }
       flushTable();
       const heading = line.size >= body * 1.28 ? (line.size >= body * 1.7 ? "h1" : "h2")
         : (line.bold && line.size >= body * 1.08 && line.text.length <= 90 ? "h3" : null);
-      if (heading){ flushPara();
-        blocks.push({ type:heading, runs:[{ text:line.text, bold:true }], text:line.text });
-        prev = line; return; }
-      const gap = prev ? (prev.y - line.y) : 999;
-      const samePara = para && gap < line.size * 1.75 && Math.abs(line.x0 - (prev ? prev.x0 : line.x0)) < 26;
-      if (samePara){
-        para.text = /-$/.test(para.text) ? para.text.slice(0, -1) + line.text
-          : para.text + " " + line.text;
-        para.runs = [{ text:para.text }];
-      } else {
+      if (heading){
         flushPara();
-        para = { type:"p", text:line.text, runs:[{ text:line.text }] };
+        const runs = normRuns(line.runs, true);
+        blocks.push({ type:heading,
+          runs:runs.length ? runs : [{ text:line.text, bold:true }],
+          text:line.text, align:oxLineAlign(line, p.width) || undefined });
+        prev = line; return;
+      }
+      const listMatch = line.text.match(/^[•·▪◦‣*]\s+(.+)$/) ||
+        line.text.match(/^[-–]\s+(.+)$/) ||
+        line.text.match(/^(\d{1,3})[.)]\s+(.+)$/) ||
+        line.text.match(/^([a-zA-Z])[.)]\s+(.+)$/);
+      const gap = prev ? (prev.y - line.y) : 999;
+      if (listMatch && line.text.length > 3){
+        flushPara();
+        const rest = listMatch[listMatch.length - 1];
+        const marker = /^\d/.test(line.text) ? listMatch[1] + ". "
+          : /^[a-zA-Z][.)]/.test(line.text) ? listMatch[1] + ") " : "• ";
+        let runs = oxStripRunPrefix(normRuns(line.runs), line.text.length - rest.length);
+        if (!runs.length) runs = [{ text:rest }];
+        para = { type:"li", text:rest, runs, marker, x0:line.x0 };
+        prev = line; return;
+      }
+      const align = oxLineAlign(line, p.width);
+      const samePara = para && gap > -2 && gap < line.size * 1.75 &&
+        Math.abs(line.x0 - (prev ? prev.x0 : line.x0)) < 30 &&
+        (para.type === "p" || (para.type === "li" && line.x0 > para.x0 + 6)) &&
+        (!align || !para.align || align === para.align);
+      if (samePara) appendLine(line);
+      else {
+        flushPara();
+        para = { type:"p", text:line.text,
+          runs:normRuns(line.runs && line.runs.length ? line.runs : [{ text:line.text }]),
+          align:align || undefined, x0:line.x0 };
       }
       prev = line;
     });
     flushPara(); flushTable();
+    while (imgIdx < images.length){ blocks.push(images[imgIdx].block); imgIdx++; }
   });
   return blocks;
 }
@@ -11659,15 +11907,223 @@ async function oxShrinkPdfToTarget(blocks, opts, targetKB){
   }
   return result;
 }
+/* ---- PDF -> Word "Complete" helpers: pictures, auto-OCR, exact look ---- */
+function oxPdfObj(page, name){
+  return new Promise(resolve => {
+    let done = false;
+    const finish = v => { if (!done){ done = true; resolve(v || null); } };
+    try {
+      const store = String(name).startsWith("g_") ? page.commonObjs : page.objs;
+      if (store.has(name)) return finish(store.get(name));
+      store.get(name, finish);
+      setTimeout(() => finish(null), 4000);
+    } catch (e) { finish(null); }
+  });
+}
+/* One embedded PDF picture -> Word image block, or null when it is a tiny
+   icon, an unreadable encoding, or a repeat of one already carried over. */
+async function oxImageBlockFromPdf(img, widthPt, seen){
+  if (!img || !img.width || !img.height) return null;
+  const w = img.width, h = img.height;
+  if (w < 60 || h < 40) return null;
+  let hash = w + "x" + h;
+  if (img.data && img.data.length){
+    const d = img.data, step = Math.max(1, Math.floor(d.length / 64));
+    let s = 0;
+    for (let i = 0; i < d.length; i += step) s = (s * 31 + d[i]) >>> 0;
+    hash += ":" + s;
+  }
+  if (seen.has(hash)) return null;
+  seen.add(hash);
+  const scale = Math.min(1, 1400 / Math.max(w, h));
+  const canvas = xCanvas(w * scale, h * scale);
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (img.bitmap){
+    ctx.drawImage(img.bitmap, 0, 0, canvas.width, canvas.height);
+  } else if (img.data && (img.kind === 2 || img.kind === 3)){
+    const src = xCanvas(w, h);
+    const sctx = src.getContext("2d");
+    const imageData = sctx.createImageData(w, h);
+    const out = imageData.data, data = img.data;
+    if (img.kind === 3) out.set(data.subarray(0, w * h * 4));
+    else for (let i = 0, j = 0; i < w * h; i++, j += 3){
+      out[i * 4] = data[j]; out[i * 4 + 1] = data[j + 1];
+      out[i * 4 + 2] = data[j + 2]; out[i * 4 + 3] = 255;
+    }
+    sctx.putImageData(imageData, 0, 0);
+    ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
+  } else return null;
+  return { type:"image", dataUrl:canvas.toDataURL("image/jpeg", 0.86),
+    dims:[canvas.width, canvas.height], widthIn:widthPt / 72, text:"" };
+}
+/* Pictures per page with their placed position, so they land near the text
+   they belong to. Full-page backgrounds/scans and tiny icons are skipped;
+   a repeated logo is carried over once. */
+async function oxPdfImagesByPage(pdf, targets, statusCb){
+  const byPage = new Map();
+  const seen = new Set();
+  let total = 0;
+  const OPS = pdfjsLib.OPS;
+  for (const n of targets){
+    if (total >= 60) break;
+    if (statusCb) statusCb("Collecting pictures from page " + n + "…");
+    try {
+      const page = await pdf.getPage(n);
+      const vp = page.getViewport({ scale:1 });
+      const ops = await page.getOperatorList();
+      let ctm = [1, 0, 0, 1, 0, 0];
+      const stack = [];
+      const found = [];
+      const mul = (m, t) => [
+        m[0] * t[0] + m[2] * t[1], m[1] * t[0] + m[3] * t[1],
+        m[0] * t[2] + m[2] * t[3], m[1] * t[2] + m[3] * t[3],
+        m[0] * t[4] + m[2] * t[5] + m[4], m[1] * t[4] + m[3] * t[5] + m[5]];
+      for (let i = 0; i < ops.fnArray.length && found.length < 14; i++){
+        const fn = ops.fnArray[i], args = ops.argsArray[i];
+        if (fn === OPS.save) stack.push(ctm.slice());
+        else if (fn === OPS.restore) ctm = stack.pop() || [1, 0, 0, 1, 0, 0];
+        else if (fn === OPS.transform) ctm = mul(ctm, args);
+        else if (fn === OPS.paintImageXObject || fn === OPS.paintImageXObjectRepeat ||
+                 fn === OPS.paintInlineImageXObject){
+          const corners = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y]) => [
+            ctm[0] * x + ctm[2] * y + ctm[4], ctm[1] * x + ctm[3] * y + ctm[5]]);
+          const xs = corners.map(c => c[0]), ys = corners.map(c => c[1]);
+          const wPt = Math.max(...xs) - Math.min(...xs);
+          const hPt = Math.max(...ys) - Math.min(...ys);
+          if (wPt < 36 || hPt < 24) continue;
+          if (wPt > vp.width * 0.94 && hPt > vp.height * 0.94) continue;
+          found.push({ ref:fn === OPS.paintInlineImageXObject ? null : args[0],
+            inline:fn === OPS.paintInlineImageXObject ? args[0] : null,
+            wPt, y:Math.max(...ys) });
+        }
+      }
+      const blocks = [];
+      for (const f of found){
+        if (blocks.length >= 8 || total >= 60) break;
+        try {
+          const img = f.inline || await oxPdfObj(page, f.ref);
+          const block = await oxImageBlockFromPdf(img, f.wPt, seen);
+          if (block){ blocks.push({ y:f.y, block }); total++; }
+        } catch (e) { /* one unreadable picture never blocks the text */ }
+      }
+      if (blocks.length){
+        blocks.sort((a, b) => b.y - a.y);
+        byPage.set(n, blocks);
+      }
+      if (page.cleanup) page.cleanup();
+    } catch (e) { /* page pictures skipped; its text still converts */ }
+  }
+  return { byPage, total };
+}
+/* OCR only the pages that need it (no selectable text), on-device. */
+async function oxWordOcrPages(pdf, pageNums, lang, statusCb){
+  await loadExternal(
+    ["https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
+     "https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js"],
+    () => typeof window.Tesseract !== "undefined", "OCR");
+  let current = "";
+  const worker = await window.Tesseract.createWorker(lang, 1, {
+    workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
+    corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0",
+    langPath:"https://cdn.jsdelivr.net/gh/naptha/tessdata@gh-pages/4.0.0_fast",
+    cacheMethod:"none",
+    logger:m => {
+      if (m.status === "recognizing text" && statusCb && current)
+        statusCb(current + " " + Math.round((m.progress || 0) * 100) + "%");
+    }
+  });
+  const texts = new Map();
+  try {
+    for (let i = 0; i < pageNums.length; i++){
+      const n = pageNums[i];
+      current = "OCR reading scanned page " + n + " (" + (i + 1) + " of " +
+        pageNums.length + ") on your device…";
+      if (statusCb) statusCb(current);
+      const page = await pdf.getPage(n);
+      const vp0 = page.getViewport({ scale:1 });
+      const vp = page.getViewport({ scale:Math.min(2.8, 2200 / vp0.width) });
+      const canvas = xCanvas(vp.width, vp.height);
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext:ctx, viewport:vp }).promise;
+      const prepared = typeof ocrPreprocess === "function"
+        ? ocrPreprocess(canvas, "grey") : canvas;
+      const result = await worker.recognize(prepared);
+      const text = (result.data.text || "").trim();
+      if (text) texts.set(n, text);
+      if (page.cleanup) page.cleanup();
+    }
+  } finally {
+    try { await worker.terminate(); } catch (e) {}
+  }
+  return texts;
+}
+/* Exact-look mode: every page rendered as a picture inside Word. */
+async function oxWordExactBlocks(pdf, targets, statusCb){
+  const blocks = [];
+  for (let i = 0; i < targets.length; i++){
+    const n = targets[i];
+    if (statusCb)
+      statusCb("Rendering page " + n + " of " + pdf.numPages + " exactly as it looks…");
+    const page = await pdf.getPage(n);
+    const vp0 = page.getViewport({ scale:1 });
+    const vp = page.getViewport({ scale:Math.min(2.1, 1650 / vp0.width) });
+    const canvas = xCanvas(vp.width, vp.height);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext:ctx, viewport:vp }).promise;
+    if (i) blocks.push({ type:"pagebreak" });
+    blocks.push({ type:"image", dataUrl:canvas.toDataURL("image/jpeg", 0.86),
+      dims:[canvas.width, canvas.height], widthIn:6.5, text:"Page " + n });
+    if (page.cleanup) page.cleanup();
+  }
+  return blocks;
+}
 /* ---- Office tool options ---- */
 const OX_OFFICE_NOTE = "Runs entirely on your device — the file is never uploaded. " +
   "A browser cannot run a full office engine, so layout is rebuilt cleanly and readably; " +
   "it is <b>not pixel-identical</b> to Word/Excel/PowerPoint. Check headings, tables and page breaks before submitting.";
 function oxOfficeOptions(id){
-  if (id === "pdf-to-word") return oxNote("<b>PDF → editable Word.</b> Headings, paragraphs and detected tables are rebuilt from the PDF's selectable text. " + OX_OFFICE_NOTE +
-      " Scanned/image-only PDFs have no selectable text — use OCR or the One-stop workflow instead.") +
-    field("Pages", '<input id="oxPages" type="text" placeholder="Leave blank for all — e.g. 1-3, 5">') +
-    field("Page breaks", '<select id="oxBreaks"><option value="yes" selected>Keep a page break per PDF page</option><option value="no">Flow continuously</option></select>');
+  if (id === "pdf-to-word"){
+    const mode = oxPrev("oxWordMode", "complete");
+    const lang = oxPrev("oxWordLang", "eng+hin");
+    const breaks = oxPrev("oxBreaks", "yes");
+    const sel = (v, cur) => v === cur ? " selected" : "";
+    const langs = [["eng", "English"], ["eng+hin", "English + हिन्दी (Hindi)"],
+      ["hin", "हिन्दी (Hindi)"], ["ben", "বাংলা (Bengali)"], ["urd", "اردو (Urdu)"],
+      ["spa", "Español"], ["fra", "Français"], ["deu", "Deutsch"],
+      ["por", "Português"], ["ara", "العربية (Arabic)"],
+      ["ind", "Bahasa Indonesia"], ["jpn", "日本語"], ["chi_sim", "简体中文"]];
+    return oxNote("<b>PDF → Word, three ways.</b> <b>Complete</b> (recommended) converts " +
+        "the whole document: editable text, headings, lists, tables and pictures — and any " +
+        "scanned page with no selectable text is OCR-read automatically first. " +
+        "<b>Editable text</b> is fastest. <b>Exact look</b> keeps every page as a picture: " +
+        "identical appearance, but the text cannot be edited. " + OX_OFFICE_NOTE) +
+      field("Conversion mode", '<select id="oxWordMode">' +
+        '<option value="complete"' + sel("complete", mode) +
+          '>Complete — text + pictures + OCR if needed (recommended)</option>' +
+        '<option value="editable"' + sel("editable", mode) +
+          '>Editable text only — fastest</option>' +
+        '<option value="exact"' + sel("exact", mode) +
+          '>Exact look — pages as pictures, not editable</option></select>') +
+      field("OCR language", '<select id="oxWordLang">' +
+        langs.map(([v, label]) =>
+          '<option value="' + v + '"' + sel(v, lang) + ">" + label + "</option>").join("") +
+        "</select>", "— used only when a page needs OCR") +
+      field("Pages", '<input id="oxPages" type="text" placeholder="Leave blank for all — e.g. 1-3, 5" value="' +
+        esc(oxPrev("oxPages", "")) + '">') +
+      field("Page breaks", '<select id="oxBreaks">' +
+        '<option value="yes"' + sel("yes", breaks) + '>Keep a page break per PDF page</option>' +
+        '<option value="no"' + sel("no", breaks) + '>Flow continuously</option></select>') +
+      '<div class="field"><label class="check"><input type="checkbox" id="oxWordClean"' +
+        (oxChecked("oxWordClean", true) ? " checked" : "") +
+        '> <span>Clean repeated headers, footers &amp; page numbers ' +
+        '<span class="hint">— removes the same line repeated at the top/bottom of every page</span></span></label></div>';
+  }
   if (id === "word-to-pdf") return oxNote("<b>Word → PDF.</b> Headings, bold/italic, lists, tables and embedded pictures are carried over; fonts and pagination may differ slightly from Microsoft Word. " + OX_OFFICE_NOTE) +
     field("Page size", '<select id="oxPage"><option value="a4">A4</option><option value="letter">Letter</option></select>') +
     field("Text size", '<select id="oxFont"><option value="10.5">Small (10.5 pt)</option><option value="11.5" selected>Normal (11.5 pt)</option><option value="13">Large (13 pt)</option></select>') +
@@ -11693,15 +12149,83 @@ function oxOfficeOptions(id){
 async function oxOfficeRun(id){
   if (id === "pdf-to-word"){
     needFiles(1, "Add a PDF file first.");
-    const { pages, numPages } = await oxPdfPages(files[0].file, oxPrev("oxPages", ""), m => setStatus(m));
-    const words = pages.reduce((a, p) => a + p.lines.reduce((x, l) => x + l.text.split(/\s+/).filter(Boolean).length, 0), 0);
-    if (!words) throw new Error("No selectable text found in those pages — this looks like a scanned PDF. Open OCR or the One-stop workflow to read it, then download the Word file from there.");
-    const blocks = oxBlocksFromPdfPages(pages, oxPrev("oxBreaks", "yes") === "yes");
+    const file = files[0].file;
+    const mode = oxPrev("oxWordMode", "complete");
+    const pagesStr = oxPrev("oxPages", "");
+    const breaks = oxPrev("oxBreaks", "yes") === "yes";
+    if (mode === "exact"){
+      const pdf = await loadPdfJs(file);
+      const listed = parsePages(pagesStr, pdf.numPages);
+      const targets = listed.length ? listed.map(i => i + 1)
+        : Array.from({ length:pdf.numPages }, (_, i) => i + 1);
+      if (targets.length > 100)
+        throw new Error("Exact-look mode is capped at 100 pages at a time (the Word file " +
+          "gets large) — use the Pages box to convert in parts, or Complete mode for the whole file.");
+      const blocks = await oxWordExactBlocks(pdf, targets, m => setStatus(m));
+      setStatus("Building your Word file…");
+      const blob = await oxDocxFromBlocks(blocks, "");
+      return [{ blob, name:baseName(file.name) + ".docx", preview:false,
+        note:"Exact look · " + targets.length + " of " + pdf.numPages +
+          " page(s) as pictures — appearance kept, text is not editable. " +
+          "Use Complete mode when you need to edit the text." }];
+    }
+    const { pages, numPages } = await oxPdfPages(file, pagesStr, m => setStatus(m));
+    const wordsOn = p => p.lines.reduce((a, l) =>
+      a + l.text.split(/\s+/).filter(Boolean).length, 0);
+    const sparse = pages.filter(p => wordsOn(p) < 12);
+    let ocrTexts = new Map(), ocrSkipped = 0;
+    let imagesByPage = new Map(), imageCount = 0;
+    if (mode === "complete"){
+      const pdf = await loadPdfJs(file);
+      if (sparse.length){
+        const toOcr = sparse.slice(0, 30).map(p => p.n);
+        ocrSkipped = sparse.length - toOcr.length;
+        setStatus(sparse.length + " page(s) have no selectable text — " +
+          "OCR will read them first, then the whole document converts…");
+        ocrTexts = await oxWordOcrPages(pdf, toOcr,
+          oxPrev("oxWordLang", "eng+hin"), m => setStatus(m));
+        /* selectable text is exact — keep it when OCR found no more */
+        sparse.forEach(p => {
+          const t = ocrTexts.get(p.n);
+          if (t && t.split(/\s+/).filter(Boolean).length <= wordsOn(p))
+            ocrTexts.delete(p.n);
+        });
+      }
+      const targets = pages.filter(p => !ocrTexts.has(p.n)).map(p => p.n);
+      const imgs = await oxPdfImagesByPage(pdf, targets, m => setStatus(m));
+      imagesByPage = imgs.byPage;
+      imageCount = imgs.total;
+    }
+    const blocks = oxBlocksFromPdfPages(pages, breaks, {
+      clean:oxChecked("oxWordClean", true),
+      ocrTextByPage:ocrTexts, imagesByPage });
+    const words = blocks.reduce((a, b) =>
+      a + oxBlockText(b).split(/\s+/).filter(Boolean).length, 0);
     const tables = blocks.filter(b => b.type === "table").length;
+    if (!words && !imageCount)
+      throw new Error(mode === "complete"
+        ? "No readable text or pictures could be found in those pages. If this is a " +
+          "faint scan, try the OCR tool with page cleanup, or check the Pages box."
+        : "No selectable text found in those pages — this looks like a scanned PDF. " +
+          "Switch Conversion mode to Complete (recommended) and DodoFile will OCR-read " +
+          "the scanned pages automatically, then convert the whole document.");
+    setStatus("Building your Word file…");
     const blob = await oxDocxFromBlocks(blocks, "");
-    return [{ blob, name:baseName(files[0].file.name) + ".docx", preview:false,
-      note:words + " words · " + pages.length + " of " + numPages + " page(s)" +
-        (tables ? " · " + tables + " table(s) detected" : "") + " · editable, not pixel-identical" }];
+    const noteParts = [mode === "complete" ? "Complete conversion" : "Editable text",
+      words + " words", pages.length + " of " + numPages + " page(s)"];
+    if (tables) noteParts.push(tables + " table(s)");
+    if (imageCount) noteParts.push(imageCount + " picture(s) carried over");
+    if (ocrTexts.size)
+      noteParts.push("OCR read " + ocrTexts.size + " scanned page(s) — check names/numbers");
+    if (ocrSkipped)
+      noteParts.push(ocrSkipped + " scanned page(s) beyond the 30-page OCR limit " +
+        "were left as-is — convert them separately with the Pages box");
+    if (mode !== "complete" && sparse.length)
+      noteParts.push(sparse.length + " page(s) had little selectable text — " +
+        "Complete mode OCR-reads those automatically");
+    noteParts.push("editable, layout rebuilt — check before submitting");
+    return [{ blob, name:baseName(file.name) + ".docx", preview:false,
+      note:noteParts.join(" · ") }];
   }
   if (id === "word-to-pdf"){
     needFiles(1, "Add a .docx file first. Old .doc files must be saved as .docx in Word first.");
