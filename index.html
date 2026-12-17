@@ -415,23 +415,14 @@ window.SITE_CONFIG = {
   .coffee-btn{display:inline-flex;align-items:center;gap:9px;background:#ffdd00;color:#111!important;text-decoration:none;font-weight:800;border-radius:11px;padding:10px 18px;font-size:.95rem;border:1px solid #e6c700}
   .coffee-btn:hover{background:#f5d300}
   /* Footer "Advertise with us" beside the yellow Support button:
-     green and raised so it stands out instead of reading as plain text */
+     black, exactly like the "Mail us" button at the top (.mail-btn) */
   .creator-credit a.footer-advertise-btn{display:inline-flex;align-items:center;gap:7px;margin-top:0;
-    padding:8px 16px;border-radius:11px;border:1px solid #0f6b35;color:#fff!important;
-    background:linear-gradient(180deg,#22a85e,#147a3f);font-size:.92rem;font-weight:800;
-    text-decoration:none;transform:translateY(-1px);
-    box-shadow:0 6px 16px rgba(20,122,63,.38),inset 0 1px 0 rgba(255,255,255,.35)}
-  .creator-credit a.footer-advertise-btn:hover{background:linear-gradient(180deg,#27b968,#178a4c);
-    text-decoration:none;transform:translateY(-2px);
-    box-shadow:0 9px 20px rgba(20,122,63,.42),inset 0 1px 0 rgba(255,255,255,.35)}
-  .creator-credit a.footer-advertise-btn:active{transform:translateY(0);
-    box-shadow:0 3px 9px rgba(20,122,63,.35),inset 0 1px 0 rgba(255,255,255,.3)}
-  .creator-credit a.footer-advertise-btn:focus-visible{outline:3px solid rgba(34,168,94,.55);
+    padding:8px 16px;border-radius:11px;border:1px solid var(--ink);color:var(--bg)!important;
+    background:var(--ink);font-size:.92rem;font-weight:800;text-decoration:none}
+  .creator-credit a.footer-advertise-btn:hover{background:var(--teal);border-color:var(--teal);
+    color:#fff!important;text-decoration:none}
+  .creator-credit a.footer-advertise-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 55%,transparent);
     outline-offset:2px;text-decoration:none}
-  @media (prefers-reduced-motion:reduce){
-    .creator-credit a.footer-advertise-btn,
-    .creator-credit a.footer-advertise-btn:hover,
-    .creator-credit a.footer-advertise-btn:active{transform:none}}
   .main-nav a.nav-coffee{display:inline-flex;align-items:center;gap:7px;font-weight:800;border-radius:11px}
   .main-nav a.nav-coffee:hover{background:#f5d300}
   .start .start-line{margin-bottom:14px}
@@ -1179,7 +1170,7 @@ window.SITE_CONFIG = {
     <details class="faq"><summary>Can DodoFile scan a document and read its text (OCR)?</summary><p>Yes. <b>Scan document</b> uses your camera (or page photos), lets you drag the corners, straightens the page and exports a clean PDF/JPG. <b>OCR — image &amp; PDF to text</b> then reads English, Hindi and other selectable languages on your device, with copy, find-in-text and TXT/DOCX download. Clear, straight, high-contrast pages work best; handwriting and tiny print are unreliable. The OCR engine and language data download once from a public CDN when you first use it.</p></details>
     <details class="faq"><summary>Can I edit a PDF, fill a form, remove a photo background or enhance an image?</summary><p>Yes. <b>Edit PDF &amp; fill forms</b> adds text, images, shapes, highlights, drawings and signatures, fills detected form fields, and reorders/duplicates/rotates/deletes pages. Cover boxes hide content visually — always check the saved file before sharing anything sensitive. <b>Background remover</b> makes transparent PNGs or passport/exam backgrounds (best for people/portraits; brush to refine edges), and <b>Image enhancer</b> sharpens, denoises, fixes colour, improves old photos and upscales 2× with a before/after slider. The enhancer uses conventional image processing rather than AI restoration.</p></details>
     <details class="faq"><summary>What about batch jobs, resumes, QR codes and video?</summary><p>The <b>Batch centre</b> compresses/resizes/converts many images to exact KB, renames with patterns, adds watermarks/logos and builds PDFs into one ZIP. The <b>Resume &amp; document builder</b> makes resumes, letters, invoices, certificates and ID cards. The <b>QR &amp; barcode studio</b> creates link/Wi-Fi/contact/location/UPI QR codes (you type the details; no payments are processed) and scans codes from photo/camera. The <b>Audio &amp; video studio</b> trims audio, extracts audio/frames, makes GIFs and re-encodes video in your browser — output format depends on your browser, and long videos are best trimmed first.</p></details>
-    <details class="faq"><summary>Can I install DodoFile like an app and use it offline?</summary><p>Yes — select <b>Install app</b> on the homepage (on iPhone: Safari Share → Add to Home Screen). Once installed, DodoFile opens full-screen with bottom navigation and home-screen shortcuts, and tools you have already used remain available offline. Favourites and recent tools are stored on your device only. Availability may vary by browser and device.</p></details>
+    <details class="faq"><summary>Can I install DodoFile like an app and use it offline?</summary><p>Yes — select <b>Install app</b> on the homepage. On Android: open Chrome&rsquo;s <b>⋮</b> menu → <b>Install app</b> (or <b>Add to Home screen</b>) → Install/Add. On iPhone/iPad: Safari Share → <b>Add to Home Screen</b> → Add. Once installed, DodoFile opens full-screen with bottom navigation and home-screen shortcuts, and tools you have already used remain available offline. Favourites and recent tools are stored on your device only. Availability may vary by browser and device.</p></details>
     <details class="faq"><summary>Will the exam presets match my form exactly?</summary><p>Presets cover CAT, SSC, IBPS, SBI, RBI, UPSC, RRB, JEE Main, NEET, CUET, UGC NET, GATE and CTET — photo, signature, thumb impression, handwritten declaration and document uploads — checked against the latest official notices named in the tool. But specifications change with every notification, and some forms now capture a live photo instead of taking an upload. Always compare the frame, format and KB/MB range with your current official notification, edit any value that differs, and the tool hits your numbers exactly — including padding up to a minimum KB and checking the background.</p></details>
     <details class="faq"><summary>What should I do if a download does not start?</summary><p>Some in-app browsers restrict file downloads. Use <b>Download</b> to save the result through your device’s share options, or <b>Open file</b> to view it and save or share it from there. Images can also be saved by long-pressing the preview.</p></details>
     <details class="faq"><summary>Do I need an account to use DodoFile?</summary><p>No. There is no sign-up and no account — open a tool, add your file, download the result. Because the work happens on your own device, DodoFile stays free with no daily limit.</p></details>
@@ -10557,14 +10548,24 @@ async function mediaRun(){
     if (!installNote) return;
     const ua = navigator.userAgent || "";
     const ios = /iphone|ipad|ipod/i.test(ua);
+    const android = /android/i.test(ua);
     installNote.hidden = false;
     installNote.innerHTML = ios
-      ? "<b>Install on iPhone/iPad:</b> tap the Share button in Safari, then " +
+      ? "<b>Add to Home Screen on iPhone/iPad:</b> tap the Share button in Safari, then " +
         "<b>Add to Home Screen</b>, then Add. DodoFile then opens full-screen like an app " +
         "and works offline for tools you have already used."
-      : "<b>Install DodoFile:</b> open your browser menu (⋮) and choose " +
-        "<b>Install app</b> or <b>Add to Home screen</b>. Installation and offline mode " +
-        "work fully on the live HTTPS site; this preview may limit them.";
+      : android
+      ? "<b>Add to Home screen on Android:</b> in Chrome, tap the <b>⋮</b> menu at the " +
+        "top-right, then tap <b>Install app</b> — or <b>Add to Home screen</b> if that is " +
+        "what your Chrome shows — and confirm <b>Install</b>/<b>Add</b>. DodoFile then sits " +
+        "on your home screen and opens full-screen like an app, and works offline for " +
+        "tools you have already used. If you opened this link inside another app " +
+        "(Instagram, WhatsApp…), open it in Chrome first — the install option lives there."
+      : "<b>Install DodoFile:</b> on Android, open Chrome's <b>⋮</b> menu and tap " +
+        "<b>Install app</b> or <b>Add to Home screen</b>; on iPhone/iPad, tap Share in " +
+        "Safari, then <b>Add to Home Screen</b>. On a computer, use the install icon in " +
+        "the address bar. Installation and offline mode work fully on the live HTTPS " +
+        "site; this preview may limit them.";
     installNote.scrollIntoView({ behavior:"smooth", block:"nearest" });
   });
 
