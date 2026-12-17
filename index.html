@@ -300,6 +300,10 @@ window.SITE_CONFIG = {
   .field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;font-weight:400;font-size:.97rem;width:100%;display:block;margin-top:6px}
   .field textarea{min-height:150px;resize:vertical;font-family:"JetBrains Mono",monospace;font-size:.88rem}
   .field input[type="range"]{padding:0;accent-color:var(--red)}
+  .field input:disabled,.field select:disabled{opacity:.45}
+  .size-row{display:flex;gap:8px;align-items:stretch}
+  .field .size-row input{flex:1;min-width:0}
+  .field .size-row select{width:92px;flex:none}
   .check{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.93rem;padding:8px 0;cursor:pointer}
   .check input{width:20px;height:20px;accent-color:var(--red);flex:none}
   .note{grid-column:1/-1;background:var(--info-bg);border-radius:12px;padding:11px 14px;font-size:.9rem}
@@ -1871,7 +1875,7 @@ const TOOLS = [
     desc:"Pull out a page range, or save every page as its own PDF.", action:"Split PDF",
     accept:PDF_ACCEPT, multiple:false, kind:"pdf", dz:"Drop a PDF here" },
   { id:"compress-pdf", cat:"pdf", icon:"compress", color:"var(--teal)", name:"Compress PDF",
-    desc:"Shrink a PDF for email or an upload limit — gentle or strong mode.", action:"Compress PDF",
+    desc:"Shrink a PDF for email or an upload limit — type a required size in KB or MB, or use gentle/strong mode.", action:"Compress PDF",
     accept:PDF_ACCEPT, multiple:false, kind:"pdf", dz:"Drop a PDF here" },
   { id:"rotate", cat:"pdf", icon:"rotate", color:"var(--blue)", name:"Rotate PDF",
     desc:"Turn pages 90°, 180° or 270° — all pages or just some.", action:"Rotate PDF",
@@ -1886,7 +1890,7 @@ const TOOLS = [
     desc:"Add “Page 1 of 10” numbering in the position you pick.", action:"Add page numbers",
     accept:PDF_ACCEPT, multiple:false, kind:"pdf", dz:"Drop a PDF here" },
   { id:"image-to-pdf", cat:"convert", icon:"imgpdf", color:"var(--red)", name:"JPG / PNG to PDF",
-    desc:"Turn JPG, PNG, WebP photos and scans into one tidy PDF.", action:"Create PDF",
+    desc:"Turn JPG, PNG, WebP photos and scans into one tidy PDF — tick Fit to page for full-page images.", action:"Create PDF",
     accept:IMG_ACCEPT, multiple:true, kind:"image", dz:"Drop images here" },
   { id:"pdf-to-image", cat:"convert", icon:"pdfimg", color:"var(--blue)", name:"PDF to JPG / PNG",
     desc:"Save each page as a sharp image, zipped when there are many.", action:"Convert to images",
@@ -3142,6 +3146,10 @@ async function addFilesInner(incoming, tokenAtStart){
     if (el.type === "checkbox") el.checked = !!typed[id];
     else if (typed[id] !== "" && el.value !== typed[id]) el.value = typed[id];
   });
+  ["optTargetSize","optFitPage"].forEach(id => {
+    const el = $(id);
+    if (el) el.dispatchEvent(new Event(el.type === "checkbox" ? "change" : "input", { bubbles:true }));
+  });
 }
 function renderFiles(){
   if (!$("resultBox").children.length) setFlowStep(files.length ? 2 : 1);
@@ -3332,10 +3340,12 @@ function renderOptions(){
       field("Rotate by", '<select id="optAngle"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">90° anticlockwise</option></select>') +
       field("Pages", '<input id="optPages" type="text" placeholder="Leave blank for all pages">', "— e.g. 1, 3-5");
   } else if (id === "compress-pdf"){
+    const curSize = files[0] ? fmtBytes(files[0].file.size) : null;
     html =
-      field("Compression strength", '<select id="optMode"><option value="light">Light — keep text &amp; quality, re-pack the file</option><option value="strong">Strong — rebuild pages as images (best for scans)</option></select>') +
-      field("Strong-mode quality", '<select id="optQuality"><option value="110|0.62">Smaller file (110 dpi)</option><option value="150|0.72" selected>Balanced (150 dpi)</option><option value="200|0.82">Sharper (200 dpi)</option></select>') +
-      '<div class="note warn">Strong mode turns pages into pictures, so text is no longer selectable or searchable. Use Light mode for normal documents; Strong for scanned PDFs that must fit an upload limit.</div>';
+      field("Required size", '<span class="size-row"><input id="optTargetSize" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 200"><select id="optTargetUnit" aria-label="Required size unit"><option value="kb" selected>KB</option><option value="mb">MB</option></select></span>', "— optional; type your upload limit" + (curSize ? " (your PDF is " + curSize + ")" : "") + ", or leave blank for normal compression") +
+      field("Compression strength", '<select id="optMode"><option value="light">Light — keep text &amp; quality, re-pack the file</option><option value="strong">Strong — rebuild pages as images (best for scans)</option></select>', "— when no required size is typed") +
+      field("Strong-mode quality", '<select id="optQuality"><option value="110|0.62">Smaller file (110 dpi)</option><option value="150|0.72" selected>Balanced (150 dpi)</option><option value="200|0.82">Sharper (200 dpi)</option></select>', "— when no required size is typed") +
+      '<div class="note warn">With a required size, DodoFile first tries Light mode to keep your text selectable. If the PDF is still too big, it rebuilds the pages as images and lowers the quality step by step until the file fits under your KB/MB limit — text is then no longer selectable or searchable.</div>';
   } else if (id === "pdf-to-image"){
     html =
       field("Image format", '<select id="optFormat"><option value="jpg">JPG (smaller)</option><option value="png">PNG (sharper)</option></select>') +
@@ -3345,7 +3355,8 @@ function renderOptions(){
     html =
       field("Page size", '<select id="optPage"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Fit each image exactly</option></select>') +
       field("Margin", '<select id="optMargin"><option value="0">None</option><option value="10" selected>Small (10 mm)</option><option value="20">Large (20 mm)</option></select>') +
-      '<div class="note">Each image becomes one page, centred and scaled to fit. Reorder images with the ↑ ↓ buttons.</div>';
+      '<div class="field"><label class="check"><input type="checkbox" id="optFitPage"> <span>Fit to page <span class="hint">— tick to scale each image to the full page with no margin; leave unticked for the default margin</span></span></label></div>' +
+      '<div class="note">Each image becomes one page, centred. Nothing is cropped or stretched, so if an image\'s shape differs from the page, small white edges can remain. Reorder images with the ↑ ↓ buttons.</div>';
   } else if (id === "pdf-to-text"){
     html = '<div class="note">Works on PDFs with selectable text. Scanned/image-only PDFs need OCR, which this tool does not do — you will get an empty result for those.</div>';
   } else if (id === "text-to-pdf"){
@@ -3560,6 +3571,25 @@ function renderOptions(){
   }
   box.innerHTML = html;
 
+  if (id === "compress-pdf"){
+    const syncTarget = () => {
+      const hasTarget = $("optTargetSize").value.trim() !== "";
+      $("optMode").disabled = hasTarget;
+      $("optQuality").disabled = hasTarget;
+    };
+    $("optTargetSize").addEventListener("input", syncTarget);
+    syncTarget();
+  }
+  if (id === "image-to-pdf"){
+    const syncFit = () => {
+      const exact = $("optPage").value === "fit";
+      $("optFitPage").disabled = exact;
+      $("optMargin").disabled = exact || $("optFitPage").checked;
+    };
+    $("optFitPage").addEventListener("change", syncFit);
+    $("optPage").addEventListener("change", syncFit);
+    syncFit();
+  }
   if (id === "exam-photo") initExamOptions();
   if (id === "crop-image"){
     initCrop(null, true);
@@ -3997,11 +4027,111 @@ const ACTIONS = {
   async "compress-pdf"(){
     needFiles(1, "Add a PDF file first.");
     const file = files[0].file;
-    let blob, note;
-    if ($("optMode").value === "light"){
+    /* Optional required size typed by the user, in KB (default) or MB. */
+    const targetRaw = $("optTargetSize") ? $("optTargetSize").value.trim() : "";
+    const targetUnit = $("optTargetUnit") ? $("optTargetUnit").value : "kb";
+    let targetBytes = null, targetLabel = "";
+    if (targetRaw !== ""){
+      const val = Number(targetRaw);
+      if (!isFinite(val) || val <= 0)
+        throw new Error("Type a required size above zero — for example 200 KB or 1 MB — or leave it blank.");
+      targetBytes = Math.floor(val * (targetUnit === "mb" ? 1048576 : 1024));
+      if (targetBytes < 1024)
+        throw new Error("That required size is too small for a PDF — enter at least 1 KB.");
+      targetLabel = val + " " + (targetUnit === "mb" ? "MB" : "KB");
+    }
+    const lightBlob = async () => {
       const doc = await loadPdfLib(file);
       doc.setTitle(""); doc.setAuthor(""); doc.setSubject(""); doc.setKeywords([]);
-      blob = new Blob([await doc.save({ useObjectStreams:true })], { type:"application/pdf" });
+      return new Blob([await doc.save({ useObjectStreams:true })], { type:"application/pdf" });
+    };
+    let blob, note;
+    if (targetBytes && file.size <= targetBytes){
+      setStatus("Already under " + targetLabel + " — checking for a lighter copy…");
+      blob = new Blob([await file.arrayBuffer()], { type:"application/pdf" });
+      try {
+        const light = await lightBlob();
+        if (light.size < blob.size) blob = light;
+      } catch (e) { /* keep the original, it already fits */ }
+      note = "already under your " + targetLabel + " limit — text and quality preserved";
+    } else if (targetBytes){
+      setStatus("Trying to fit under " + targetLabel + " while keeping your text…");
+      let light = null;
+      try { light = await lightBlob(); } catch (e) { /* fall through to rebuild */ }
+      if (light && light.size <= targetBytes){
+        blob = light;
+        note = "fits your " + targetLabel + " limit — text and quality preserved";
+      } else {
+        /* Rebuild pages as images, searching dpi/quality steps for the
+           sharpest result that still fits under the required size. */
+        const pdf = await loadPdfJs(file);
+        const pageCount = pdf.numPages;
+        const baseDpi = Math.max(50, Math.min(200,
+          Math.floor(72 * Math.sqrt(48000000 / (pageCount * 595 * 842)))));
+        const rendered = [];
+        for (let i = 1; i <= pageCount; i++){
+          setStatus("Preparing page " + i + " of " + pageCount + " to fit under " + targetLabel + "…");
+          const page = await pdf.getPage(i);
+          const base = page.getViewport({ scale:1 });
+          const vp = page.getViewport({ scale: baseDpi / 72 });
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(vp.width));
+          canvas.height = Math.max(1, Math.round(vp.height));
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext:ctx, viewport:vp }).promise;
+          rendered.push({ canvas, width:base.width, height:base.height });
+        }
+        let ladder = [[200,0.85],[180,0.82],[160,0.78],[140,0.72],[120,0.66],
+          [100,0.58],[85,0.5],[70,0.44],[55,0.38],[42,0.32],[32,0.27],[24,0.22]]
+          .filter(step => step[0] <= baseDpi + 2);
+        if (!ladder.length || ladder[0][0] < baseDpi - 2)
+          ladder.unshift([baseDpi, baseDpi >= 150 ? 0.8 : baseDpi >= 100 ? 0.68 : 0.55]);
+        const cache = new Map();
+        const buildAt = async idx => {
+          if (cache.has(idx)) return cache.get(idx);
+          const dpi = ladder[idx][0], q = ladder[idx][1];
+          setStatus("Fitting under " + targetLabel + " — trying " + dpi + " dpi…");
+          const out = await PDFLib.PDFDocument.create();
+          const scale = dpi / baseDpi;
+          for (const r of rendered){
+            let c = r.canvas;
+            if (scale < 0.98){
+              c = document.createElement("canvas");
+              c.width = Math.max(1, Math.round(r.canvas.width * scale));
+              c.height = Math.max(1, Math.round(r.canvas.height * scale));
+              const cctx = c.getContext("2d");
+              cctx.fillStyle = "#fff"; cctx.fillRect(0, 0, c.width, c.height);
+              cctx.drawImage(r.canvas, 0, 0, c.width, c.height);
+            }
+            const jpg = await canvasBlob(c, "image/jpeg", q);
+            if (!jpg) throw new Error("Your browser could not rebuild a page as an image. Try Light mode instead.");
+            const img = await out.embedJpg(await jpg.arrayBuffer());
+            const pg = out.addPage([r.width, r.height]);
+            pg.drawImage(img, { x:0, y:0, width:r.width, height:r.height });
+          }
+          const built = new Blob([await out.save({ useObjectStreams:true })],
+            { type:"application/pdf" });
+          const res = { blob:built, dpi };
+          cache.set(idx, res);
+          return res;
+        };
+        let lo = 0, hi = ladder.length - 1, best = null;
+        while (lo <= hi){
+          const mid = (lo + hi) >> 1;
+          const res = await buildAt(mid);
+          if (res.blob.size <= targetBytes){ best = res; hi = mid - 1; }
+          else lo = mid + 1;
+        }
+        if (!best) best = await buildAt(ladder.length - 1);
+        rendered.length = 0;
+        blob = best.blob;
+        note = blob.size <= targetBytes
+          ? "fits your " + targetLabel + " limit at " + best.dpi + " dpi — pages are images now, so text is not selectable"
+          : "smallest possible here is " + fmtBytes(blob.size) + " — could not reach " + targetLabel + "; try splitting the PDF or a larger limit";
+      }
+    } else if ($("optMode").value === "light"){
+      blob = await lightBlob();
       note = "light mode — text and quality preserved";
     } else {
       const [dpi, q] = $("optQuality").value.split("|").map(Number);
@@ -4029,7 +4159,9 @@ const ACTIONS = {
     const pct = Math.round(Math.abs(saved) / file.size * 100);
     return [{ blob, name: baseName(file.name) + "-compressed.pdf",
       note: fmtBytes(file.size) + " → " + fmtBytes(blob.size) + " (" +
-        (saved > 0 ? pct + "% smaller" : "no saving — already optimised; try Strong mode") + ") · " + note }];
+        (saved > 0 ? pct + "% smaller"
+          : targetBytes && blob.size <= targetBytes ? "within your limit"
+          : "no saving — already optimised; try Strong mode") + ") · " + note }];
   },
 
   async "pdf-to-image"(){
@@ -4064,7 +4196,9 @@ const ACTIONS = {
     needFiles(1, "Add at least one image first.");
     const out = await PDFLib.PDFDocument.create();
     const pageKind = $("optPage").value;
-    const margin = (+$("optMargin").value) * 72 / 25.4;
+    const fitToPage = !!($("optFitPage") && $("optFitPage").checked);
+    const margin = (fitToPage || pageKind === "fit")
+      ? 0 : (+$("optMargin").value) * 72 / 25.4;
     const sizes = { a4:[595.28, 841.89], letter:[612, 792] };
     for (let i = 0; i < files.length; i++){
       setStatus("Adding image " + (i+1) + " of " + files.length + "…");
@@ -4088,7 +4222,9 @@ const ACTIONS = {
       const w = embedded.width * s, h = embedded.height * s;
       page.drawImage(embedded, { x:(pw - w)/2, y:(ph - h)/2, width:w, height:h });
     }
-    return [{ blob: await pdfBlob(out), name:"images.pdf", note: files.length + " page(s)" }];
+    return [{ blob: await pdfBlob(out), name:"images.pdf",
+      note: files.length + " page(s)" +
+        (fitToPage && pageKind !== "fit" ? " · fit to page (no margin)" : "") }];
   },
 
   async "pdf-to-text"(){
