@@ -605,6 +605,17 @@ window.SITE_CONFIG = {
   .creator-credit p{margin:0;color:var(--ink);font-size:1.02rem;font-weight:700}
   .creator-credit a{display:inline-block;margin-top:7px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
   .creator-credit a:hover,.creator-credit a:focus-visible{text-decoration:underline}
+  /* Live total-visitors pill: last thing in the footer. Hidden until a
+     real count loads, so a counter outage never shows a fake number. */
+  .visitor-count{margin:18px auto 0;width:max-content;max-width:100%;display:flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+    color:var(--muted);font-size:.92rem;font-weight:650}
+  .visitor-count[hidden]{display:none}
+  .visitor-count .vc-dot{width:8px;height:8px;border-radius:50%;background:var(--green,#16a34a);flex:none;
+    animation:vcPulse 2s ease-in-out infinite}
+  .visitor-count .vc-num{color:var(--ink);font-weight:850;font-variant-numeric:tabular-nums}
+  @keyframes vcPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.visitor-count .vc-dot{animation:none}}
 
   /* App shell: bottom nav, install, offline */
   .offline-pill{position:fixed;left:50%;transform:translateX(-50%);z-index:110;
@@ -1327,7 +1338,7 @@ window.SITE_CONFIG = {
       <h3>1. The service</h3>
       <p>DodoFile provides free PDF, image and file tools that run in your web browser. No account or sign-up is needed. We may add, change or remove tools at any time without notice.</p>
       <h3>2. Your files stay on your device</h3>
-      <p>Tools process your files locally in your browser; your files are not uploaded to our servers. Some tools load open-source libraries from public content-delivery networks to do their work, but your file contents are not sent with those requests. You are responsible for keeping your own copies of your files — always keep the original before editing.</p>
+      <p>Tools process your files locally in your browser; your files are not uploaded to our servers. Some tools load open-source libraries from public content-delivery networks to do their work, but your file contents are not sent with those requests. The “Total visitors” counter in the footer records one anonymous visit count per browsing session through a free counter service; it receives no file contents and no personal details from DodoFile. You are responsible for keeping your own copies of your files — always keep the original before editing.</p>
       <h3>3. Your responsibility</h3>
       <ul>
         <li>Only use the tools on files you own or have permission to edit.</li>
@@ -1364,6 +1375,7 @@ window.SITE_CONFIG = {
     <p data-i18n="createdWith">Created with ❤️ by Manish</p>
     <a href="https://manishdhurandhar.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Manish&rsquo;s portfolio" data-i18n-attr="aria-label:portfolio"><span data-i18n="portfolio">Manish&rsquo;s portfolio</span> <span aria-hidden="true">↗</span></a>
     <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-size:.92rem;font-weight:600;color:var(--muted)"><a class="footer-advertise-btn" href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise with us" data-i18n="advertiseUs" data-i18n-attr="aria-label:advertiseUs">Advertise with us</a><a class="coffee-btn coffee-link" href="https://www.buymeacoffee.com/manishdhurandhar" target="_blank" rel="noopener" style="margin-top:0;padding:8px 16px;font-size:.92rem;text-decoration:none" aria-label="Support DodoFile" data-i18n-attr="aria-label:supportDodo"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.8h10v2H7z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 4.8h12.8v2.4H5.6z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 7.2h11.2l-1.1 12.6a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6.4 7.2Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 11h10.4l-.4 5H7.2L6.8 11Z" fill="#ffdd00" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n="supportDodo">Support DodoFile</span></a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Mail us" data-i18n="mailUs" data-i18n-attr="aria-label:mailUs">Mail us</a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Report a bug / request a tool" data-i18n="reportBugTool" data-i18n-attr="aria-label:reportBugTool">Report a bug / request a tool</a><a href="#terms" data-terms-open style="margin-top:0" aria-haspopup="dialog" aria-controls="termsSheet" aria-expanded="false" aria-label="Terms &amp; Conditions" data-i18n="terms" data-i18n-attr="aria-label:terms">Terms &amp; Conditions</a></p>
+    <p class="visitor-count" id="visitorCount" hidden><span class="vc-dot" aria-hidden="true"></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="totalVisitors">Total visitors</span><span class="vc-num" id="visitorCountNum"></span></p>
   </div>
 </footer>
 <script>
@@ -2355,6 +2367,19 @@ Object.assign(I18N.ar, {createdWith:"صُنع بـ ❤️ بواسطة Manish",p
 Object.assign(I18N.id, {createdWith:"Dibuat dengan ❤️ oleh Manish",portfolio:"Portofolio Manish",devPortfolio:"Portofolio pengembang",advertiseUs:"Beriklan bersama kami",supportDodo:"Dukung DodoFile",mailUs:"Kirim email",reportBugTool:"Laporkan bug / minta alat",terms:"Syarat & ketentuan",topBtn:"↑ Atas",backToTop:"Kembali ke atas",navHome:"Beranda",navSearchBtn:"Cari",navToolsBtn:"Alat",navFavourites:"Favorit",appNav:"Navigasi aplikasi"});
 Object.assign(I18N.ja, {createdWith:"Manish が ❤️ で作成",portfolio:"Manish のポートフォリオ",devPortfolio:"開発者のポートフォリオ",advertiseUs:"広告掲載はこちら",supportDodo:"DodoFile を応援",mailUs:"メールする",reportBugTool:"バグ報告 / ツール要望",terms:"利用規約",topBtn:"↑ トップ",backToTop:"トップへ戻る",navHome:"ホーム",navSearchBtn:"検索",navToolsBtn:"ツール",navFavourites:"お気に入り",appNav:"アプリナビゲーション"});
 Object.assign(I18N.zh, {createdWith:"由 Manish 用 ❤️ 制作",portfolio:"Manish 的作品集",devPortfolio:"开发者的作品集",advertiseUs:"在此投放广告",supportDodo:"支持 DodoFile",mailUs:"给我们发邮件",reportBugTool:"报告问题 / 请求新工具",terms:"条款与条件",topBtn:"↑ 顶部",backToTop:"回到顶部",navHome:"首页",navSearchBtn:"搜索",navToolsBtn:"工具",navFavourites:"收藏",appNav:"应用导航"});
+/* Live total-visitors label (footer pill), all 12 languages. */
+Object.assign(I18N.en, {totalVisitors:"Total visitors"});
+Object.assign(I18N.hi, {totalVisitors:"कुल विज़िटर"});
+Object.assign(I18N.bn, {totalVisitors:"মোট ভিজিটর"});
+Object.assign(I18N.ur, {totalVisitors:"کل وزٹرز"});
+Object.assign(I18N.es, {totalVisitors:"Visitantes totales"});
+Object.assign(I18N.fr, {totalVisitors:"Visiteurs au total"});
+Object.assign(I18N.de, {totalVisitors:"Besucher gesamt"});
+Object.assign(I18N.pt, {totalVisitors:"Total de visitantes"});
+Object.assign(I18N.ar, {totalVisitors:"إجمالي الزوار"});
+Object.assign(I18N.id, {totalVisitors:"Total pengunjung"});
+Object.assign(I18N.ja, {totalVisitors:"合計訪問者"});
+Object.assign(I18N.zh, {totalVisitors:"总访客"});
 /* ---- Browse by category (homepage, under “Explore more”) ----
    Friendly category names + the browse section's own strings in all
    12 languages. categoryLabel() prefers these names, so the homepage
@@ -3472,6 +3497,7 @@ function applyLanguage(code, opts){
   });
   renderCats();
   renderBrowseCats();
+  renderVisitorCount();
   renderGrid();
   renderShortcuts();
   refreshWorkspaceText();
@@ -16527,6 +16553,57 @@ function initTermsSheet(){
   openFromHash();
 }
 
+/* ================= live total-visitors counter (footer) =================
+   Free, no sign-up, no key: one anonymous count per browsing session
+   via the Abacus counter service. Refreshing or switching tools in the
+   same tab does not recount. The total refreshes every 30 seconds
+   while the page is visible, so it moves live as people arrive.
+   If the service is down or blocked, the pill simply stays hidden —
+   no fake number, and nothing else on the page is affected. */
+let visitorTotal = null;
+let visitorCounted = false;
+function renderVisitorCount(){
+  try {
+    const pill = $("visitorCount"), num = $("visitorCountNum");
+    if (!pill || !num || visitorTotal === null) return;
+    num.textContent = new Intl.NumberFormat(currentLanguage).format(visitorTotal);
+    pill.hidden = false;
+  } catch (e) { /* counter must never break the page */ }
+}
+async function refreshVisitorCount(){
+  try {
+    if (!visitorCounted){
+      try { visitorCounted = sessionStorage.getItem("dodofile-visit-counted") === "1"; }
+      catch (e) { /* storage blocked: count this load */ }
+    }
+    const action = visitorCounted ? "get" : "hit";
+    const ctrl = ("AbortController" in window) ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
+    let data;
+    try {
+      const res = await fetch("https://abacus.jasoncameron.dev/" + action + "/dodofile/visits",
+        ctrl ? { signal: ctrl.signal } : undefined);
+      if (!res.ok) return;
+      data = await res.json();
+    } finally { if (timer) clearTimeout(timer); }
+    if (!data || typeof data.value !== "number" || !isFinite(data.value)) return;
+    visitorTotal = data.value;
+    if (!visitorCounted){
+      visitorCounted = true;
+      try { sessionStorage.setItem("dodofile-visit-counted", "1"); } catch (e) {}
+    }
+    renderVisitorCount();
+  } catch (e) { /* offline / service down: pill stays hidden, retried on the next tick */ }
+}
+function initVisitorCount(){
+  if (!$("visitorCount")) return;
+  refreshVisitorCount();
+  setInterval(() => { if (!document.hidden) refreshVisitorCount(); }, 30000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshVisitorCount();
+  });
+}
+
 /* ================= init ================= */
 initSupport();
 applySiteConfig();
@@ -16541,6 +16618,7 @@ initCopyDeveloperEmail();
 initMailSheet();
 initAdvertiseSheet();
 initTermsSheet();
+initVisitorCount();
 </script>
 </body>
 </html>
