@@ -1016,7 +1016,7 @@ window.SITE_CONFIG = {
     </div>
     <button type="button" class="exam-strip" data-start="exam-photo">
       <b>Exam &amp; form photo presets</b>
-      <span>For application forms — CAT, SSC, NEET, UPSC &amp; more, or set your own size, format and KB for any country.</span>
+      <span>For application forms — set your own photo/signature size and KB for any form, or pick JEE, NEET, SSC, CUET, UPSC &amp; more.</span>
       <span class="exam-strip-go">Open →</span>
     </button>
     <div class="trust-row" aria-label="Why DodoFile">
@@ -1898,7 +1898,7 @@ const TOOLS = [
     desc:"Type or paste text and get a clean, paginated PDF.", action:"Create PDF",
     accept:"", multiple:false, kind:"none", dz:"" },
   { id:"exam-photo", cat:"exam", icon:"exam", color:"var(--red)", name:"Exam & form photo presets", badge:"Exam forms",
-    desc:"Searchable presets for CAT, SSC, IBPS, SBI, RBI, UPSC, RRB, JEE, NEET, CUET, GATE, CTET & more — photo, signature, thumb, declaration and document uploads at exact pixels/cm and KB.",
+    desc:"Custom photo, signature or document for any exam/form first — set your own size and KB — then searchable presets for JEE, NEET, SSC, CUET, UPSC, RRB, IBPS, SBI, GATE, CAT, CTET & more at exact pixels/cm and KB.",
     action:"Make exam-ready file", accept:".pdf,application/pdf,image/*", multiple:false, kind:"exam", dz:"Drop your photo, signature or document here" },
   { id:"image-resize", cat:"image", icon:"resize", color:"var(--teal)", name:"Resize & compress image",
     desc:"Set exact dimensions or a target size in KB — great for upload limits.", action:"Resize image",
@@ -3215,20 +3215,9 @@ function bankPresets(prefix, exam, src){
   ];
 }
 const EXAM_PRESETS = [
-  {id:"cat-photo",exam:"CAT (IIM)",type:"photo",label:"Photograph",w:413,h:531,min:0,max:80,format:"jpg",dpi:300,frame:"Recent passport photo (not older than 6 months), white background, within 1200×1200 px, minimum 150 DPI, JPG up to 80 KB. Tool makes 413×531 px (3.5×4.5 cm at 300 DPI), inside that limit — keep identical printed copies for exam day",src:"CAT 2026 Registration Guide, §1.3 Documents Upload (iimcat.ac.in, checked Dec 2026)"},
-  {id:"cat-sign",exam:"CAT (IIM)",type:"signature",label:"Signature",w:472,h:207,min:0,max:80,format:"jpg",dpi:150,frame:"80×35 mm at 150 DPI (472×207 px), JPG up to 80 KB, clear signature in black/blue ink on white paper",src:"CAT 2026 Registration Guide, §1.3 Documents Upload (iimcat.ac.in, checked Dec 2026)"},
-  {id:"ssc-photo",exam:"SSC CGL / CHSL / MTS / GD / JE",type:"photo",label:"Photograph",w:200,h:230,min:20,max:50,format:"jpg",dpi:200,frame:"200×230 px (3.5×4.5 cm) where an upload is asked; many SSC forms now capture a live photo instead",src:"SSC notices / ssc.gov.in OTR (checked Dec 2026)"},
-  {id:"ssc-sign",exam:"SSC CGL / CHSL / MTS / GD / JE",type:"signature",label:"Signature",w:140,h:60,min:10,max:20,format:"jpg",dpi:200,frame:"140×60 px; some SSC notices ask a wider 6×2 cm frame — adjust width if yours does",src:"SSC notices (checked Dec 2026)"},
-  ...bankPresets("ibps","IBPS PO / Clerk / RRB / SO","IBPS CRP PO/MT-XVI notification, Annexure III (2026)"),
-  {id:"ibps-cert",exam:"IBPS PO / Clerk / RRB / SO",type:"document",label:"10th certificate / document (PDF)",w:1240,h:1754,min:0,max:500,format:"pdf",dpi:150,frame:"A4 PDF, not exceeding 500 KB",src:"IBPS upload guidelines (2026)"},
-  ...bankPresets("sbi","SBI PO / Clerk (Junior Associates)","SBI PO CRPD/PO/2026-27/09 & Clerk CRPD/CR/2026-27/17, Annexure II"),
-  ...bankPresets("rbi","RBI Assistant / Grade B","RBI Assistant Panel Year 2025 notice (Feb 2026), §9.6"),
-  {id:"upsc-photo",exam:"UPSC CSE / NDA / CDS / CAPF",type:"photo",label:"Photograph (file name: photo)",w:413,h:531,min:20,max:200,format:"jpg",dpi:300,frame:"No pixel size in the notice; face must cover about 75% of the frame, plain white background. Tool default 413×531 px (3.5×4.5 cm at 300 DPI)",src:"UPSC Instructions for Uploading Photo & Signature (Feb 2026)",outName:"photo"},
-  {id:"upsc-sign",exam:"UPSC CSE / NDA / CDS / CAPF",type:"signature",label:"Triple signature (file name: signature)",w:500,h:500,min:20,max:100,format:"jpg",dpi:200,frame:"Sign THREE times, one below the other, black ink on plain white paper; image sides 350–500 px",src:"UPSC upload instructions (Feb 2026)",outName:"signature"},
-  {id:"upsc-id",exam:"UPSC CSE / NDA / CDS / CAPF",type:"id",label:"Photo ID card (file name: id_card)",w:1000,h:630,min:20,max:200,format:"jpg",dpi:200,frame:"JPG ID scan; no pixel size in the notice — tool default is editable",src:"UPSC upload instructions (Feb 2026)",outName:"id_card"},
-  {id:"upsc-cert",exam:"UPSC CSE / NDA / CDS / CAPF",type:"document",label:"Certificate (PDF)",w:1240,h:1754,min:50,max:300,format:"pdf",dpi:150,frame:"PDF certificate, 50–300 KB",src:"UPSC CSE 2026 notice / upload instructions"},
-  {id:"rrb-sign",exam:"RRB NTPC / Group D / ALP / Technician / JE",type:"signature",label:"Signature (photo is captured live)",w:276,h:157,min:30,max:49,format:"jpg",dpi:200,frame:"At least 140×60 px, centred in a 35×20 mm box, scanned at 100 DPI or more. Recent RRB forms capture the photo live — no photo upload",src:"RRB CEN 06/2026 & 07/2026 detailed notifications"},
-  {id:"rrb-photo",exam:"RRB NTPC / Group D / ALP / Technician / JE",type:"photo",label:"Photograph (older / document-verification use)",w:276,h:354,min:20,max:50,format:"jpg",dpi:200,frame:"35×45 mm. Recent RRB applications take a live photo instead — use this only if your notice asks for an upload or printed copies",src:"Older RRB CENs; check your CEN"},
+  {id:"custom-img",exam:"Custom (any exam / form)",type:"photo",label:"Custom photo / image — set your own spec",w:200,h:230,min:0,max:50,format:"jpg",dpi:200,frame:"Type the exact pixels/cm and KB from your notification",src:"Your notification"},
+  {id:"custom-sign",exam:"Custom (any exam / form)",type:"signature",label:"Custom signature — set your own spec",w:300,h:100,min:0,max:50,format:"jpg",dpi:200,frame:"Type the exact pixels/cm and KB from your notification",src:"Your notification"},
+  {id:"custom-doc",exam:"Custom (any exam / form)",type:"document",label:"Custom document PDF — set your own KB",w:1240,h:1754,min:0,max:300,format:"pdf",dpi:150,frame:"A4 PDF at your KB limit",src:"Your notification"},
   {id:"jee-photo",exam:"JEE Main (NTA)",type:"photo",label:"Photograph",w:413,h:531,min:10,max:200,format:"jpg",dpi:300,frame:"No pixel size in the bulletin; recent colour passport photo, 80% face with ears, white background. Tool default 413×531 px",src:"JEE (Main) 2027 Information Bulletin (Oct 2026)"},
   {id:"jee-sign",exam:"JEE Main (NTA)",type:"signature",label:"Signature",w:413,h:177,min:10,max:100,format:"jpg",dpi:300,frame:"No pixel size in the bulletin; clearly legible JPG. Tool default 413×177 px (3.5×1.5 cm at 300 DPI)",src:"JEE (Main) 2027 Information Bulletin"},
   {id:"jee-doc",exam:"JEE Main (NTA)",type:"document",label:"Class 10 certificate / marksheet (PDF)",w:1240,h:1754,min:50,max:300,format:"pdf",dpi:150,frame:"PDF, 50–300 KB",src:"JEE (Main) 2027 Information Bulletin"},
@@ -3236,21 +3225,33 @@ const EXAM_PRESETS = [
   {id:"neet-sign",exam:"NEET UG (NTA)",type:"signature",label:"Signature",w:413,h:177,min:10,max:100,format:"jpg",dpi:300,frame:"No pixel size in the bulletin; clearly legible JPG. Tool default 413×177 px",src:"NEET (UG) 2026 Information Bulletin"},
   {id:"neet-thumb",exam:"NEET UG (NTA)",type:"thumb",label:"Fingers & thumbs, both hands",w:1200,h:800,min:50,max:200,format:"jpg",dpi:200,frame:"One image with left + right hand finger and thumb impressions. The 2026 bulletin states 10–200 KB in one place and 50–300 KB in another; 50–200 KB satisfies both — adjust to your form",src:"NEET (UG) 2026 Information Bulletin"},
   {id:"neet-doc",exam:"NEET UG (NTA)",type:"document",label:"Certificate / document (PDF)",w:1240,h:1754,min:50,max:300,format:"pdf",dpi:150,frame:"Category / Class X / PwBD certificates etc. as PDF, 50–300 KB",src:"NEET (UG) 2026 Information Bulletin"},
+  {id:"ssc-photo",exam:"SSC CGL / CHSL / MTS / GD / JE",type:"photo",label:"Photograph",w:200,h:230,min:20,max:50,format:"jpg",dpi:200,frame:"200×230 px (3.5×4.5 cm) where an upload is asked; many SSC forms now capture a live photo instead",src:"SSC notices / ssc.gov.in OTR (checked Dec 2026)"},
+  {id:"ssc-sign",exam:"SSC CGL / CHSL / MTS / GD / JE",type:"signature",label:"Signature",w:140,h:60,min:10,max:20,format:"jpg",dpi:200,frame:"140×60 px; some SSC notices ask a wider 6×2 cm frame — adjust width if yours does",src:"SSC notices (checked Dec 2026)"},
   {id:"cuet-photo",exam:"CUET UG (NTA)",type:"photo",label:"Photograph",w:413,h:531,min:10,max:200,format:"jpg",dpi:300,frame:"No pixel size in the bulletin; 80% face with ears, white background. Tool default 413×531 px",src:"CUET (UG) 2026 Information Bulletin"},
   {id:"cuet-sign",exam:"CUET UG (NTA)",type:"signature",label:"Signature",w:413,h:177,min:10,max:50,format:"jpg",dpi:300,frame:"No pixel size in the bulletin; clearly legible JPG, 10–50 KB. Tool default 413×177 px",src:"CUET (UG) 2026 Information Bulletin"},
   {id:"cuet-doc",exam:"CUET UG (NTA)",type:"document",label:"Disability / UDID certificate (PDF)",w:1240,h:1754,min:50,max:300,format:"pdf",dpi:150,frame:"PDF, 50–300 KB",src:"CUET (UG) 2026 Information Bulletin"},
+  {id:"upsc-photo",exam:"UPSC CSE / NDA / CDS / CAPF",type:"photo",label:"Photograph (file name: photo)",w:413,h:531,min:20,max:200,format:"jpg",dpi:300,frame:"No pixel size in the notice; face must cover about 75% of the frame, plain white background. Tool default 413×531 px (3.5×4.5 cm at 300 DPI)",src:"UPSC Instructions for Uploading Photo & Signature (Feb 2026)",outName:"photo"},
+  {id:"upsc-sign",exam:"UPSC CSE / NDA / CDS / CAPF",type:"signature",label:"Triple signature (file name: signature)",w:500,h:500,min:20,max:100,format:"jpg",dpi:200,frame:"Sign THREE times, one below the other, black ink on plain white paper; image sides 350–500 px",src:"UPSC upload instructions (Feb 2026)",outName:"signature"},
+  {id:"upsc-id",exam:"UPSC CSE / NDA / CDS / CAPF",type:"id",label:"Photo ID card (file name: id_card)",w:1000,h:630,min:20,max:200,format:"jpg",dpi:200,frame:"JPG ID scan; no pixel size in the notice — tool default is editable",src:"UPSC upload instructions (Feb 2026)",outName:"id_card"},
+  {id:"upsc-cert",exam:"UPSC CSE / NDA / CDS / CAPF",type:"document",label:"Certificate (PDF)",w:1240,h:1754,min:50,max:300,format:"pdf",dpi:150,frame:"PDF certificate, 50–300 KB",src:"UPSC CSE 2026 notice / upload instructions"},
+  {id:"rrb-sign",exam:"RRB NTPC / Group D / ALP / Technician / JE",type:"signature",label:"Signature (photo is captured live)",w:276,h:157,min:30,max:49,format:"jpg",dpi:200,frame:"At least 140×60 px, centred in a 35×20 mm box, scanned at 100 DPI or more. Recent RRB forms capture the photo live — no photo upload",src:"RRB CEN 06/2026 & 07/2026 detailed notifications"},
+  {id:"rrb-photo",exam:"RRB NTPC / Group D / ALP / Technician / JE",type:"photo",label:"Photograph (older / document-verification use)",w:276,h:354,min:20,max:50,format:"jpg",dpi:200,frame:"35×45 mm. Recent RRB applications take a live photo instead — use this only if your notice asks for an upload or printed copies",src:"Older RRB CENs; check your CEN"},
+  ...bankPresets("ibps","IBPS PO / Clerk / RRB / SO","IBPS CRP PO/MT-XVI notification, Annexure III (2026)"),
+  {id:"ibps-cert",exam:"IBPS PO / Clerk / RRB / SO",type:"document",label:"10th certificate / document (PDF)",w:1240,h:1754,min:0,max:500,format:"pdf",dpi:150,frame:"A4 PDF, not exceeding 500 KB",src:"IBPS upload guidelines (2026)"},
+  ...bankPresets("sbi","SBI PO / Clerk (Junior Associates)","SBI PO CRPD/PO/2026-27/09 & Clerk CRPD/CR/2026-27/17, Annexure II"),
+  {id:"gate-photo",exam:"GATE (IIT)",type:"photo",label:"Photograph",w:413,h:531,min:5,max:600,format:"jpg",dpi:300,frame:"3.5×4.5 cm; pixels between 200×260 and 530×690, width÷height 0.66–0.89, white background, face 60–70%",src:"GATE 2027 Information Brochure §6.7 (IIT Madras)"},
+  {id:"gate-sign",exam:"GATE (IIT)",type:"signature",label:"Signature",w:480,h:150,min:3,max:300,format:"jpg",dpi:200,frame:"Pixels between 250×80 and 580×180; width 2.75–3.75× height; signature fills 70–80% of the frame; black/dark-blue ink",src:"GATE 2027 Information Brochure §6.7"},
+  {id:"cat-photo",exam:"CAT (IIM)",type:"photo",label:"Photograph",w:413,h:531,min:0,max:80,format:"jpg",dpi:300,frame:"Recent passport photo (not older than 6 months), white background, within 1200×1200 px, minimum 150 DPI, JPG up to 80 KB. Tool makes 413×531 px (3.5×4.5 cm at 300 DPI), inside that limit — keep identical printed copies for exam day",src:"CAT 2026 Registration Guide, §1.3 Documents Upload (iimcat.ac.in, checked Dec 2026)"},
+  {id:"cat-sign",exam:"CAT (IIM)",type:"signature",label:"Signature",w:472,h:207,min:0,max:80,format:"jpg",dpi:150,frame:"80×35 mm at 150 DPI (472×207 px), JPG up to 80 KB, clear signature in black/blue ink on white paper",src:"CAT 2026 Registration Guide, §1.3 Documents Upload (iimcat.ac.in, checked Dec 2026)"},
+  {id:"ctet-photo",exam:"CTET (CBSE)",type:"photo",label:"Photograph",w:413,h:531,min:10,max:100,format:"jpg",dpi:300,frame:"3.5 cm wide × 4.5 cm high (bulletin gives cm, not pixels; tool makes 413×531 px at 300 DPI)",src:"CTET September 2026 Information Bulletin"},
+  {id:"ctet-sign",exam:"CTET (CBSE)",type:"signature",label:"Signature",w:413,h:177,min:3,max:30,format:"jpg",dpi:300,frame:"3.5 cm long × 1.5 cm high (bulletin gives cm, not pixels; tool makes 413×177 px at 300 DPI)",src:"CTET September 2026 Information Bulletin"},
   {id:"ugc-photo",exam:"UGC NET (NTA)",type:"photo",label:"Photograph",w:350,h:450,min:10,max:200,format:"jpg",dpi:200,frame:"Passport photo, white background; tool default 350×450 px — confirm pixels in your bulletin",src:"UGC NET bulletin (Dec 2026 cycle, checked Dec 2026)"},
   {id:"ugc-sign",exam:"UGC NET (NTA)",type:"signature",label:"Signature",w:300,h:100,min:10,max:50,format:"jpg",dpi:200,frame:"Tool default 300×100 px — confirm in your bulletin",src:"UGC NET bulletin (checked Dec 2026)"},
   {id:"ugc-thumb",exam:"UGC NET (NTA)",type:"thumb",label:"Left thumb impression",w:800,h:600,min:50,max:200,format:"jpg",dpi:200,frame:"Tool default 800×600 px — confirm in your bulletin",src:"UGC NET bulletin (checked Dec 2026)"},
-  {id:"gate-photo",exam:"GATE (IIT)",type:"photo",label:"Photograph",w:413,h:531,min:5,max:600,format:"jpg",dpi:300,frame:"3.5×4.5 cm; pixels between 200×260 and 530×690, width÷height 0.66–0.89, white background, face 60–70%",src:"GATE 2027 Information Brochure §6.7 (IIT Madras)"},
-  {id:"gate-sign",exam:"GATE (IIT)",type:"signature",label:"Signature",w:480,h:150,min:3,max:300,format:"jpg",dpi:200,frame:"Pixels between 250×80 and 580×180; width 2.75–3.75× height; signature fills 70–80% of the frame; black/dark-blue ink",src:"GATE 2027 Information Brochure §6.7"},
-  {id:"ctet-photo",exam:"CTET (CBSE)",type:"photo",label:"Photograph",w:413,h:531,min:10,max:100,format:"jpg",dpi:300,frame:"3.5 cm wide × 4.5 cm high (bulletin gives cm, not pixels; tool makes 413×531 px at 300 DPI)",src:"CTET September 2026 Information Bulletin"},
-  {id:"ctet-sign",exam:"CTET (CBSE)",type:"signature",label:"Signature",w:413,h:177,min:3,max:30,format:"jpg",dpi:300,frame:"3.5 cm long × 1.5 cm high (bulletin gives cm, not pixels; tool makes 413×177 px at 300 DPI)",src:"CTET September 2026 Information Bulletin"},
+  ...bankPresets("rbi","RBI Assistant / Grade B","RBI Assistant Panel Year 2025 notice (Feb 2026), §9.6"),
   {id:"passport",exam:"General / passport size",type:"photo",label:"Passport photo 35×45 mm",w:413,h:531,min:0,max:200,format:"jpg",dpi:300,frame:"35×45 mm at 300 DPI",src:"Standard passport size"},
-  {id:"custom-img",exam:"Custom (any exam / form)",type:"photo",label:"Custom image — set your own spec",w:200,h:230,min:0,max:50,format:"jpg",dpi:200,frame:"Type the exact pixels/cm and KB from your notification",src:"Your notification"},
-  {id:"custom-doc",exam:"Custom (any exam / form)",type:"document",label:"Custom document PDF — set your own KB",w:1240,h:1754,min:0,max:300,format:"pdf",dpi:150,frame:"A4 PDF at your KB limit",src:"Your notification"}
 ];
-let selectedExamPresetId = "ssc-photo";
+let selectedExamPresetId = "custom-img";
 function field(label, inner, hint, wide){
   const plain = label.replace(/<[^>]+>/g, "").replace(/"/g, "");
   const labelled = inner.replace(/<(input|select|textarea)(?=[ >])/, '<$1 aria-label="' + plain + '"');
@@ -3366,12 +3367,14 @@ function renderOptions(){
     const p = EXAM_PRESETS.find(x => x.id === selectedExamPresetId) || EXAM_PRESETS[0];
     const cm = px => (px / p.dpi * 2.54).toFixed(2);
     html =
-      field("Search your exam", '<input id="presetSearch" type="search" placeholder="CAT, SSC, IBPS, NEET, thumb, declaration, document…" autocomplete="off">', "— then tap the exact upload", true) +
+      field("Search your exam", '<input id="presetSearch" type="search" placeholder="JEE, NEET, SSC, CUET, thumb, declaration, document…" autocomplete="off">', "— then tap the exact upload", true) +
       '<div class="preset-list" id="presetList" role="group" aria-label="Exam presets"></div>' +
       '<div class="spec-card" id="specCard"></div>' +
       cropStageHTML() +
       field("Crop zoom", '<input id="optZoom" type="range" min="25" max="100" value="100">', "— shrink the frame to crop tighter") +
-      '<details class="advanced"><summary>Adjust size, format &amp; KB (advanced)</summary><div class="options-inner">' +
+      '<details class="advanced"' + (p.id.indexOf("custom-") === 0 ? " open" : "") + '><summary>' +
+      (p.id.indexOf("custom-") === 0 ? "Your size, format &amp; KB — type the numbers from your form" : "Adjust size, format &amp; KB (advanced)") +
+      '</summary><div class="options-inner">' +
       field("Width (px)", '<input id="optW" type="number" value="' + p.w + '" min="10">') +
       field("Height (px)", '<input id="optH" type="number" value="' + p.h + '" min="10">') +
       field("Width (cm)", '<input id="optWcm" type="number" step="0.01" value="' + cm(p.w) + '" min="0.1">') +
@@ -3671,6 +3674,15 @@ function applyExamPreset(pid){
   $("optFormat").value = p.format;
   $("optZoom").value = 100;
   $("optWhiten").checked = ["signature","thumb","declaration"].includes(p.type);
+  const adv = document.querySelector("details.advanced");
+  if (adv){
+    const isCustom = p.id.indexOf("custom-") === 0;
+    adv.open = isCustom;
+    const summary = adv.querySelector("summary");
+    if (summary) summary.textContent = isCustom
+      ? "Your size, format & KB — type the numbers from your form"
+      : "Adjust size, format & KB (advanced)";
+  }
   renderPresetList(); renderSpecCard();
   cropState = null; initCrop(p.w / p.h, false);
 }
