@@ -248,6 +248,10 @@ window.SITE_CONFIG = {
   .preset-btn[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset;background:var(--err-bg)}
   .preset-btn b{display:block;font-size:.92rem;line-height:1.3}
   .preset-btn span{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+  .preset-groups{display:flex;flex-wrap:wrap;gap:8px}
+  .preset-group-btn{font:inherit;font-weight:650;font-size:.9rem;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+  .preset-group-btn:hover{border-color:var(--red)}
+  .preset-group-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
   .preset-btn .spec{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--teal);font-weight:600}
   .spec-card{grid-column:1/-1;background:var(--info-bg);border-radius:14px;padding:14px 16px;font-size:.93rem}
   .spec-card b{font-size:1rem}
@@ -1023,12 +1027,17 @@ window.SITE_CONFIG = {
       <span>For application forms — set your own photo/signature size and KB for any form, or pick JEE, NEET, SSC, CUET, UPSC, CGPSC, CG Vyapam &amp; every state exam.</span>
       <span class="exam-strip-go">Open →</span>
     </button>
+    <button type="button" class="exam-strip" data-start="scholarship-forms">
+      <b>Scholarship &amp; forms presets</b>
+      <span>Separate from exams — photo/document size and KB for scholarships in India (NSP, INSPIRE, state &amp; private) and worldwide (Chevening, Fulbright, Erasmus Mundus, DAAD, MEXT &amp; more), plus passport, PAN and visa forms.</span>
+      <span class="exam-strip-go">Open →</span>
+    </button>
     <div class="trust-row" aria-label="Why DodoFile">
       <span><b>Free forever</b></span><span>No sign-up</span><span>No pop-up ads</span><span>Files stay on your device</span><span>12 languages</span><span><b>🔒 Private by design</b></span><button type="button" class="install-btn" id="installBtn">📲 Install app</button>
     </div>
     <div class="note install-note" id="installNote" hidden></div>
     <div class="explore-row">
-      <button type="button" class="explore-btn" id="exploreBtn" aria-expanded="false">Explore more — <span id="toolCount">110</span> tools ↓</button>
+      <button type="button" class="explore-btn" id="exploreBtn" aria-expanded="false">Explore more — <span id="toolCount">111</span> tools ↓</button>
       <p class="explore-note">Search above finds every tool instantly — no need to open the full catalogue.</p>
     </div>
     <div class="browse-cats" id="browseCats">
@@ -1093,6 +1102,7 @@ window.SITE_CONFIG = {
       <button type="button" data-jump="background-remover">Remove background</button>
       <button type="button" data-jump="pdf-editor">Edit / sign PDF</button>
       <button type="button" data-jump="exam-photo">Exam &amp; form presets</button>
+      <button type="button" data-jump="scholarship-forms">Scholarship &amp; forms</button>
     </div>
     <div class="universal-drop" id="universalDrop">
       <b>Drop any file — DodoFile will figure out what it is</b>
@@ -1111,6 +1121,7 @@ window.SITE_CONFIG = {
       <button type="button" data-common="password">Password</button>
       <button type="button" data-common="unit">Unit convert</button>
       <button type="button" data-common="exam-photo">Exam &amp; form presets</button>
+      <button type="button" data-common="scholarship-forms">Scholarship &amp; forms</button>
     </div>
     <div class="shortcut-strip" id="shortcutStrip" aria-label="Pinned and recent tools"></div>
     <div class="cats" id="catTabs" role="group" aria-label="Tool categories" data-i18n-attr="aria-label:toolCategories"></div>
@@ -1133,8 +1144,8 @@ window.SITE_CONFIG = {
         <div class="job-tools"><button type="button" data-job="csv-studio">CSV studio</button><button type="button" data-job="json-tools">JSON tools</button><button type="button" data-job="jwt-decoder">JWT decoder</button><button type="button" data-job="regex-tester">Regex tester</button></div></div>
       <div class="job-card"><h3>Business</h3><p>Invoices, quotes and the numbers behind them.</p>
         <div class="job-tools"><button type="button" data-job="invoice-generator">Invoice / receipt</button><button type="button" data-job="business-calculators">Margin &amp; tax</button><button type="button" data-job="qr-generator">QR code</button><button type="button" data-job="password-generator">Password</button></div></div>
-      <div class="job-card"><h3>Forms &amp; exams</h3><p>Photo, signature and document presets — or your own size/KB for any country.</p>
-        <div class="job-tools"><button type="button" data-job="exam-photo">Exam &amp; form presets</button><button type="button" data-job="signature-maker">Signature maker</button><button type="button" data-job="passport-sheet">Passport sheet</button></div></div>
+      <div class="job-card"><h3>Exams, scholarships &amp; forms</h3><p>Photo, signature and document presets — exams and scholarships kept separate, or your own size/KB for any country.</p>
+        <div class="job-tools"><button type="button" data-job="exam-photo">Exam &amp; form presets</button><button type="button" data-job="scholarship-forms">Scholarship &amp; forms</button><button type="button" data-job="signature-maker">Signature maker</button><button type="button" data-job="passport-sheet">Passport sheet</button></div></div>
     </div>
   </section>
 
@@ -1209,6 +1220,7 @@ window.SITE_CONFIG = {
     <details class="faq"><summary>What about batch jobs, resumes, QR codes and video?</summary><p>The <b>Batch centre</b> compresses/resizes/converts many images to exact KB, renames with patterns, adds watermarks/logos and builds PDFs into one ZIP. The <b>Resume &amp; document builder</b> makes resumes, letters, invoices, certificates and ID cards. The <b>QR &amp; barcode studio</b> creates link/Wi-Fi/contact/location/UPI QR codes (you type the details; no payments are processed) and scans codes from photo/camera. The <b>Audio &amp; video studio</b> trims audio, extracts audio/frames, makes GIFs and re-encodes video in your browser — output format depends on your browser, and long videos are best trimmed first.</p></details>
     <details class="faq"><summary>Can I install DodoFile like an app and use it offline?</summary><p>Yes — select <b>Install app</b> on the homepage. On Android: open Chrome&rsquo;s <b>⋮</b> menu → <b>Install app</b> (or <b>Add to Home screen</b>) → Install/Add. On iPhone/iPad: Safari Share → <b>Add to Home Screen</b> → Add. Once installed, DodoFile opens full-screen with bottom navigation and home-screen shortcuts, and tools you have already used remain available offline. Favourites and recent tools are stored on your device only. Availability may vary by browser and device.</p></details>
     <details class="faq"><summary>Will the exam presets match my form exactly?</summary><p>Presets cover CAT, SSC, IBPS, SBI, RBI, UPSC, RRB, JEE Main, NEET, CUET, UGC NET, GATE and CTET, plus state exams for every Indian state and UT — CGPSC and CG Vyapam (Patwari, Police, CG TET, CG PET, Pre B.Ed, CG SET and more), UPPSC, BPSC, MPPSC, RPSC, TNPSC, Kerala PSC, MPSC, WBPSC and every other state PSC, police constable/SI, state SSC/board, TET/teacher and major entrance exams — photo, signature, thumb impression, handwritten declaration and document uploads — last checked on 17 December 2026 against the latest official notices named in the tool. But specifications are subject to change with every notification and corrigendum — sometimes even while applications are open — and some forms now capture a live photo instead of taking an upload. Please always verify the frame, format and KB/MB range against your current official notification and the application screen before submitting; the official notification always prevails. If anything differs, use the Custom preset at the top or edit any value, and the tool hits your numbers exactly — including padding up to a minimum KB and checking the background. DodoFile is independent of all exam bodies and cannot guarantee that an upload will be accepted.</p></details>
+    <details class="faq"><summary>Where are the scholarship photo and document sizes?</summary><p>In the separate <b>Scholarship &amp; forms presets</b> tool — kept apart from exam presets. It has Custom first, then <b>Scholarships — India</b> (NSP and its central schemes like PM YASASVI and AICTE Pragati/Saksham, INSPIRE-SHE, UP, MahaDBT, Chhattisgarh, Bihar and MP state scholarships and private ones), <b>Scholarships — Worldwide</b> (Chevening, Commonwealth, Fulbright, Erasmus Mundus, DAAD, MEXT, Australia Awards, Rhodes, Gates Cambridge, Vanier, Eiffel, Swiss Excellence, Türkiye Burslari, GKS Korea and CSC China) and <b>Forms &amp; ID</b> (Indian passport, PAN card, US DS-160 visa, Indian e-Visa/OCI, Schengen/UK/Canada visa, voter ID and driving licence) — each with its photo/document dimensions in pixels/cm and KB. Many scholarship portals publish no pixel size and set the limit only on the upload screen; where a preset says so, its numbers are a safe editable default. Specifications are subject to change — always verify against your current official notification and form screen, and use Custom or edit any value if they differ.</p></details>
     <details class="faq"><summary>What should I do if a download does not start?</summary><p>Some in-app browsers restrict file downloads. Use <b>Download</b> to save the result through your device’s share options, or <b>Open file</b> to view it and save or share it from there. Images can also be saved by long-pressing the preview.</p></details>
     <details class="faq"><summary>Do I need an account to use DodoFile?</summary><p>No. There is no sign-up and no account — open a tool, add your file, download the result. Because the work happens on your own device, DodoFile stays free with no daily limit.</p></details>
     <details class="faq"><summary>How is my privacy protected?</summary><p>Files are processed in your browser and are never uploaded. Basic, anonymous usage statistics may include page visits, country, device type and referring site. File names and document contents are never collected, and personal data is not sold.</p></details>
@@ -1906,6 +1918,9 @@ const TOOLS = [
   { id:"exam-photo", cat:"exam", icon:"exam", color:"var(--red)", name:"Exam & form photo presets", badge:"Exam forms",
     desc:"Custom photo, signature or document for any exam/form first — set your own size and KB — then searchable presets for JEE, NEET, SSC, CUET, UPSC, RRB, IBPS, SBI, GATE, CAT, CTET and state exams of every Indian state & UT (CGPSC, CG Vyapam, UPPSC, BPSC, police, Patwari, TET & more) at exact pixels/cm and KB.",
     action:"Make exam-ready file", accept:".pdf,application/pdf,image/*", multiple:false, kind:"exam", dz:"Drop your photo, signature or document here" },
+  { id:"scholarship-forms", cat:"scholarship", icon:"exam", color:"var(--teal)", name:"Scholarship & forms presets", badge:"Scholarships",
+    desc:"Separate from exams: Custom size/KB first, then scholarship photo & document presets for India (NSP, PM YASASVI, AICTE Pragati/Saksham, INSPIRE, UP, MahaDBT, CG, Bihar, MP & private scholarships) and worldwide (Chevening, Commonwealth, Fulbright, Erasmus Mundus, DAAD, MEXT, Australia Awards, Rhodes & more), plus forms & ID (Indian passport, PAN, US DS-160 visa, e-Visa, Schengen/UK/Canada visa, voter ID, driving licence) at exact pixels/cm and KB.",
+    action:"Make scholarship-ready file", accept:".pdf,application/pdf,image/*", multiple:false, kind:"exam", dz:"Drop your photo, signature or document here" },
   { id:"image-resize", cat:"image", icon:"resize", color:"var(--teal)", name:"Resize & compress image",
     desc:"Set exact dimensions or a target size in KB — great for upload limits.", action:"Resize image",
     accept:IMG_ACCEPT, multiple:false, kind:"image", dz:"Drop an image here" },
@@ -2290,13 +2305,15 @@ CATS.push(
   { id:"design", label:"Design" }, { id:"business", label:"Business" },
   { id:"social", label:"Social media" }, { id:"everyday", label:"Utilities" },
   { id:"security", label:"Security" }, { id:"media", label:"Video & audio" },
-  { id:"exam", label:"Exam & form presets" }
+  { id:"exam", label:"Exam & form presets" },
+  { id:"scholarship", label:"Scholarship & forms" }
 );
 
 /* Most-used first, plus search synonyms (extensions, exam names, Hindi-English
    job words) so "png to jpg" or "neet photo" lands on the right tool. */
 const TOOL_META = {
   "merge":{pop:1,kw:"combine join pdfs ek saath unir fusionner zusammenführen mesclar gabung دمج جوڑیں জোড়া जोड़ें 結合 合并"},
+  "scholarship-forms":{kw:"scholarship scholarships nsp national scholarship portal pm yasasvi csss aicte pragati saksham inspire up scholarship mahadbt cg scholarship bihar pms mp scholarship reliance hdfc kotak kanya chevening commonwealth fulbright erasmus mundus daad mext japan australia awards rhodes gates cambridge vanier eiffel swiss turkiye burslari gks korea csc china passport pan card visa ds-160 evisa oci schengen voter id driving licence form photo document upload size kb pixels chhatravriti छात्रवृत्ति"},
   "exam-photo":{kw:"cat iim mba common admission test ssc ibps sbi rbi upsc rrb railway jee neet cuet gate ctet ugc net cgpsc cg vyapam chhattisgarh patwari uppsc bpsc mppsc rpsc tnpsc kerala psc mpsc wbpsc state psc police constable tet teacher sssc photo signature thumb impression declaration document upload size kb pixels form sarkari naukri foto firma assinatura unterschrift توقيع دستخط স্বাক্ষর हस्ताक्षर 写真 照片"},
   "image-to-pdf":{pop:2,kw:"jpg to pdf png to pdf image to pdf images to pdf photo to pdf picture to pdf jpeg jpg png photo scan document img"},
   "pdf-to-image":{pop:3,kw:"pdf to image pdf to jpg pdf to png jpg png page photo picture img convert"},
@@ -2373,7 +2390,7 @@ const BROWSE_CATS = [
   { id:"pdf", color:"var(--red)" }, { id:"image", color:"var(--teal)" },
   { id:"convert", color:"var(--violet)" }, { id:"media", color:"var(--blue)" },
   { id:"office", color:"var(--amber)" }, { id:"scan", color:"var(--green)" },
-  { id:"exam", color:"var(--red)" }, { id:"data", color:"var(--amber)" },
+  { id:"exam", color:"var(--red)" }, { id:"scholarship", color:"var(--teal)" }, { id:"data", color:"var(--amber)" },
   { id:"design", color:"var(--violet)" }, { id:"social", color:"var(--red)" },
   { id:"text", color:"var(--ink)" }, { id:"create", color:"var(--teal)" },
   { id:"batch", color:"var(--blue)" }, { id:"business", color:"var(--green)" },
@@ -2386,6 +2403,7 @@ const CAT_KEYWORDS = {
   media:"video audio mp4 mp3 gif movie sound music",
   office:"word excel powerpoint docx xlsx pptx office document",
   scan:"scan ocr camera text recognition", exam:"exam form photo signature preset",
+  scholarship:"scholarship scholarships form photo document preset india worldwide",
   data:"file data zip csv json qr", design:"design colour color gradient palette",
   social:"social instagram youtube post story", text:"text writing words markdown",
   create:"create document resume cv letter", batch:"batch bulk many multiple",
@@ -2397,7 +2415,7 @@ function catKeywords(tool){
 }
 const BROWSE_I18N = {
 en:{title:"Browse by category",sub:"Pick a type of file or job — only that category's tools will open.",tools:"{count} tools",open:"Open",
-  cats:{pdf:"PDF tools",image:"Image tools",convert:"Format converter",media:"Video & audio",office:"Office documents",scan:"Scan & OCR",create:"Create documents",batch:"Batch tools",text:"Text tools",social:"Social media"}},
+  cats:{pdf:"PDF tools",image:"Image tools",convert:"Format converter",media:"Video & audio",office:"Office documents",scan:"Scan & OCR",create:"Create documents",batch:"Batch tools",text:"Text tools",social:"Social media",exam:"Exam & form presets",scholarship:"Scholarship & forms"}},
 hi:{title:"श्रेणी के अनुसार देखें",sub:"फ़ाइल या काम का प्रकार चुनें — सिर्फ़ उसी श्रेणी के टूल खुलेंगे।",tools:"{count} टूल",open:"खोलें",
   cats:{media:"वीडियो और ऑडियो",office:"ऑफिस दस्तावेज़",scan:"स्कैन और OCR",create:"दस्तावेज़ बनाएँ",batch:"बैच टूल",developer:"डेवलपर",text:"टेक्स्ट टूल",business:"बिज़नेस",everyday:"उपयोगी टूल",design:"डिज़ाइन",social:"सोशल मीडिया",security:"सुरक्षा"}},
 bn:{title:"বিভাগ অনুযায়ী দেখুন",sub:"ফাইল বা কাজের ধরন বেছে নিন — শুধু সেই বিভাগের টুল খুলবে।",tools:"{count}টি টুল",open:"খুলুন",
@@ -2581,7 +2599,8 @@ function applyLanguage(code, opts){
     const tool = TOOLS.find(x => x.id === btn.dataset.start);
     const label = btn.querySelector("b"), sub = btn.querySelector("span");
     if (!tool || !label) return;
-    label.textContent = btn.classList.contains("exam-strip") ? t("examSideTitle")
+    label.textContent = btn.classList.contains("exam-strip") && tool.id === "exam-photo" ? t("examSideTitle")
+      : btn.classList.contains("exam-strip") ? tool.name
       : next === "en" && btn.dataset.labelEn ? btn.dataset.labelEn
       : tool.id === "exam-photo" ? t("quickExam") : toolText(tool).name;
     if (sub && tool.id !== "exam-photo"){
@@ -2817,7 +2836,7 @@ function renderBrowseCats(){
   grid.innerHTML = BROWSE_CATS.map(c => {
     const tools = TOOLS.filter(tool => (tool.cats || [tool.cat]).includes(c.id));
     const examples = tools.slice(0, 3).map(tool => toolText(tool).name).join(" · ");
-    const countLabel = browseText("tools", { count:tools.length });
+    const countLabel = tools.length === 1 && currentLanguage === "en" ? "1 tool" : browseText("tools", { count:tools.length });
     return '<button type="button" class="browse-card" data-browse-cat="' + c.id +
       '" style="--accent:' + c.color + '" aria-label="' + esc(categoryLabel(c.id)) + " — " + esc(countLabel) + '">' +
       '<span class="bc-top"><span class="bc-dot" aria-hidden="true"></span><b>' + esc(categoryLabel(c.id)) +
@@ -3277,6 +3296,160 @@ function spLive(prefix, exam, src, sw, sh, smin, smax, signLabel){
 }
 const SPEC_STD=[413,531,20,50,413,177,10,20];
 
+/* ---- Scholarship & form presets (India + worldwide) ----
+   Checked 17 Dec 2026. Where the official portal/guidelines publish a
+   size, the preset uses it and `src` names it (NSP documents 20-500 KB
+   on the live form, 20-200 KB in the manual/FAQ so the preset aims
+   inside both; INSPIRE-SHE photo JPEG up to 50 KB, documents PDF up
+   to 1 MB; Chevening uploads JPG/PNG/PDF up to 5 MB; MEXT photo
+   4.5x3.5 cm; DAAD portal PDF-only with the per-attachment limit shown
+   in the portal; US DS-160 photo 600x600-1200x1200 px JPEG up to
+   240 KB; Protean PAN photo 2.5x3.5 cm / signature 4.5x2 cm at
+   200 DPI). Many scholarship portals publish no pixel size at all and
+   set the limit only on the upload screen, and Erasmus Mundus limits
+   differ by programme (commonly PDF up to 2 MB): there the frame note
+   says so and w/h/KB is a safe editable default, never a claimed rule.
+   The current official notification / upload screen always wins. */
+function sch(prefix, exam, src, items){
+  return items.map((it, i) => ({ id:prefix + "-" + it[0] + (i ? i : ""), exam:exam,
+    type:it[0], label:it[1], w:it[2], h:it[3], min:it[4], max:it[5],
+    format:it[6], dpi:it[7], frame:it[8], src:src }));
+}
+const SCH_PHOTO = [413, 531], SCH_DOC = [1240, 1754];
+const SCHOLARSHIP_PRESETS = [
+  /* India */
+  ...sch("nsp", "Scholarship (India) — National Scholarship Portal (NSP), all central schemes", "NSP application form & FAQ (scholarships.gov.in), AY 2026-27", [
+    ["document","Document — marksheet / caste / income / bank (PDF or JPG)",...SCH_DOC,20,200,"pdf",150,"Live NSP form accepts PDF/JPG/JPEG 20–500 KB per document; the NSP manual and some scheme FAQs still say up to 200 KB, so this preset aims for 20–200 KB, which passes both. No pixel size is set. File name must be at least 8 characters including the extension"],
+    ["photo","Student photograph (only if your scheme asks for one)",...SCH_PHOTO,20,200,"jpg",300,"NSP takes no photo upload in the application form for most schemes — your profile photo comes from Aadhaar eKYC in One Time Registration (OTR). Use this only if your scheme asks for a student photograph as a document (e.g. scholarships above ₹50,000 in the NSP FAQ): JPG/JPEG up to 200 KB, recent passport-size colour photo, white/light background"]
+  ]),
+  ...sch("pm-yasasvi", "Scholarship (India) — PM YASASVI / PM-USP Central Sector (CSSS) via NSP", "NSP scheme guidelines (scholarships.gov.in)", [
+    ["document","Document (PDF or JPG, NSP rule)",...SCH_DOC,20,200,"pdf",150,"Applied through NSP, so the NSP document rule applies: PDF/JPG/JPEG, live form 20–500 KB, manual/FAQ up to 200 KB — this preset aims inside both"]
+  ]),
+  ...sch("aicte-pragati", "Scholarship (India) — AICTE Pragati / Saksham / Swanath via NSP", "AICTE scheme guidelines via NSP (scholarships.gov.in)", [
+    ["document","Document (PDF or JPG, NSP rule)",...SCH_DOC,20,200,"pdf",150,"Applied through NSP, so the NSP document rule applies: PDF/JPG/JPEG, live form 20–500 KB, manual/FAQ up to 200 KB — this preset aims inside both"]
+  ]),
+  ...sch("inspire", "Scholarship (India) — INSPIRE-SHE (DST)", "DST INSPIRE-SHE call & application instructions (online-inspire.gov.in)", [
+    ["photo","Passport-size photograph (JPEG)",...SCH_PHOTO,0,50,"jpg",300,"Passport-size photograph, JPEG, maximum 50 KB. No pixel size published; tool makes 413×531 px (3.5×4.5 cm at 300 DPI)"],
+    ["document","Marksheet / endorsement form / certificate (PDF)",...SCH_DOC,0,1024,"pdf",150,"Each document a separate PDF, maximum 1 MB (Class X, Class XII, signed endorsement form, eligibility note, certificates)"]
+  ]),
+  ...sch("up-scholarship", "Scholarship (India) — UP Scholarship (Pre/Post Matric)", "UP Scholarship portal instructions (scholarship.up.gov.in)", [
+    ["photo","Student photograph (JPG)",350,450,0,20,"jpg",200,"Photograph JPG/JPEG, not more than 20 KB — the portal is strict, so aim a little under. No pixel size is published in the student instructions; tool makes 350×450 px, edit below if your upload screen shows dimensions"],
+    ["document","Certificate / marksheet document",...SCH_DOC,0,200,"pdf",150,"Document limits are shown on each upload field and can change by session/route; 200 KB is the commonly cited per-document figure — confirm on your form screen and edit the KB box if it differs"]
+  ]),
+  ...sch("mahadbt", "Scholarship (India) — MahaDBT (Maharashtra)", "MahaDBT portal (mahadbt.maharashtra.gov.in)", [
+    ["photo","Student photograph",...SCH_PHOTO,0,100,"jpg",300,"Photo commonly capped at 100 KB on MahaDBT; confirm the limit on your upload screen. Tool makes 413×531 px passport shape"],
+    ["document","Document (caste / income / marksheet)",...SCH_DOC,0,200,"pdf",150,"Per-document limits are shown on the upload screen and vary by scheme; this is an editable default — match the number on your form"]
+  ]),
+  ...sch("cg-scholarship", "Scholarship (India) — Chhattisgarh Post Matric Scholarship", "CG Post Matric Scholarship portal (postmatric-scholarship.cg.nic.in)", [
+    ["photo","Student photograph",...SCH_PHOTO,0,100,"jpg",300,"No pixel size published in the portal guidance; recent passport-size colour photo. Editable default — match the limit on your upload screen"],
+    ["document","Document (caste / income / marksheet / bank)",...SCH_DOC,0,200,"pdf",150,"Per-document limits are shown on the upload screen; this is an editable default — match the number on your form"]
+  ]),
+  ...sch("bihar-pms", "Scholarship (India) — Bihar Post Matric Scholarship (PMS)", "Bihar PMS portal (pmsonline.bihar.gov.in)", [
+    ["photo","Student photograph",...SCH_PHOTO,0,100,"jpg",300,"No pixel size published in the portal guidance; recent passport-size colour photo. Editable default — match the limit on your upload screen"],
+    ["document","Document (caste / income / marksheet / bank)",...SCH_DOC,0,200,"pdf",150,"Per-document limits are shown on the upload screen; this is an editable default — match the number on your form"]
+  ]),
+  ...sch("mp-scholarship", "Scholarship (India) — MP Scholarship Portal 2.0 (Madhya Pradesh)", "MP Scholarship Portal (scholarshipportal.mp.nic.in)", [
+    ["photo","Student photograph",...SCH_PHOTO,0,100,"jpg",300,"No pixel size published in the portal guidance; recent passport-size colour photo. Editable default — match the limit on your upload screen"],
+    ["document","Document (caste / income / marksheet / bank)",...SCH_DOC,0,200,"pdf",150,"Per-document limits are shown on the upload screen; this is an editable default — match the number on your form"]
+  ]),
+  ...sch("reliance-scholarship", "Scholarship (India) — Reliance Foundation Scholarships", "Reliance Foundation scholarship portal", [
+    ["photo","Student photograph",...SCH_PHOTO,0,200,"jpg",300,"Private scholarship portals set photo/document limits on the upload screen and change them by cycle; recent passport-size colour photo. Editable default — match your form"],
+    ["document","Document (marksheet / ID / income proof)",...SCH_DOC,0,1024,"pdf",150,"Editable default PDF up to 1 MB — match the limit shown on your upload screen"]
+  ]),
+  ...sch("hdfc-scholarship", "Scholarship (India) — HDFC Bank Parivartan / Badhte Kadam", "HDFC Bank Parivartan scholarship portal", [
+    ["photo","Student photograph",...SCH_PHOTO,0,200,"jpg",300,"Limits are set on the upload screen and change by cycle; recent passport-size colour photo. Editable default — match your form"],
+    ["document","Document (marksheet / ID / income proof)",...SCH_DOC,0,1024,"pdf",150,"Editable default PDF up to 1 MB — match the limit shown on your upload screen"]
+  ]),
+  ...sch("kotak-kanya", "Scholarship (India) — Kotak Kanya Scholarship", "Kotak Education Foundation scholarship portal", [
+    ["photo","Student photograph",...SCH_PHOTO,0,200,"jpg",300,"Limits are set on the upload screen and change by cycle; recent passport-size colour photo. Editable default — match your form"],
+    ["document","Document (marksheet / ID / income proof)",...SCH_DOC,0,1024,"pdf",150,"Editable default PDF up to 1 MB — match the limit shown on your upload screen"]
+  ]),
+  /* Worldwide */
+  ...sch("chevening", "Scholarship (World) — Chevening (UK)", "Chevening online application guidance (chevening.org)", [
+    ["document","Document — degree certificate / reference / photo ID (PDF)",...SCH_DOC,0,5120,"pdf",150,"Uploads in JPG, PNG or PDF, no larger than 5 MB each; file names up to 50 characters. Documents are uploaded if you are invited to interview"],
+    ["id","Photo ID — passport / national ID scan",1000,630,0,5120,"jpg",200,"JPG/PNG/PDF up to 5 MB; scan straight-on, all corners visible, no glare"]
+  ]),
+  ...sch("commonwealth", "Scholarship (World) — Commonwealth Scholarships (UK, CSC)", "Commonwealth Scholarship Commission application guidance (cscuk.fcdo.gov.uk)", [
+    ["document","Document — transcript / certificate / reference (PDF)",...SCH_DOC,0,5120,"pdf",150,"Limits are shown in the CSC online application system and can change by round; editable default PDF up to 5 MB — match your upload screen"],
+    ["photo","Photograph (if your round asks for one)",...SCH_PHOTO,0,500,"jpg",300,"Recent passport-size colour photo, plain light background. Editable default — match your upload screen"]
+  ]),
+  ...sch("fulbright", "Scholarship (World) — Fulbright (USA)", "Fulbright commission application guides (varies by country)", [
+    ["document","Document — transcript / proposal / CV (PDF)",...SCH_DOC,0,4096,"pdf",150,"Fulbright limits differ by commission and programme (guides commonly cap each upload under 4–5 MB); this preset stays under 4 MB — confirm your commission's limit"],
+    ["photo","Photograph (if your commission asks for one)",600,600,0,240,"jpg",300,"Square colour photo on white/off-white background, face large in frame. Editable default in the US 2×2 inch shape — match your commission's instructions"]
+  ]),
+  ...sch("erasmus-mundus", "Scholarship (World) — Erasmus Mundus Joint Masters (EU)", "Erasmus Mundus programme application manuals (varies by programme)", [
+    ["photo","Passport-size photograph (JPG)",...SCH_PHOTO,0,2048,"jpg",300,"Recent personal photo in passport size/style (35×45 mm shape), JPG/JPEG/PNG in most programme manuals; each programme sets its own portal"],
+    ["document","Document — diploma / transcript / passport (PDF)",...SCH_DOC,0,2048,"pdf",150,"Most Erasmus Mundus programmes cap each uploaded file at 2 MB (some 1 MB, some 5 MB) and want PDFs in English — confirm your programme's limit and edit the KB box"]
+  ]),
+  ...sch("daad", "Scholarship (World) — DAAD (Germany)", "DAAD portal help (meindaad.de) & scholarship database (daad.de)", [
+    ["document","Document — CV / proposal / certificates (PDF only)",...SCH_DOC,0,3072,"pdf",150,"The DAAD portal accepts PDF files only, not encrypted and without commenting restrictions. The number and size per attachment type is restricted and shown in the portal (for example 3 documents of max 3 MB) — match the limit on your attachment field"]
+  ]),
+  ...sch("mext", "Scholarship (World) — MEXT Japanese Government Scholarship (Japan)", "MEXT application guidelines (studyinjapan.go.jp)", [
+    ["photo","Photograph 4.5 × 3.5 cm",...SCH_PHOTO,0,500,"jpg",300,"Colour photograph 4.5 cm high × 3.5 cm wide, taken within the last 6 months, upper body, full face, no hat. Write your name and nationality on the back of a printed photo; photo data pasted into the form and printed is also accepted in most guidelines"],
+    ["document","Document — transcript / certificate (PDF)",...SCH_DOC,0,2048,"pdf",150,"Document format/limits are set by your embassy/university route; editable default PDF up to 2 MB — match your guidelines"]
+  ]),
+  ...sch("australia-awards", "Scholarship (World) — Australia Awards (Australia)", "Australia Awards application guidance (australiaawards.gov.au)", [
+    ["document","Document — certificate / transcript / ID (PDF)",...SCH_DOC,0,5120,"pdf",150,"Limits are shown in the online application (OASIS) and vary by country intake; editable default PDF up to 5 MB — match your upload screen"],
+    ["photo","Photograph (if your intake asks for one)",...SCH_PHOTO,0,500,"jpg",300,"Recent passport-size colour photo, plain light background. Editable default — match your upload screen"]
+  ]),
+  ...sch("rhodes", "Scholarship (World) — Rhodes Scholarship (Oxford, UK)", "Rhodes Trust application guidance (rhodeshouse.ox.ac.uk)", [
+    ["document","Document — transcript / CV / references (PDF)",...SCH_DOC,0,5120,"pdf",150,"Limits are shown in the Rhodes online application and vary by constituency; editable default PDF up to 5 MB — match your upload screen"],
+    ["photo","Photograph (if your constituency asks for one)",...SCH_PHOTO,0,500,"jpg",300,"Recent colour head-and-shoulders photo, plain background. Editable default — match your upload screen"]
+  ]),
+  ...sch("gates-cambridge", "Scholarship (World) — Gates Cambridge (UK)", "Gates Cambridge application guidance (gatescambridge.org)", [
+    ["document","Document — transcript / CV / research proposal (PDF)",...SCH_DOC,0,5120,"pdf",150,"Applied through the University of Cambridge application system; limits are shown on the upload fields. Editable default PDF up to 5 MB — match your upload screen"]
+  ]),
+  ...sch("vanier", "Scholarship (World) — Vanier Canada Graduate Scholarships", "Vanier CGS application guidance (vanier.gc.ca)", [
+    ["document","Document — research proposal / transcripts (PDF)",...SCH_DOC,0,5120,"pdf",150,"Applied through ResearchNet; page and file limits are shown in the system. Editable default PDF up to 5 MB — match your upload screen"]
+  ]),
+  ...sch("eiffel", "Scholarship (World) — Eiffel Excellence Scholarship (France)", "Campus France Eiffel programme guidance", [
+    ["document","Document — CV / transcript / language certificate (PDF)",...SCH_DOC,0,5120,"pdf",150,"Applications are submitted by the French institution; document limits are set in that process. Editable default PDF up to 5 MB — match the instructions you are given"],
+    ["photo","Photograph (35 × 45 mm)",...SCH_PHOTO,0,500,"jpg",300,"Recent colour photo in the French 35×45 mm shape, plain light background. Editable default"]
+  ]),
+  ...sch("swiss-excellence", "Scholarship (World) — Swiss Government Excellence Scholarships", "Swiss Government Excellence Scholarships guidance (sbfi.admin.ch)", [
+    ["photo","Photograph (35 × 45 mm)",...SCH_PHOTO,0,500,"jpg",300,"Recent passport-size colour photo, plain light background. Editable default — match your country annex"],
+    ["document","Document — CV / proposal / diplomas (PDF)",...SCH_DOC,0,5120,"pdf",150,"Requirements and limits are in your country-specific annex; editable default PDF up to 5 MB — match your annex"]
+  ]),
+  ...sch("turkiye-burslari", "Scholarship (World) — Türkiye Scholarships (Türkiye Burslari)", "Türkiye Scholarships application guidance (turkiyeburslari.gov.tr)", [
+    ["photo","Photograph",...SCH_PHOTO,0,500,"jpg",300,"Recent passport-size colour photo, plain light background, uploaded in the online application. Editable default — match your upload screen"],
+    ["document","Document — diploma / transcript / ID (PDF)",...SCH_DOC,0,2048,"pdf",150,"Per-file limits are shown in the online application; editable default PDF up to 2 MB — match your upload screen"]
+  ]),
+  ...sch("gks-korea", "Scholarship (World) — Global Korea Scholarship, GKS (South Korea)", "GKS application guidelines (studyinkorea.go.kr)", [
+    ["photo","Photograph (35 × 45 mm)",...SCH_PHOTO,0,500,"jpg",300,"Recent colour photo 3.5×4.5 cm shape, plain background, as in the GKS application form. Editable default — match your track's guidelines"],
+    ["document","Document — diploma / transcript / family certificate (PDF)",...SCH_DOC,0,2048,"pdf",150,"Document rules differ by embassy/university track; editable default PDF up to 2 MB — match your guidelines"]
+  ]),
+  ...sch("csc-china", "Scholarship (World) — Chinese Government Scholarship, CSC (China)", "CSC online application guidance (campuschina.org)", [
+    ["photo","Photograph (white background)",...SCH_PHOTO,0,500,"jpg",300,"Recent passport-size colour photo on a white background for the CSC online application. Editable default — match your upload screen"],
+    ["document","Document — diploma / transcript / study plan (PDF)",...SCH_DOC,0,2048,"pdf",150,"Per-file limits are shown in the CSC system; editable default PDF up to 2 MB — match your upload screen"]
+  ]),
+  /* Forms & ID */
+  ...sch("india-passport", "Form & ID — Indian passport (Passport Seva / missions abroad)", "Passport Seva photo guidelines (passportindia.gov.in)", [
+    ["photo","Photograph upload (missions abroad, 630 × 810 px)",630,810,0,250,"jpg",300,"Global Passport Seva upload at Indian missions abroad: 630×810 px JPG up to 250 KB, plain white background, face 80–85% of the frame. In India a Passport Seva Kendra usually captures your photo at the counter — no photo to bring"],
+    ["photo","Printed photograph for paper form in India (35 × 45 mm)",...SCH_PHOTO,0,200,"jpg",300,"Where a printed photo is pasted on a paper form in India (e.g. child under 4, camps): colour print 35×45 mm on photographic paper, plain white background"]
+  ]),
+  ...sch("pan-card", "Form & ID — PAN card (Protean / NSDL online)", "Protean PAN application instructions (proteantech.in)", [
+    ["photo","Photograph (2.5 × 3.5 cm, 200 DPI)",197,276,0,20,"jpg",200,"Colour JPEG, 200 DPI, 3.5 cm high × 2.5 cm wide, maximum 20 KB (scanned-image route). Paper Form 93 instead takes two printed 4.5×3.5 cm photos"],
+    ["signature","Signature (4.5 × 2 cm, 200 DPI)",354,157,0,10,"jpg",200,"Colour JPEG, 200 DPI, 2 cm high × 4.5 cm wide, maximum 10 KB on the DSC route (eSign route allows more — staying under 10 KB passes both)"],
+    ["document","Supporting document (PDF, per page)",...SCH_DOC,0,300,"pdf",200,"Black-and-white scan at 200 DPI, PDF/JPEG, maximum 300 KB per page"]
+  ]),
+  ...sch("us-visa", "Form & ID — US visa DS-160 / Diversity Visa (USA)", "U.S. Department of State photo requirements (travel.state.gov)", [
+    ["photo","Visa photograph (600 × 600 px)",600,600,54,240,"jpg",300,"Square colour JPEG 600×600 to 1200×1200 px, up to 240 KB, plain white/off-white background, taken within 6 months, no glasses; head 50–69% of the height. Diversity Visa entry needs exactly 600×600 px. Printed photo is 2×2 inches (51×51 mm)"]
+  ]),
+  ...sch("india-evisa", "Form & ID — Indian e-Visa / OCI photograph", "Indian e-Visa & OCI photo instructions (indianvisaonline.gov.in / ociservices.gov.in)", [
+    ["photo","Photograph (2 × 2 inch, square)",600,600,10,1024,"jpg",300,"Square colour photo, plain white/light background, full face, taken within 6 months; digital file JPEG (e-Visa commonly 10 KB–1 MB, minimum 350×350 px). Confirm the limit on your form screen"]
+  ]),
+  ...sch("schengen-visa", "Form & ID — Schengen / UK / Canada visa photograph (35 × 45 mm)", "ICAO 35×45 mm photo standard used by Schengen, UK and Canada visa forms", [
+    ["photo","Visa photograph (35 × 45 mm)",...SCH_PHOTO,0,500,"jpg",300,"Colour photo 35 mm wide × 45 mm high, plain light background, face 70–80% of the frame, taken within 6 months. Each country's portal sets its own KB cap — edit the KB box to match"]
+  ]),
+  ...sch("voter-id", "Form & ID — Voter ID / EPIC (India)", "Election Commission voter services (voters.eci.gov.in)", [
+    ["photo","Photograph",...SCH_PHOTO,0,200,"jpg",300,"Recent passport-size colour photo, plain light background. Editable default — match the limit on the voter services upload screen"]
+  ]),
+  ...sch("driving-licence", "Form & ID — Driving licence / learner licence (Sarathi, India)", "Sarathi Parivahan portal (sarathi.parivahan.gov.in)", [
+    ["photo","Photograph",...SCH_PHOTO,0,200,"jpg",300,"Recent passport-size colour photo, plain light background; many RTOs capture photo/signature live at the counter. Editable default — match your state portal"],
+    ["signature","Signature",413,177,0,50,"jpg",200,"Signature in black/dark-blue ink on plain white paper, cropped tightly. Editable default — match your state portal"]
+  ])
+];
+
 const EXAM_PRESETS = [
   {id:"custom-img",exam:"Custom (any exam / form)",type:"photo",label:"Custom photo / image — set your own spec",w:200,h:230,min:0,max:50,format:"jpg",dpi:200,frame:"Type the exact pixels/cm and KB from your notification",src:"Your notification"},
   {id:"custom-sign",exam:"Custom (any exam / form)",type:"signature",label:"Custom signature — set your own spec",w:300,h:100,min:0,max:50,format:"jpg",dpi:200,frame:"Type the exact pixels/cm and KB from your notification",src:"Your notification"},
@@ -3447,9 +3620,13 @@ const EXAM_PRESETS = [
   ...sp("dnhdd", "Dadra & Nagar Haveli and Daman & Diu recruitment / Police", "DNH&DD administration recruitment notices", SPEC_STD),
   ...sp("lakshadweep", "Lakshadweep recruitment / Police", "Lakshadweep administration recruitment notices", SPEC_STD),
   {id:"odisha-police-thumb",exam:"Odisha Police Constable / Firefighter (OUSSSC)",type:"thumb",label:"Left thumb impression",w:150,h:200,min:20,max:50,format:"jpg",dpi:200,frame:"Left thumb impression, JPG 20\u201350 KB (OUSSSC portal size 150\u00d7200 px)",src:"OUSSSC Combined Uniformed Services advertisement 2026"},
+  ...SCHOLARSHIP_PRESETS,
   {id:"passport",exam:"General / passport size",type:"photo",label:"Passport photo 35×45 mm",w:413,h:531,min:0,max:200,format:"jpg",dpi:300,frame:"35×45 mm at 300 DPI",src:"Standard passport size"},
 ];
 let selectedExamPresetId = "custom-img";
+let presetGroup = "all";
+let presetTool = "exam-photo";
+function presetGroupOf(p){ return p.exam.indexOf("Scholarship (India)") === 0 ? "sch-in" : p.exam.indexOf("Scholarship (World)") === 0 ? "sch-world" : p.exam.indexOf("Form & ID") === 0 ? "forms" : "exams"; }
 function field(label, inner, hint, wide){
   const plain = label.replace(/<[^>]+>/g, "").replace(/"/g, "");
   const labelled = inner.replace(/<(input|select|textarea)(?=[ >])/, '<$1 aria-label="' + plain + '"');
@@ -3564,13 +3741,28 @@ function renderOptions(){
       field("Position", '<select id="optPos"><option value="bottom-center">Bottom centre</option><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-center">Top centre</option><option value="top-right">Top right</option></select>') +
       field("Format", '<select id="optFormat"><option value="page">Page 1 of 10</option><option value="num">1</option><option value="slash">1 / 10</option></select>') +
       field("Start counting at", '<input id="optStart" type="number" value="1" min="0">');
-  } else if (id === "exam-photo"){
+  } else if (id === "exam-photo" || id === "scholarship-forms"){
+    presetTool = id;
+    const sel = EXAM_PRESETS.find(x => x.id === selectedExamPresetId);
+    if (!sel || (id === "exam-photo" && presetGroupOf(sel) !== "exams") ||
+        (id === "scholarship-forms" && presetGroupOf(sel) === "exams" && sel.id.indexOf("custom-") !== 0))
+      selectedExamPresetId = "custom-img";
     const p = EXAM_PRESETS.find(x => x.id === selectedExamPresetId) || EXAM_PRESETS[0];
     const cm = px => (px / p.dpi * 2.54).toFixed(2);
     html =
-      '<div class="note warn"><b>Please read before you rely on a preset:</b> these specifications were last checked on <b>17 December 2026</b> against the latest official notification named on each preset. Exam bodies can change the required photo size, signature size, format or KB limit at any time — sometimes even while applications are open. <b>Before submitting your form, please verify every requirement against your current official notification and the instructions on the application screen.</b> If anything differs, the official notification prevails: simply use the <b>Custom</b> preset at the top, or edit the size/KB boxes below, and DodoFile will prepare your file to exactly those numbers. DodoFile is an independent tool and is not affiliated with any exam body, so acceptance of an upload can never be guaranteed.</div>' +
-      field("Search your exam", '<input id="presetSearch" type="search" placeholder="JEE, NEET, CGPSC, Patwari, UPPSC, police, TET, thumb…" autocomplete="off">', "— then tap the exact upload", true) +
-      '<div class="preset-list" id="presetList" role="group" aria-label="Exam presets"></div>' +
+      '<div class="note warn"><b>Please read before you rely on a preset:</b> these specifications were last checked on <b>17 December 2026</b> against the latest official notification named on each preset. Exam, scholarship and form authorities can change the required photo size, signature size, format or KB limit at any time — sometimes even while applications are open. <b>Before submitting your form, please verify every requirement against your current official notification and the instructions on the application screen.</b> If anything differs, the official notification prevails: simply use the <b>Custom</b> preset at the top, or edit the size/KB boxes below, and DodoFile will prepare your file to exactly those numbers. DodoFile is an independent tool and is not affiliated with any exam body, scholarship provider or government authority, so acceptance of an upload can never be guaranteed. Many scholarship portals publish no pixel size and set the limit only on the upload screen — where a preset says so, its size/KB is a safe editable default, and the number on your form is the one to match.</div>' +
+      (id === "scholarship-forms"
+        ? '<div class="field wide"><div class="preset-groups" role="group" aria-label="Scholarship category">' +
+          [["all","All scholarship & forms"],["sch-in","Scholarships — India"],["sch-world","Scholarships — Worldwide"],["forms","Forms & ID"]].map(g =>
+            '<button type="button" class="preset-group-btn" data-preset-group="' + g[0] + '" aria-pressed="' + (presetGroup === g[0]) + '">' + g[1] + "</button>").join("") +
+          "</div></div>"
+        : "") +
+      field(id === "scholarship-forms" ? "Search scholarship or form" : "Search your exam",
+        '<input id="presetSearch" type="search" placeholder="' +
+        (id === "scholarship-forms" ? "NSP, INSPIRE, Chevening, Fulbright, PAN, visa, passport…" : "JEE, NEET, CGPSC, Patwari, UPPSC, police, TET, thumb…") +
+        '" autocomplete="off">', "— then tap the exact upload", true) +
+      '<div class="preset-list" id="presetList" role="group" aria-label="' +
+      (id === "scholarship-forms" ? "Scholarship and form presets" : "Exam presets") + '"></div>' +
       '<div class="spec-card" id="specCard"></div>' +
       cropStageHTML() +
       field("Crop zoom", '<input id="optZoom" type="range" min="25" max="100" value="100">', "— shrink the frame to crop tighter") +
@@ -3781,7 +3973,7 @@ function renderOptions(){
     $("optPage").addEventListener("change", syncFit);
     syncFit();
   }
-  if (id === "exam-photo") initExamOptions();
+  if (id === "exam-photo" || id === "scholarship-forms") initExamOptions();
   if (id === "crop-image"){
     initCrop(null, true);
     $("optAspect").addEventListener("change", () => {
@@ -3875,9 +4067,13 @@ function examPresetSpec(p){
 function renderPresetList(){
   const q = ($("presetSearch").value || "").trim().toLowerCase();
   const tokens = q.split(/\s+/).filter(Boolean);
-  const list = EXAM_PRESETS.filter(p => tokens.every(tok =>
-    (p.exam + " " + p.label + " " + p.type + " " + examPresetSpec(p)).toLowerCase().includes(tok)));
-  const shown = q ? list : list.slice(0, 90);
+  const inTool = p => p.id.indexOf("custom-") === 0 ||
+    (presetTool === "scholarship-forms"
+      ? presetGroupOf(p) !== "exams" && (presetGroup === "all" || presetGroupOf(p) === presetGroup)
+      : presetGroupOf(p) === "exams");
+  const list = EXAM_PRESETS.filter(p => inTool(p) &&
+    tokens.every(tok => (p.exam + " " + p.label + " " + p.type + " " + examPresetSpec(p)).toLowerCase().includes(tok)));
+  const shown = (q || presetTool === "scholarship-forms") ? list : list.slice(0, 90);
   $("presetList").innerHTML = list.length ? shown.map(p =>
     '<button type="button" class="preset-btn" data-preset="' + p.id + '" aria-pressed="' + (p.id === selectedExamPresetId) + '">' +
     "<b>" + esc(p.exam) + "</b><span>" + esc(p.label) + '</span><span class="spec">' + examPresetSpec(p) + "</span></button>").join("")
@@ -3925,6 +4121,13 @@ function initExamOptions(){
   $("optWhiten").checked = ["signature","thumb","declaration"].includes(p.type);
   initCrop(p.w / p.h, false);
   $("presetSearch").addEventListener("input", renderPresetList);
+  document.querySelectorAll("[data-preset-group]").forEach(b =>
+    b.addEventListener("click", () => {
+      presetGroup = b.dataset.presetGroup;
+      document.querySelectorAll("[data-preset-group]").forEach(x =>
+        x.setAttribute("aria-pressed", String(x.dataset.presetGroup === presetGroup)));
+      renderPresetList();
+    }));
   const syncFromPx = () => {
     const dpi = +$("optDpi").value || 200;
     $("optWcm").value = (+$("optW").value / dpi * 2.54).toFixed(2);
@@ -10301,7 +10504,7 @@ function builderPreview(){
   if (!box) return;
   const d = builderData();
   const photo = builderState.photoUrl
-    ? '<img alt="" src="' + builderState.photoUrl + '" style="width:92px;height:112px;object-fit:cover;border-radius:10px;float:right;margin:0 0 10px 14px">' : "";
+    ? '<img alt="" src="' + builderState.photoUrl + '" style="width:92px;height:112px;object-fit:cover;object-position:center top;border-radius:10px;display:block;flex:0 0 auto">' : "";
   const detailHtml = d.details.split(/\n/).map(line => {
     const t = line.trim();
     if (!t) return "";
@@ -10323,16 +10526,18 @@ function builderPreview(){
   }
   if (d.template === "idcard"){
     box.innerHTML = '<div style="max-width:430px;border:2px solid ' + d.accent + ';border-radius:16px;padding:18px">' +
-      photo + '<div style="letter-spacing:.14em;font-size:.72rem;color:' + d.accent + ';font-weight:800">IDENTITY CARD</div>' +
+      '<div style="display:flex;gap:14px;align-items:flex-start"><div style="flex:1 1 auto;min-width:0">' +
+      '<div style="letter-spacing:.14em;font-size:.72rem;color:' + d.accent + ';font-weight:800">IDENTITY CARD</div>' +
       '<h2 style="margin:6px 0 2px">' + esc(d.name) + "</h2><p style=\"margin:2px 0;color:#5b6579\">" +
-      esc(d.title) + "</p><p style=\"margin:2px 0\">" + esc(d.contact) + "</p>" + detailHtml + "</div>";
+      esc(d.title) + "</p><p style=\"margin:2px 0\">" + esc(d.contact) + "</p></div>" + photo + "</div>" + detailHtml + "</div>";
     return;
   }
-  box.innerHTML = photo +
-    '<div style="border-bottom:4px solid ' + d.accent + ';padding-bottom:12px;margin-bottom:14px">' +
+  box.innerHTML =
+    '<div style="display:flex;gap:16px;align-items:flex-start;border-bottom:4px solid ' + d.accent + ';padding-bottom:12px;margin-bottom:14px">' +
+    '<div style="flex:1 1 auto;min-width:0">' +
     '<h2 style="font-size:1.65rem;margin:0">' + esc(d.name) + "</h2>" +
     (d.title ? '<p style="margin:3px 0;color:' + d.accent + ';font-weight:700">' + esc(d.title) + "</p>" : "") +
-    (d.contact ? '<p style="margin:2px 0;color:#5b6579">' + esc(d.contact) + "</p>" : "") + "</div>" +
+    (d.contact ? '<p style="margin:2px 0;color:#5b6579">' + esc(d.contact) + "</p>" : "") + "</div>" + photo + "</div>" +
     (d.summary ? "<p>" + esc(d.summary) + "</p>" : "") + detailHtml;
 }
 function initBuilder(){
@@ -10361,8 +10566,15 @@ async function builderRun(){
   const ink = PDFLib.rgb(0.07, 0.1, 0.16), muted = PDFLib.rgb(0.36, 0.4, 0.47);
   let photoEmbed = null;
   if (builderState.photo){
-    const c = xCanvas(builderState.photoW, builderState.photoH);
-    c.getContext("2d").drawImage(builderState.photo, 0, 0);
+    /* Centre-crop (top-weighted for faces) to the exact box the photo is
+       drawn in, so it is never stretched out of shape or out of line. */
+    const aspect = d.template === "idcard" ? 58 / 72 : 92 / 112;
+    const sw = builderState.photoW, sh = builderState.photoH;
+    let cw = sw, ch = Math.round(sw / aspect);
+    if (ch > sh){ ch = sh; cw = Math.round(sh * aspect); }
+    const cx = Math.round((sw - cw) / 2), cy = Math.round((sh - ch) * 0.25);
+    const c = xCanvas(552, Math.round(552 / aspect));
+    c.getContext("2d").drawImage(builderState.photo, cx, cy, cw, ch, 0, 0, c.width, c.height);
     const jpg = await canvasBlob(c, "image/jpeg", 0.9);
     photoEmbed = await doc.embedJpg(await jpg.arrayBuffer());
   }
@@ -10432,6 +10644,8 @@ async function builderRun(){
   if (d.title) drawWrapped(d.title, bold, 13, accentColour, margin, pageW - margin * 2 - (photoEmbed ? 110 : 0), 4);
   if (d.contact) drawWrapped(d.contact, regular, 10.5, muted, margin, pageW - margin * 2 - (photoEmbed ? 110 : 0), 4);
   y -= 8;
+  if (photoEmbed && d.template === "resume")
+    y = Math.min(y, pageH - margin - 112 - 12); /* accent rule sits below the photo, never across it */
   page.drawRectangle({ x:margin, y:y, width:pageW - margin * 2, height:3, color:accentColour });
   y -= 22;
   if (d.summary){ drawWrapped(d.summary, regular, 11.5, ink, margin, pageW - margin * 2, 6); y -= 8; }
@@ -13860,6 +14074,7 @@ Object.assign(NEXT_TOOLS, {
 
 
 Object.assign(ACTIONS, EXTRA_ACTIONS);
+ACTIONS["scholarship-forms"] = ACTIONS["exam-photo"];
 
 $("actionBtn").addEventListener("click", async () => {
   const btn = $("actionBtn");
