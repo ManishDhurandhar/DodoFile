@@ -414,6 +414,24 @@ window.SITE_CONFIG = {
   .coffee-link[hidden]{display:none!important}
   .coffee-btn{display:inline-flex;align-items:center;gap:9px;background:#ffdd00;color:#111!important;text-decoration:none;font-weight:800;border-radius:11px;padding:10px 18px;font-size:.95rem;border:1px solid #e6c700}
   .coffee-btn:hover{background:#f5d300}
+  /* Footer "Advertise with us" beside the yellow Support button:
+     green and raised so it stands out instead of reading as plain text */
+  .creator-credit a.footer-advertise-btn{display:inline-flex;align-items:center;gap:7px;margin-top:0;
+    padding:8px 16px;border-radius:11px;border:1px solid #0f6b35;color:#fff!important;
+    background:linear-gradient(180deg,#22a85e,#147a3f);font-size:.92rem;font-weight:800;
+    text-decoration:none;transform:translateY(-1px);
+    box-shadow:0 6px 16px rgba(20,122,63,.38),inset 0 1px 0 rgba(255,255,255,.35)}
+  .creator-credit a.footer-advertise-btn:hover{background:linear-gradient(180deg,#27b968,#178a4c);
+    text-decoration:none;transform:translateY(-2px);
+    box-shadow:0 9px 20px rgba(20,122,63,.42),inset 0 1px 0 rgba(255,255,255,.35)}
+  .creator-credit a.footer-advertise-btn:active{transform:translateY(0);
+    box-shadow:0 3px 9px rgba(20,122,63,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+  .creator-credit a.footer-advertise-btn:focus-visible{outline:3px solid rgba(34,168,94,.55);
+    outline-offset:2px;text-decoration:none}
+  @media (prefers-reduced-motion:reduce){
+    .creator-credit a.footer-advertise-btn,
+    .creator-credit a.footer-advertise-btn:hover,
+    .creator-credit a.footer-advertise-btn:active{transform:none}}
   .main-nav a.nav-coffee{display:inline-flex;align-items:center;gap:7px;font-weight:800;border-radius:11px}
   .main-nav a.nav-coffee:hover{background:#f5d300}
   .start .start-line{margin-bottom:14px}
@@ -1131,8 +1149,6 @@ window.SITE_CONFIG = {
 
 
   <div class="jump-links" style="margin-top:26px">
-    <a href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise with us — opens advertising plans and pricing">Advertise with us</a>
-    <a class="alt" href="#contact" data-mail-open aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false">Mail us</a>
     <a class="alt" href="#languages" data-i18n="languagesLink">Languages ↓</a>
   </div>
 
@@ -1349,7 +1365,7 @@ window.SITE_CONFIG = {
   <div class="wrap creator-credit">
     <p>Created with <span aria-hidden="true">❤️</span> by Manish</p>
     <a href="https://manishdhurandhar.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Manish&rsquo;s portfolio website (opens in a new tab)">Manish&rsquo;s portfolio <span aria-hidden="true">↗</span></a>
-    <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-size:.92rem;font-weight:600;color:var(--muted)"><a href="#advertise" data-advertise-open style="margin-top:0" aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise with us — opens advertising plans and pricing">Advertise with us</a><a class="coffee-btn coffee-link" href="https://www.buymeacoffee.com/manishdhurandhar" target="_blank" rel="noopener" style="margin-top:0;padding:8px 16px;font-size:.92rem;text-decoration:none" aria-label="Support DodoFile on Buy Me a Coffee (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.8h10v2H7z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 4.8h12.8v2.4H5.6z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 7.2h11.2l-1.1 12.6a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6.4 7.2Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 11h10.4l-.4 5H7.2L6.8 11Z" fill="#ffdd00" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Support DodoFile</span></a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Mail us — opens the mail options">Mail us</a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Report a bug or request a tool — opens the mail options">Report a bug / request a tool</a></p>
+    <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-size:.92rem;font-weight:600;color:var(--muted)"><a class="footer-advertise-btn" href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise with us — opens advertising plans and pricing">Advertise with us</a><a class="coffee-btn coffee-link" href="https://www.buymeacoffee.com/manishdhurandhar" target="_blank" rel="noopener" style="margin-top:0;padding:8px 16px;font-size:.92rem;text-decoration:none" aria-label="Support DodoFile on Buy Me a Coffee (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.8h10v2H7z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 4.8h12.8v2.4H5.6z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 7.2h11.2l-1.1 12.6a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6.4 7.2Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 11h10.4l-.4 5H7.2L6.8 11Z" fill="#ffdd00" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Support DodoFile</span></a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Mail us — opens the mail options">Mail us</a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Report a bug or request a tool — opens the mail options">Report a bug / request a tool</a></p>
   </div>
 </footer>
 <script>
