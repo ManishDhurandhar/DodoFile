@@ -605,17 +605,13 @@ window.SITE_CONFIG = {
   .creator-credit p{margin:0;color:var(--ink);font-size:1.02rem;font-weight:700}
   .creator-credit a{display:inline-block;margin-top:7px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
   .creator-credit a:hover,.creator-credit a:focus-visible{text-decoration:underline}
-  /* Live total-visitors pill: last thing in the footer. Hidden until a
-     real count loads, so a counter outage never shows a fake number. */
-  .visitor-count{margin:18px auto 0;width:max-content;max-width:100%;display:flex;align-items:center;gap:8px;
-    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;
-    color:var(--muted);font-size:.92rem;font-weight:650}
+  /* Live total visitors: small, simple, centred line at the very bottom
+     of the footer. Hidden until a real count loads, so a counter outage
+     never shows a fake number. */
+  .visitor-count{margin:12px auto 0;text-align:center;
+    color:var(--muted);font-size:.78rem;font-weight:500;line-height:1.4}
   .visitor-count[hidden]{display:none}
-  .visitor-count .vc-dot{width:8px;height:8px;border-radius:50%;background:var(--green,#16a34a);flex:none;
-    animation:vcPulse 2s ease-in-out infinite}
-  .visitor-count .vc-num{color:var(--ink);font-weight:850;font-variant-numeric:tabular-nums}
-  @keyframes vcPulse{0%,100%{opacity:1}50%{opacity:.35}}
-  @media (prefers-reduced-motion:reduce){.visitor-count .vc-dot{animation:none}}
+  .visitor-count .vc-num{font-weight:650;font-variant-numeric:tabular-nums}
 
   /* App shell: bottom nav, install, offline */
   .offline-pill{position:fixed;left:50%;transform:translateX(-50%);z-index:110;
@@ -1375,7 +1371,7 @@ window.SITE_CONFIG = {
     <p data-i18n="createdWith">Created with ❤️ by Manish</p>
     <a href="https://manishdhurandhar.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Manish&rsquo;s portfolio" data-i18n-attr="aria-label:portfolio"><span data-i18n="portfolio">Manish&rsquo;s portfolio</span> <span aria-hidden="true">↗</span></a>
     <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-size:.92rem;font-weight:600;color:var(--muted)"><a class="footer-advertise-btn" href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise with us" data-i18n="advertiseUs" data-i18n-attr="aria-label:advertiseUs">Advertise with us</a><a class="coffee-btn coffee-link" href="https://www.buymeacoffee.com/manishdhurandhar" target="_blank" rel="noopener" style="margin-top:0;padding:8px 16px;font-size:.92rem;text-decoration:none" aria-label="Support DodoFile" data-i18n-attr="aria-label:supportDodo"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.8h10v2H7z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 4.8h12.8v2.4H5.6z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 7.2h11.2l-1.1 12.6a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6.4 7.2Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 11h10.4l-.4 5H7.2L6.8 11Z" fill="#ffdd00" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n="supportDodo">Support DodoFile</span></a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Mail us" data-i18n="mailUs" data-i18n-attr="aria-label:mailUs">Mail us</a><a href="#contact" data-mail-open style="margin-top:0" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false" aria-label="Report a bug / request a tool" data-i18n="reportBugTool" data-i18n-attr="aria-label:reportBugTool">Report a bug / request a tool</a><a href="#terms" data-terms-open style="margin-top:0" aria-haspopup="dialog" aria-controls="termsSheet" aria-expanded="false" aria-label="Terms &amp; Conditions" data-i18n="terms" data-i18n-attr="aria-label:terms">Terms &amp; Conditions</a></p>
-    <p class="visitor-count" id="visitorCount" hidden><span class="vc-dot" aria-hidden="true"></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="totalVisitors">Total visitors</span><span class="vc-num" id="visitorCountNum"></span></p>
+    <p class="visitor-count" id="visitorCount" hidden><span data-i18n="totalVisitors">Total visitors</span> <span class="vc-num" id="visitorCountNum"></span></p>
   </div>
 </footer>
 <script>
