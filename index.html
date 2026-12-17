@@ -1217,7 +1217,7 @@ window.SITE_CONFIG = {
     <details class="faq"><summary>Can DodoFile remove a watermark from an image or PDF?</summary><p>Yes — the <b>Watermark Remover</b> tool cleans images and PDF pages on your device. Paint, rectangle, circle or lasso exactly over the watermark, or tap <b>Auto-detect light watermark</b> and check the red area it proposes for faint, low-opacity marks (an assist, not perfect AI — manual marking is the reliable path). For a PDF you can clean the current page, selected pages, or every page with the same mark. Cleanup is real inpainting (OpenCV Telea when it can load, otherwise a built-in diffusion fill). Cleaned PDF pages become sharp page images, so their text is no longer selectable; pages you do not clean are copied unchanged. Only use it on files you own or have permission to edit — it does not bypass passwords or DRM.</p></details>
     <details class="faq"><summary>Can DodoFile scan a document and read its text (OCR)?</summary><p>Yes. <b>Scan document</b> uses your camera (or page photos), lets you drag the corners, straightens the page and exports a clean PDF/JPG. <b>OCR — image &amp; PDF to text</b> then reads English, Hindi and other selectable languages on your device, with copy, find-in-text and TXT/DOCX download. Clear, straight, high-contrast pages work best; handwriting and tiny print are unreliable. The OCR engine and language data download once from a public CDN when you first use it.</p></details>
     <details class="faq"><summary>Can I edit a PDF, fill a form, remove a photo background or enhance an image?</summary><p>Yes. <b>Edit PDF &amp; fill forms</b> adds text, images, shapes, highlights, drawings and signatures, fills detected form fields, and reorders/duplicates/rotates/deletes pages. Cover boxes hide content visually — always check the saved file before sharing anything sensitive. <b>Background remover</b> makes transparent PNGs or passport/exam backgrounds (best for people/portraits; brush to refine edges), and <b>Image enhancer</b> sharpens, denoises, fixes colour, improves old photos and upscales 2× with a before/after slider. The enhancer uses conventional image processing rather than AI restoration.</p></details>
-    <details class="faq"><summary>What about batch jobs, resumes, QR codes and video?</summary><p>The <b>Batch centre</b> compresses/resizes/converts many images to exact KB, renames with patterns, adds watermarks/logos and builds PDFs into one ZIP. The <b>Resume &amp; document builder</b> makes resumes, letters, invoices, certificates and ID cards. The <b>QR &amp; barcode studio</b> creates link/Wi-Fi/contact/location/UPI QR codes (you type the details; no payments are processed) and scans codes from photo/camera. The <b>Audio &amp; video studio</b> trims audio, extracts audio/frames, makes GIFs and re-encodes video in your browser — output format depends on your browser, and long videos are best trimmed first.</p></details>
+    <details class="faq"><summary>What about batch jobs, resumes, QR codes and video?</summary><p>The <b>Batch centre</b> compresses/resizes/converts many images to exact KB, renames with patterns, adds watermarks/logos and builds PDFs into one ZIP. The <b>Resume &amp; document builder</b> makes resumes, letters, invoices, certificates and ID cards. The <b>QR &amp; barcode studio</b> creates link/Wi-Fi/WhatsApp/contact/location/UPI QR codes and barcodes with a live preview, and scan-checks each code before download (you type the details; no payments are processed). It also scans/decodes codes from a photo, a pasted screenshot or the camera. The <b>Audio &amp; video studio</b> trims audio, extracts audio/frames, makes GIFs and re-encodes video in your browser — output format depends on your browser, and long videos are best trimmed first.</p></details>
     <details class="faq"><summary>Can I install DodoFile like an app and use it offline?</summary><p>Yes — select <b>Install app</b> on the homepage. On Android: open Chrome&rsquo;s <b>⋮</b> menu → <b>Install app</b> (or <b>Add to Home screen</b>) → Install/Add. On iPhone/iPad: Safari Share → <b>Add to Home Screen</b> → Add. Once installed, DodoFile opens full-screen with bottom navigation and home-screen shortcuts, and tools you have already used remain available offline. Favourites and recent tools are stored on your device only. Availability may vary by browser and device.</p></details>
     <details class="faq"><summary>Will the exam presets match my form exactly?</summary><p>Presets cover CAT, SSC, IBPS, SBI, RBI, UPSC, RRB, JEE Main, NEET, CUET, UGC NET, GATE and CTET, plus state exams for every Indian state and UT — CGPSC and CG Vyapam (Patwari, Police, CG TET, CG PET, Pre B.Ed, CG SET and more), UPPSC, BPSC, MPPSC, RPSC, TNPSC, Kerala PSC, MPSC, WBPSC and every other state PSC, police constable/SI, state SSC/board, TET/teacher and major entrance exams — photo, signature, thumb impression, handwritten declaration and document uploads — last checked on 17 December 2026 against the latest official notices named in the tool. But specifications are subject to change with every notification and corrigendum — sometimes even while applications are open — and some forms now capture a live photo instead of taking an upload. Please always verify the frame, format and KB/MB range against your current official notification and the application screen before submitting; the official notification always prevails. If anything differs, use the Custom preset at the top or edit any value, and the tool hits your numbers exactly — including padding up to a minimum KB and checking the background. DodoFile is independent of all exam bodies and cannot guarantee that an upload will be accepted.</p></details>
     <details class="faq"><summary>Where are the scholarship photo and document sizes?</summary><p>In the separate <b>Scholarship &amp; forms presets</b> tool — kept apart from exam presets. It has Custom first, then <b>Scholarships — India</b> (NSP and its central schemes like PM YASASVI and AICTE Pragati/Saksham, INSPIRE-SHE, UP, MahaDBT, Chhattisgarh, Bihar and MP state scholarships and private ones), <b>Scholarships — Worldwide</b> (Chevening, Commonwealth, Fulbright, Erasmus Mundus, DAAD, MEXT, Australia Awards, Rhodes, Gates Cambridge, Vanier, Eiffel, Swiss Excellence, Türkiye Burslari, GKS Korea and CSC China) and <b>Forms &amp; ID</b> (Indian passport, PAN card, US DS-160 visa, Indian e-Visa/OCI, Schengen/UK/Canada visa, voter ID and driving licence) — each with its photo/document dimensions in pixels/cm and KB. Many scholarship portals publish no pixel size and set the limit only on the upload screen; where a preset says so, its numbers are a safe editable default. Specifications are subject to change — always verify against your current official notification and form screen, and use Custom or edit any value if they differ.</p></details>
@@ -2006,7 +2006,7 @@ const TOOLS = [
     desc:"Cut one image into a grid of pieces (ZIP).", action:"Split image",
     accept:IMG_ACCEPT, multiple:false, kind:"image", dz:"Drop an image here" },
   { id:"qr-generator", cat:"data", icon:"qr", color:"var(--ink)", name:"QR code generator",
-    desc:"Link, text, phone, email or Wi-Fi → a printable QR PNG.", action:"Make QR code",
+    desc:"Link, text, Wi-Fi, WhatsApp, UPI, contact or location → a verified QR PNG/SVG. Scan codes too.", action:"Download QR PNG + SVG",
     accept:"", multiple:false, kind:"none", dz:"" },
   { id:"zip-files", cat:"data", icon:"zip", color:"var(--amber)", name:"Create ZIP file",
     desc:"Bundle any files into one ZIP for easy sending.", action:"Create ZIP",
@@ -2217,7 +2217,7 @@ const EXTRA_TOOLS = [
     dz:"", kw:"resume cv builder cover letter application letter invoice quotation certificate id card document maker biodata" },
   { id:"qr-studio", cat:"create", cats:["create","social","everyday"], icon:"extract", color:"var(--blue)",
     name:"QR & barcode studio",
-    desc:"Create QR codes for links, Wi-Fi, contacts, locations and UPI strings with colours/logo; scan QR/barcodes from photo or camera.",
+    desc:"Create verified QR codes (link, Wi-Fi, WhatsApp, UPI, contact, location) and barcodes with colours/logo; scan/decode from photo, paste or camera.",
     action:"Download QR PNG + SVG", accept:"", multiple:false, kind:"none",
     dz:"", kw:"qr code generator wifi qr upi qr contact qr location qr barcode scan decode scanner svg logo" },
   { id:"media-studio", cat:"media", cats:["media"], icon:"pdfimg", color:"var(--red)",
@@ -3067,6 +3067,7 @@ $("toolCount").textContent = TOOLS.length;
 
 /* ================= workspace / files ================= */
 function selectTool(id, scroll){
+  if (typeof qrStopCamera === "function") qrStopCamera();
   currentTool = TOOLS.find(t => t.id === id) || TOOLS[0];
   files = []; cropState = null;
   $("resultBox").innerHTML = ""; clearStatus();
@@ -3930,13 +3931,6 @@ function renderOptions(){
       field("Columns", '<input id="optCols" type="number" value="3" min="1" max="10">') +
       field("Rows", '<input id="optRows" type="number" value="3" min="1" max="10">') +
       field("Format", '<select id="optFormat"><option value="jpg">JPG</option><option value="png">PNG</option></select>');
-  } else if (id === "qr-generator"){
-    html =
-      field("Link or text", '<input id="optText" type="text" placeholder="https://example.com">', "", true) +
-      field("Type", '<select id="optMode"><option value="text">Link / text</option><option value="wifi">Wi-Fi network</option><option value="phone">Phone number</option><option value="email">Email</option></select>') +
-      field("Wi-Fi password", '<input id="optPass" type="text" placeholder="Only for Wi-Fi type">') +
-      field("Size (px)", '<select id="optSize"><option value="512">512</option><option value="1024" selected>1024 (print)</option><option value="2048">2048 (poster)</option></select>') +
-      '<div class="note">For Wi-Fi, put the network name (SSID) in “Link or text” and its password below it. The QR is made on your device — nothing is sent anywhere.</div>';
   } else if (id === "zip-files"){
     html =
       field("ZIP file name", '<input id="optName" type="text" value="files">') +
@@ -4018,7 +4012,7 @@ function renderOptions(){
   if (id === "pdf-compare") initPdfCompare();
   if (id === "batch-centre") initBatch();
   if (id === "document-builder") initBuilder();
-  if (id === "qr-studio") initQrStudio();
+  if (id === "qr-studio" || id === "qr-generator") initQrStudio();
   if (id === "media-studio") initMedia();
   if (id === "markdown-editor"){
     const update = () => { const pv = $("mdPreview"); if (pv) pv.innerHTML = markdownToHtml($("optText").value); };
@@ -5484,33 +5478,7 @@ const ACTIONS = {
     return zipResults(out, baseName(files[0].file.name) + "-tiles.zip", cols + " × " + rows + " tiles");
   },
 
-  async "qr-generator"(){
-    const raw = $("optText").value.trim();
-    if (!raw) throw new Error("Type the link, text, network name, number or email first.");
-    const mode = $("optMode").value;
-    const payload = mode === "wifi"
-      ? "WIFI:T:" + ($("optPass").value ? "WPA" : "nopass") + ";S:" + raw.replace(/([\\;,":])/g, "\\$1") +
-        ($("optPass").value ? ";P:" + $("optPass").value.replace(/([\\;,":])/g, "\\$1") : "") + ";;"
-      : mode === "phone" ? "tel:" + raw.replace(/[^\d+]/g, "")
-      : mode === "email" ? "mailto:" + raw : raw;
-    await loadExternal([
-      "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js",
-      "https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"
-    ], () => typeof window.qrcode === "function", "QR");
-    const qr = window.qrcode(0, "M");
-    qr.addData(payload); qr.make();
-    const modules = qr.getModuleCount(), size = +$("optSize").value;
-    const quiet = 4, cell = size / (modules + quiet * 2);
-    const canvas = document.createElement("canvas");
-    canvas.width = size; canvas.height = size;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
-    ctx.fillStyle = "#000000";
-    for (let r = 0; r < modules; r++) for (let c = 0; c < modules; c++)
-      if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
-    return [{ blob: await encodeCanvas(canvas, "png"), name:"qr-code.png",
-      note: size + " × " + size + " px", preview:true }];
-  },
+  async "qr-generator"(){ return qrRun(); },
 
   async "zip-files"(){
     needFiles(1, "Add at least one file first.");
@@ -5631,6 +5599,7 @@ const EXTRA_OPTIONS = {
   "batch-centre": () => batchOptionsHTML(),
   "document-builder": () => builderOptionsHTML(),
   "qr-studio": () => qrOptionsHTML(),
+  "qr-generator": () => qrOptionsHTML(),
   "media-studio": () => mediaOptionsHTML(),
   "photo-editor": () =>
     slider("Brightness", "optBright", 40, 160, 100) + slider("Contrast", "optContrast", 40, 160, 100) +
@@ -10686,234 +10655,861 @@ async function builderRun(){
     note:"Original DodoFile template · A4" }];
 }
 
-/* ---------- QR / barcode studio ---------- */
-const qrState = { logo:null, stream:null, scanTimer:0, payload:"" };
-function qrOptionsHTML(){
-  return '<div class="field wide wm-editor">' +
-    '<div class="note">Create QR codes for links, Wi-Fi, contacts, locations and UPI payment ' +
-    'strings (you type the details — DodoFile never processes payments), with your colours and a ' +
-    'centre logo. Or scan/decode a QR or barcode from a photo or camera where your browser allows.</div>' +
-    '<div class="wm-settings">' +
-      '<label>QR type<select id="qrType" aria-label="QR type">' +
-        '<option value="url" selected>Link / URL</option><option value="text">Text</option>' +
-        '<option value="wifi">Wi-Fi network</option><option value="contact">Contact card</option>' +
-        '<option value="location">Location</option><option value="upi">UPI payment string</option>' +
-      "</select></label>" +
-      '<label>Link / text / UPI ID<input id="qrMain" type="text" value="https://example.com" aria-label="QR main value"></label>' +
-      '<label>Name (Wi-Fi SSID / contact / payee)<input id="qrName" type="text" aria-label="QR name"></label>' +
-      '<label>Password / phone<input id="qrSecret" type="text" aria-label="QR password or phone"></label>' +
-      '<label>Email / amount / latitude<input id="qrExtra1" type="text" aria-label="QR extra field one"></label>' +
-      '<label>Note / longitude<input id="qrExtra2" type="text" aria-label="QR extra field two"></label>' +
-      '<label>QR colour<input id="qrFg" type="color" value="#131a2a" aria-label="QR colour"></label>' +
-      '<label>Background<input id="qrBg" type="color" value="#ffffff" aria-label="QR background colour"></label>' +
-      '<label>Centre logo (optional)<input id="qrLogo" type="file" accept="image/*" aria-label="QR centre logo"></label>' +
-    "</div>" +
-    '<div class="wm-bar"><button type="button" class="wm-btn wm-auto" id="qrMake">Make QR code</button>' +
-    '<button type="button" class="wm-btn" id="qrPng">Download PNG</button>' +
-    '<button type="button" class="wm-btn" id="qrSvg">Download SVG</button></div>' +
-    '<div style="text-align:center"><canvas id="qrCanvas" width="640" height="640" ' +
-    'aria-label="QR code preview" style="width:min(320px,100%);height:auto;border:1px solid var(--line);border-radius:14px;background:#fff"></canvas></div>' +
-    '<div class="wm-status" id="qrStatus" aria-live="polite"></div>' +
-    '<h3 style="margin:6px 0">Scan / decode</h3>' +
-    '<div class="wm-bar">' +
-      '<label class="wm-btn" style="display:inline-flex;align-items:center">Scan from photo' +
-      '<input id="qrScanFile" type="file" accept="image/*" class="sr-only" aria-label="Scan QR or barcode from photo"></label>' +
-      '<button type="button" class="wm-btn" id="qrCamStart">Scan with camera</button>' +
-      '<button type="button" class="wm-btn" id="qrCamStop" disabled>Stop camera</button>' +
-    "</div>" +
-    '<video id="qrVideo" playsinline muted hidden style="width:100%;border-radius:14px;background:#000"></video>' +
-    '<label style="font-weight:650">Decoded result' +
-    '<textarea id="qrResult" rows="3" style="width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit" aria-label="Decoded QR result"></textarea></label>' +
-    '<div class="wm-bar"><button type="button" class="wm-btn" id="qrCopyResult">Copy decoded text</button></div>' +
-    '<p class="wm-hint">Keep strong contrast (dark code on light background) and test-scan before printing. ' +
-    'Barcode decoding depends on your browser’s BarcodeDetector support; QR decoding works via a local library fallback.</p></div>';
+/* QR encoder embedded inline so QR generation works even when a CDN is
+   blocked or the phone is offline: qrcode-generator 1.4.4 by Kazuhiko
+   Arase, MIT licence (http://www.opensource.org/licenses/mit-license.php).
+   "QR Code" is a registered trademark of DENSO WAVE INCORPORATED. */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+
+/* ---------- QR & barcode studio ----------
+   One implementation behind both "QR code generator" and
+   "QR & barcode studio": live preview, per-type fields with real
+   labels, UTF-8 payloads (Hindi/emoji survive), crisp integer-sized
+   modules, a self-check that decodes the finished code back before
+   you download it, and a scanner (photo / paste / drag-drop / camera)
+   that tries several sizes so small or mirrored codes still read. */
+const qrState = { logo:null, logoUrl:"", stream:null, scanTimer:0, payload:"", svg:"",
+  values:{}, type:"url", fg:"#131a2a", bg:"#ffffff", size:1024,
+  detector:undefined, buildToken:0, debounce:0, resultAction:null, globalHooks:false };
+const QR_FIELD_DEFS = {
+  url:      [{ k:"url", label:"Link (URL)", type:"url", ph:"example.com or https://your-link.com",
+               hint:"No https:// needed — it is added for you." }],
+  text:     [{ k:"text", label:"Text", area:3, ph:"Type any text — Hindi, emoji, anything" }],
+  wifi:     [{ k:"ssid", label:"Wi-Fi network name (SSID)", ph:"e.g. HomeWiFi" },
+             { k:"password", label:"Wi-Fi password", ph:"Leave empty for an open network" },
+             { k:"security", label:"Security", select:[["WPA","WPA / WPA2 / WPA3 (most networks)"],
+               ["nopass","Open — no password"],["WEP","WEP (old routers)"]] },
+             { k:"hidden", label:"Hidden network", check:"Yes, the SSID is hidden" }],
+  phone:    [{ k:"phone", label:"Phone number", type:"tel", ph:"+91 98765 43210" }],
+  email:    [{ k:"email", label:"Email address", type:"email", ph:"name@example.com" },
+             { k:"subject", label:"Subject (optional)", ph:"Hello" },
+             { k:"body", label:"Message (optional)", area:3, ph:"Write your message" }],
+  sms:      [{ k:"phone", label:"Phone number", type:"tel", ph:"+91 98765 43210" },
+             { k:"message", label:"Message (optional)", area:2, ph:"Pre-filled SMS text" }],
+  whatsapp: [{ k:"phone", label:"WhatsApp number with country code", type:"tel", ph:"91 98765 43210",
+               hint:"Include the country code — 91 for India, no + or leading 0." },
+             { k:"message", label:"Pre-filled message (optional)", area:2, ph:"Hi! I saw your…" }],
+  contact:  [{ k:"name", label:"Full name", ph:"e.g. Manish Dhurandhar" },
+             { k:"phone", label:"Phone number", type:"tel", ph:"+91 98765 43210" },
+             { k:"email", label:"Email (optional)", type:"email", ph:"name@example.com" },
+             { k:"org", label:"Company / organisation (optional)", ph:"" },
+             { k:"website", label:"Website (optional)", type:"url", ph:"example.com" }],
+  location: [{ k:"place", label:"Place name or address", ph:"e.g. Connaught Place, New Delhi",
+               hint:"Or give exact coordinates below instead." },
+             { k:"lat", label:"Latitude (optional)", type:"number", step:"any", ph:"28.6315" },
+             { k:"lng", label:"Longitude (optional)", type:"number", step:"any", ph:"77.2167" }],
+  upi:      [{ k:"upiid", label:"UPI ID", ph:"yourname@okbank" },
+             { k:"payee", label:"Payee name (optional)", ph:"Name shown in the payment app" },
+             { k:"amount", label:"Amount ₹ (optional)", type:"number", step:"0.01", min:"0",
+               ph:"Leave empty — payer enters the amount" },
+             { k:"note", label:"Note (optional)", ph:"e.g. Chai payment" }],
+  barcode:  [{ k:"value", label:"Barcode value", ph:"e.g. 8901234567890" },
+             { k:"format", label:"Barcode type", select:[["CODE128","Code 128 (any text/numbers)"],
+               ["EAN13","EAN-13 (product barcode, 12–13 digits)"],
+               ["EAN8","EAN-8 (7–8 digits)"],["UPC","UPC-A (11–12 digits)"],
+               ["CODE39","Code 39 (letters, digits, - . $ / + %)"]] }]
+};
+const QR_TYPE_LABELS = [["url","Link / URL"],["text","Text"],["wifi","Wi-Fi network"],
+  ["whatsapp","WhatsApp chat"],["phone","Phone number"],["email","Email"],["sms","SMS"],
+  ["contact","Contact card"],["location","Location / map pin"],["upi","UPI payment"],
+  ["barcode","Barcode (not QR)"]];
+function qrEscAttr(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"&quot;")
+    .replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }
-function qrPayload(){
-  const type = $("qrType").value;
-  const main = $("qrMain").value.trim(), name = $("qrName").value.trim();
-  const secret = $("qrSecret").value.trim(), e1 = $("qrExtra1").value.trim(), e2 = $("qrExtra2").value.trim();
-  const wifiEsc = s => s.replace(/([\\;,:"'])/g, "\\$1");
+function qrVal(type, k){ return (qrState.values[type + ":" + k] || "").toString(); }
+function qrCleanPhone(raw){
+  const s = String(raw || "").trim();
+  const plus = s.startsWith("+") ? "+" : "";
+  const digits = s.replace(/\D/g, "");
+  return { plus, digits, full: plus + digits };
+}
+function qrNormalizeUrl(raw){
+  let s = String(raw || "").trim();
+  if (!s) throw new Error("Type the link first — e.g. example.com");
+  if (/\s/.test(s))
+    throw new Error("That link has spaces in it. Check it, or use the Text type instead.");
+  if (/^(mailto|tel|sms|geo|upi|whatsapp):/i.test(s)) return s;
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = "https://" + s;
+  let u;
+  try { u = new URL(s); } catch (e) {
+    throw new Error("That does not look like a valid link. Check it and try again.");
+  }
+  if (!u.hostname.includes(".") && u.hostname !== "localhost")
+    throw new Error("That link looks incomplete — it needs a domain like example.com");
+  return u.href;
+}
+function qrPayloadFrom(type, v){
+  const get = k => (v[type + ":" + k] || "").toString().trim();
+  const wifiEsc = s => s.replace(/([\\;,":])/g, "\\$1");
+  const vcardEsc = s => s.replace(/\\/g,"\\\\").replace(/;/g,"\\;")
+    .replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
+  if (type === "url") return qrNormalizeUrl(get("url"));
+  if (type === "text"){
+    const t = (v["text:text"] || "").toString();
+    if (!t.trim()) throw new Error("Type the text for your QR code first.");
+    return t;
+  }
   if (type === "wifi"){
-    if (!name) throw new Error("Type the Wi-Fi network name (SSID) in the Name field.");
-    return "WIFI:T:WPA;S:" + wifiEsc(name) + ";P:" + wifiEsc(secret) + ";;";
+    const ssid = get("ssid"), pass = get("password");
+    let sec = get("security") || "WPA";
+    if (!ssid) throw new Error("Type the Wi-Fi network name (SSID) first.");
+    if (sec !== "nopass" && !pass) sec = "nopass";
+    let p = "WIFI:T:" + sec + ";S:" + wifiEsc(ssid) + ";";
+    if (sec !== "nopass") p += "P:" + wifiEsc(pass) + ";";
+    if (get("hidden") === "yes") p += "H:true;";
+    return p + ";";
+  }
+  if (type === "phone"){
+    const ph = qrCleanPhone(get("phone"));
+    if (ph.digits.length < 5) throw new Error("Type a valid phone number first.");
+    return "tel:" + ph.full;
+  }
+  if (type === "email"){
+    const addr = get("email");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr))
+      throw new Error("Type a valid email address — e.g. name@example.com");
+    const q = [];
+    if (get("subject")) q.push("subject=" + encodeURIComponent(get("subject")));
+    if (get("body")) q.push("body=" + encodeURIComponent(get("body")));
+    return "mailto:" + addr + (q.length ? "?" + q.join("&") : "");
+  }
+  if (type === "sms"){
+    const ph = qrCleanPhone(get("phone"));
+    if (ph.digits.length < 5) throw new Error("Type a valid phone number first.");
+    return "SMSTO:" + ph.full + (get("message") ? ":" + get("message") : "");
+  }
+  if (type === "whatsapp"){
+    const ph = qrCleanPhone(get("phone"));
+    let digits = ph.digits.replace(/^0+/, "");
+    if (digits.length < 8)
+      throw new Error("Type the WhatsApp number with country code — e.g. 91 98765 43210");
+    return "https://wa.me/" + digits +
+      (get("message") ? "?text=" + encodeURIComponent(get("message")) : "");
   }
   if (type === "contact"){
-    if (!name && !secret) throw new Error("Add a contact name or phone number.");
-    return "BEGIN:VCARD\nVERSION:3.0\nFN:" + name + "\nTEL:" + secret +
-      (e1 ? "\nEMAIL:" + e1 : "") + "\nEND:VCARD";
+    const name = get("name"), ph = qrCleanPhone(get("phone"));
+    if (!name && ph.digits.length < 5)
+      throw new Error("Add at least a contact name or phone number.");
+    const lines = ["BEGIN:VCARD","VERSION:3.0"];
+    if (name){ lines.push("N:;" + vcardEsc(name) + ";;;"); lines.push("FN:" + vcardEsc(name)); }
+    if (get("org")) lines.push("ORG:" + vcardEsc(get("org")));
+    if (ph.digits.length >= 5) lines.push("TEL;TYPE=CELL:" + ph.full);
+    if (get("email")) lines.push("EMAIL:" + get("email"));
+    if (get("website")) lines.push("URL:" + qrNormalizeUrl(get("website")));
+    lines.push("END:VCARD");
+    return lines.join("\r\n");
   }
   if (type === "location"){
-    if (e1 && e2) return "geo:" + e1 + "," + e2 + (name ? "?q=" + encodeURIComponent(name) : "");
-    if (!main) throw new Error("Type latitude/longitude, or a place name/link in the main field.");
-    return main;
+    const lat = get("lat"), lng = get("lng"), place = get("place");
+    if (lat || lng){
+      const la = parseFloat(lat), lo = parseFloat(lng);
+      if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180)
+        throw new Error("Coordinates look wrong — latitude −90…90, longitude −180…180.");
+      return "geo:" + la + "," + lo + (place ? "?q=" + encodeURIComponent(place) : "");
+    }
+    if (!place) throw new Error("Type a place name/address, or latitude + longitude.");
+    if (/^https?:\/\//i.test(place)) return place;
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place);
   }
   if (type === "upi"){
-    if (!main.includes("@")) throw new Error("Type the UPI ID (like name@bank) in the main field.");
-    const params = new URLSearchParams();
-    params.set("pa", main);
-    if (name) params.set("pn", name);
-    if (e1) params.set("am", e1);
-    params.set("cu", "INR");
-    if (e2) params.set("tn", e2);
-    return "upi://pay?" + params.toString();
+    const id = get("upiid");
+    if (!/^[\w.\-]{2,}@[a-zA-Z][\w.\-]*$/.test(id))
+      throw new Error("Type a valid UPI ID — e.g. yourname@okbank");
+    const parts = ["pa=" + encodeURIComponent(id).replace(/%40/g, "@")];
+    if (get("payee")) parts.push("pn=" + encodeURIComponent(get("payee")));
+    if (get("amount")){
+      const amt = parseFloat(get("amount"));
+      if (!isFinite(amt) || amt <= 0)
+        throw new Error("Amount must be more than ₹0, or leave it empty.");
+      parts.push("am=" + amt.toFixed(2));
+    }
+    parts.push("cu=INR");
+    if (get("note")) parts.push("tn=" + encodeURIComponent(get("note")));
+    return "upi://pay?" + parts.join("&");
   }
-  if (!main) throw new Error("Type the link or text first.");
-  return main;
+  if (type === "barcode"){
+    const value = get("value"), format = get("format") || "CODE128";
+    if (!value) throw new Error("Type the barcode value first.");
+    const digits = value.replace(/[\s-]/g, "");
+    const need = { EAN13:[12,13], EAN8:[7,8], UPC:[11,12] }[format];
+    if (need && (!/^\d+$/.test(digits) || digits.length < need[0] || digits.length > need[1]))
+      throw new Error(format.replace("EAN","EAN-").replace("UPC","UPC-A") + " needs " +
+        need[0] + "–" + need[1] + " digits only.");
+    if (format === "CODE39" && !/^[0-9A-Z\-.$\/+% ]+$/.test(value.toUpperCase()))
+      throw new Error("Code 39 allows only A–Z, 0–9 and - . $ / + % characters.");
+    return need ? digits : value;
+  }
+  throw new Error("Pick a QR type first.");
 }
-async function qrBuild(){
-  const payload = qrPayload();
-  qrState.payload = payload;
-  await loadExternal(
+function qrOptionsHTML(){
+  const typeOpts = QR_TYPE_LABELS.map(([v, label]) =>
+    '<option value="' + v + '"' + (v === qrState.type ? " selected" : "") + ">" +
+    label + "</option>").join("");
+  const sizeOpts = [[512,"512 px (chat / screen)"],[1024,"1024 px (print — best)"],
+    [2048,"2048 px (poster)"]].map(([v, label]) =>
+    '<option value="' + v + '"' + (v === qrState.size ? " selected" : "") + ">" +
+    label + "</option>").join("");
+  return '<div class="field wide wm-editor" id="qrStudioRoot">' +
+    '<div class="note">Pick a type, fill the boxes — the code updates live and DodoFile ' +
+    'scan-checks it before you download. Everything is made on your device; nothing is uploaded.</div>' +
+    '<div class="wm-settings">' +
+      '<label>QR type<select id="qrType" aria-label="QR type">' + typeOpts + "</select></label>" +
+    "</div>" +
+    '<div class="wm-settings" id="qrFields"></div>' +
+    '<div class="wm-settings">' +
+      '<label>Code colour<input id="qrFg" type="color" value="' + qrState.fg + '" aria-label="QR colour"></label>' +
+      '<label>Background<input id="qrBg" type="color" value="' + qrState.bg + '" aria-label="QR background colour"></label>' +
+      '<label>Download size<select id="qrSize" aria-label="QR download size">' + sizeOpts + "</select></label>" +
+      '<label id="qrLogoWrap">Centre logo (optional)<input id="qrLogo" type="file" accept="image/*" aria-label="QR centre logo"></label>' +
+    "</div>" +
+    '<div class="wm-bar" id="qrLogoBar" hidden><span class="wm-hint">Centre logo added.</span>' +
+      '<button type="button" class="wm-btn" id="qrLogoRemove">Remove logo</button></div>' +
+    '<div style="text-align:center"><canvas id="qrCanvas" width="640" height="640" ' +
+    'aria-label="QR code preview" style="width:min(320px,100%);height:auto;border:1px solid var(--line);border-radius:14px;background:#fff"></canvas></div>' +
+    '<div id="qrPayloadLine" style="font-family:\'JetBrains Mono\',monospace;font-size:.8rem;color:var(--muted);text-align:center;word-break:break-all"></div>' +
+    '<div class="wm-status" id="qrStatus" aria-live="polite"></div>' +
+    '<div class="wm-bar"><button type="button" class="wm-btn wm-auto" id="qrPng">Download PNG</button>' +
+    '<button type="button" class="wm-btn" id="qrSvg">Download SVG</button>' +
+    '<button type="button" class="wm-btn" id="qrCopyImg">Copy image</button></div>' +
+    '<h3 style="margin:10px 0 0">Scan / decode a QR or barcode</h3>' +
+    '<div id="qrDrop" tabindex="0" role="button" aria-label="Drop or paste a QR photo here, or use the buttons" ' +
+    'style="border:1.5px dashed var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">' +
+      '<span class="wm-hint">Drop a photo here, paste a screenshot (Ctrl/⌘+V), or use a button:</span>' +
+      '<div class="wm-bar">' +
+        '<label class="wm-btn" style="display:inline-flex;align-items:center;cursor:pointer">Scan from photo' +
+        '<input id="qrScanFile" type="file" accept="image/*" class="sr-only" aria-label="Scan QR or barcode from photo"></label>' +
+        '<button type="button" class="wm-btn" id="qrCamStart">Scan with camera</button>' +
+        '<button type="button" class="wm-btn" id="qrCamStop" disabled>Stop camera</button>' +
+        '<button type="button" class="wm-btn" id="qrTorch" hidden aria-pressed="false">Torch</button>' +
+      "</div>" +
+    "</div>" +
+    '<div id="qrVideoWrap" hidden style="position:relative">' +
+      '<video id="qrVideo" playsinline muted style="width:100%;border-radius:14px;background:#000;display:block"></video>' +
+      '<div aria-hidden="true" style="position:absolute;inset:18% 22%;border:3px solid rgba(255,255,255,.9);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.25);pointer-events:none"></div>' +
+    "</div>" +
+    '<label style="font-weight:650">Decoded result' +
+    '<textarea id="qrResult" rows="3" readonly placeholder="What the scanned code contains will appear here" ' +
+    'style="width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit" aria-label="Decoded QR result"></textarea></label>' +
+    '<div class="wm-bar"><button type="button" class="wm-btn" id="qrCopyResult">Copy decoded text</button>' +
+    '<button type="button" class="wm-btn wm-auto" id="qrOpenResult" hidden>Open</button>' +
+    '<button type="button" class="wm-btn" id="qrRemake" hidden>Make a fresh QR from this</button></div>' +
+    '<p class="wm-hint">Printing? Keep strong contrast (dark code on a light background), ' +
+    'leave the white border around the code, and test-scan the printed copy once. ' +
+    'For UPI you only type the details — DodoFile never processes payments.</p></div>';
+}
+function qrRenderFields(){
+  const box = $("qrFields");
+  if (!box) return;
+  const type = qrState.type;
+  box.innerHTML = (QR_FIELD_DEFS[type] || []).map(f => {
+    const saved = qrVal(type, f.k);
+    let control;
+    if (f.select){
+      control = '<select data-qr-field="' + f.k + '" aria-label="' + qrEscAttr(f.label) + '">' +
+        f.select.map(([v, label]) => '<option value="' + v + '"' +
+          ((saved || f.select[0][0]) === v ? " selected" : "") + ">" + label + "</option>").join("") +
+        "</select>";
+    } else if (f.check){
+      control = '<span style="display:flex;align-items:center;gap:9px;font-weight:600;padding:11px 0">' +
+        '<input type="checkbox" data-qr-field="' + f.k + '" value="yes" aria-label="' + qrEscAttr(f.label) + '" style="width:22px;height:22px"' +
+        (saved === "yes" ? " checked" : "") + ">" + f.check + "</span>";
+    } else if (f.area){
+      control = '<textarea data-qr-field="' + f.k + '" rows="' + f.area + '" placeholder="' +
+        qrEscAttr(f.ph || "") + '" aria-label="' + qrEscAttr(f.label) + '" ' +
+        'style="padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;width:100%">' +
+        qrEscAttr(saved) + "</textarea>";
+    } else {
+      control = '<input data-qr-field="' + f.k + '" type="' + (f.type || "text") + '"' +
+        (f.step ? ' step="' + f.step + '"' : "") + (f.min != null ? ' min="' + f.min + '"' : "") +
+        ' value="' + qrEscAttr(saved) + '" placeholder="' + qrEscAttr(f.ph || "") +
+        '" autocomplete="off" aria-label="' + qrEscAttr(f.label) + '">';
+    }
+    return "<label>" + f.label + control +
+      (f.hint ? '<span class="wm-hint" style="font-weight:500">' + f.hint + "</span>" : "") +
+      "</label>";
+  }).join("");
+  box.querySelectorAll("[data-qr-field]").forEach(el => {
+    const save = () => {
+      qrState.values[type + ":" + el.dataset.qrField] =
+        el.type === "checkbox" ? (el.checked ? "yes" : "") : el.value;
+      qrScheduleBuild();
+    };
+    el.addEventListener("input", save);
+    el.addEventListener("change", save);
+  });
+  const logoWrap = $("qrLogoWrap");
+  if (logoWrap) logoWrap.style.display = type === "barcode" ? "none" : "";
+}
+function qrScheduleBuild(){
+  clearTimeout(qrState.debounce);
+  qrState.debounce = setTimeout(() => { qrBuild().catch(() => {}); }, 300);
+}
+async function qrLoadLib(){
+  if (typeof window.qrcode !== "function") await loadExternal(
     ["https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js",
      "https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"],
     () => typeof window.qrcode === "function", "QR");
-  const qr = window.qrcode(0, "M");
-  qr.addData(payload);
-  qr.make();
-  const count = qr.getModuleCount();
-  const size = 1024, quiet = 4, cell = size / (count + quiet * 2);
-  const canvas = $("qrCanvas");
-  canvas.width = size; canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = $("qrBg").value; ctx.fillRect(0, 0, size, size);
-  ctx.fillStyle = $("qrFg").value;
-  for (let r = 0; r < count; r++) for (let c = 0; c < count; c++)
-    if (qr.isDark(r, c))
-      ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
-  if (qrState.logo){
-    const logoSize = size * 0.2, pad = 14;
-    ctx.fillStyle = $("qrBg").value;
-    ctx.fillRect((size - logoSize) / 2 - pad, (size - logoSize) / 2 - pad,
-      logoSize + pad * 2, logoSize + pad * 2);
-    ctx.drawImage(qrState.logo, (size - logoSize) / 2, (size - logoSize) / 2, logoSize, logoSize);
-  }
-  let svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size + '">' +
-    '<rect width="' + size + '" height="' + size + '" fill="' + $("qrBg").value + '"/>' +
-    '<g fill="' + $("qrFg").value + '">';
-  for (let r = 0; r < count; r++) for (let c = 0; c < count; c++)
-    if (qr.isDark(r, c))
-      svg += '<rect x="' + ((c + quiet) * cell).toFixed(1) + '" y="' + ((r + quiet) * cell).toFixed(1) +
-        '" width="' + cell.toFixed(1) + '" height="' + cell.toFixed(1) + '"/>';
-  svg += "</g></svg>";
-  qrState.svg = svg;
-  xStatus("qrStatus", "QR ready — test-scan it with your phone before sharing/printing.");
-  return { canvas, svg, payload };
+  /* The library's default byte encoding mangles anything non-ASCII
+     (Hindi, ₹, emoji). Switch it to real UTF-8. */
+  if (window.qrcode.stringToBytesFuncs && window.qrcode.stringToBytesFuncs["UTF-8"])
+    window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs["UTF-8"];
 }
-async function qrDecodeCanvas(canvas){
+function qrLuminance(hex){
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return 0;
+  const n = parseInt(m[1], 16);
+  const ch = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * ch(n >> 16 & 255) + 0.7152 * ch(n >> 8 & 255) + 0.0722 * ch(n & 255);
+}
+function qrContrastWarning(fg, bg){
+  const lf = qrLuminance(fg), lb = qrLuminance(bg);
+  const ratio = (Math.max(lf, lb) + 0.05) / (Math.min(lf, lb) + 0.05);
+  if (lf > lb) return "Colours are inverted (light code on dark) — many phone cameras cannot read that. Swap them for a reliable scan.";
+  if (ratio < 3.5) return "Low contrast between code and background — phones may struggle to scan it. Darken the code or lighten the background.";
+  return "";
+}
+function qrSetDownloadEnabled(on){
+  ["qrPng","qrSvg","qrCopyImg"].forEach(id => { const b = $(id); if (b) b.disabled = !on; });
+}
+function qrShowPlaceholder(msg){
+  const canvas = $("qrCanvas");
+  if (!canvas) return;
+  canvas.width = 640; canvas.height = 640;
+  canvas.style.width = "min(320px,100%)";
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#f4f6fb"; ctx.fillRect(0, 0, 640, 640);
+  ctx.strokeStyle = "#b9c2d4"; ctx.lineWidth = 4; ctx.setLineDash([16, 12]);
+  ctx.strokeRect(70, 70, 500, 500); ctx.setLineDash([]);
+  ctx.fillStyle = "#5a6a86"; ctx.textAlign = "center";
+  ctx.font = "700 34px system-ui, sans-serif";
+  ctx.fillText("Your QR code", 320, 300);
+  ctx.fillText("will appear here", 320, 348);
+  ctx.font = "500 24px system-ui, sans-serif";
+  ctx.fillText("Fill the boxes above", 320, 400);
+  const line = $("qrPayloadLine"); if (line) line.textContent = "";
+  qrSetDownloadEnabled(false);
+  if (msg) xStatus("qrStatus", msg, "error");
+}
+function qrMaskedPayload(payload, type){
+  let shown = payload;
+  if (type === "wifi") shown = shown.replace(/;P:(?:\\.|[^;])*/i, ";P:••••••");
+  if (shown.length > 140) shown = shown.slice(0, 140) + "…";
+  return shown;
+}
+async function qrBuild(){
+  const canvas = $("qrCanvas");
+  if (!canvas) throw new Error("Open the QR tool first.");
+  const token = ++qrState.buildToken;
+  const type = ($("qrType") && $("qrType").value) || qrState.type;
+  qrState.type = type;
+  let payload;
+  try { payload = qrPayloadFrom(type, qrState.values); }
+  catch (e) { qrShowPlaceholder(e.message); throw e; }
+  qrState.payload = payload;
+  const fg = $("qrFg").value, bg = $("qrBg").value;
+  const target = +$("qrSize").value || 1024;
+  qrState.fg = fg; qrState.bg = bg; qrState.size = target;
+  const warn = qrContrastWarning(fg, bg);
+  let denseNote = "";
+  if (type === "barcode"){
+    await qrBuildBarcode(payload, fg, bg, target);
+  } else {
+    await qrLoadLib();
+    const levels = qrState.logo ? ["H","Q","M","L"] : ["Q","M","L"];
+    let qr = null;
+    for (const level of levels){
+      try {
+        const q = window.qrcode(0, level);
+        q.addData(payload); q.make(); qr = q; break;
+      } catch (e) { /* try a lower error-correction level */ }
+    }
+    if (!qr){
+      const bytes = new TextEncoder().encode(payload).length;
+      const err = new Error("That is too much for one QR code (" + bytes +
+        " bytes). Shorten it — a link to the full text works better.");
+      qrShowPlaceholder(err.message);
+      throw err;
+    }
+    const count = qr.getModuleCount(), quiet = 4, total = count + quiet * 2;
+    /* Whole-pixel modules only: fractional cells blur edges and are a
+       classic reason a printed QR refuses to scan. */
+    const cell = Math.max(1, Math.ceil(target / total)), size = cell * total;
+    canvas.width = size; canvas.height = size;
+    canvas.style.width = "min(320px,100%)";
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = fg;
+    let path = "";
+    for (let r = 0; r < count; r++) for (let c = 0; c < count; c++)
+      if (qr.isDark(r, c)){
+        ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
+        path += "M" + (c + quiet) + " " + (r + quiet) + "h1v1h-1z";
+      }
+    let logoSvg = "";
+    if (qrState.logo){
+      const box = Math.round(size * 0.22), pad = Math.max(8, cell);
+      ctx.fillStyle = bg;
+      ctx.fillRect((size - box) / 2 - pad, (size - box) / 2 - pad, box + pad * 2, box + pad * 2);
+      const iw = qrState.logo.naturalWidth || box, ih = qrState.logo.naturalHeight || box;
+      const s = Math.min(box / iw, box / ih);
+      ctx.drawImage(qrState.logo, (size - iw * s) / 2, (size - ih * s) / 2, iw * s, ih * s);
+      const lb = total * 0.22, lp = Math.max(0.6, lb * 0.09);
+      logoSvg = '<rect x="' + ((total - lb) / 2 - lp).toFixed(2) + '" y="' +
+        ((total - lb) / 2 - lp).toFixed(2) + '" width="' + (lb + lp * 2).toFixed(2) +
+        '" height="' + (lb + lp * 2).toFixed(2) + '" fill="' + bg + '"/>' +
+        (qrState.logoUrl ? '<image x="' + ((total - lb) / 2).toFixed(2) + '" y="' +
+          ((total - lb) / 2).toFixed(2) + '" width="' + lb.toFixed(2) + '" height="' +
+          lb.toFixed(2) + '" preserveAspectRatio="xMidYMid meet" href="' +
+          qrState.logoUrl + '"/>' : "");
+    }
+    qrState.svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + target + '" height="' +
+      target + '" viewBox="0 0 ' + total + " " + total + '">' +
+      '<rect width="' + total + '" height="' + total + '" fill="' + bg + '"/>' +
+      '<path d="' + path + '" fill="' + fg + '" shape-rendering="crispEdges"/>' +
+      logoSvg + "</svg>";
+    if (count >= 97)
+      denseNote = "This code is very dense — print it large (at least 4–5 cm) or shorten the content.";
+  }
+  if (token !== qrState.buildToken) return { canvas, svg: qrState.svg, payload };
+  const line = $("qrPayloadLine");
+  if (line) line.textContent = "Encodes: " + qrMaskedPayload(payload, type);
+  qrSetDownloadEnabled(true);
+  xStatus("qrStatus", "Checking that it scans…");
+  qrVerify(canvas, payload, type, token, [warn, denseNote].filter(Boolean).join(" "));
+  return { canvas, svg: qrState.svg, payload };
+}
+async function qrBuildBarcode(value, fg, bg, target){
+  await loadExternal(
+    ["https://cdn.jsdelivr.net/npm/jsbarcode@3.12.1/dist/JsBarcode.all.min.js",
+     "https://unpkg.com/jsbarcode@3.12.1/dist/JsBarcode.all.min.js"],
+    () => typeof window.JsBarcode === "function", "barcode");
+  const format = qrVal("barcode", "format") || "CODE128";
+  const opts = { format, lineColor: fg, background: bg, displayValue: true,
+    font: "monospace", fontSize: 30, textMargin: 6, margin: 18, height: 170, width: 3 };
+  const off = document.createElement("canvas");
+  try { window.JsBarcode(off, value, opts); }
+  catch (e) {
+    const err = new Error("That value is not valid for " +
+      format.replace("EAN","EAN-").replace("UPC","UPC-A").replace("CODE","Code ") +
+      " — check the digits/characters.");
+    qrShowPlaceholder(err.message);
+    throw err;
+  }
+  const canvas = $("qrCanvas");
+  const scale = Math.max(1, Math.round(target / off.width));
+  canvas.width = off.width * scale; canvas.height = off.height * scale;
+  canvas.style.width = "min(440px,100%)";
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+  const holder = document.createElement("div");
+  holder.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
+  const svgEl = holder.firstChild;
+  try {
+    window.JsBarcode(svgEl, value, opts);
+    qrState.svg = new XMLSerializer().serializeToString(svgEl);
+  } catch (e) { qrState.svg = ""; }
+}
+async function qrVerify(canvas, payload, type, token, extraWarn){
+  const done = (msg, kind) => {
+    if (token === qrState.buildToken) xStatus("qrStatus", msg, kind);
+  };
+  try {
+    const scale = Math.min(1, 900 / Math.max(canvas.width, canvas.height));
+    const copy = xCanvas(canvas.width * scale, canvas.height * scale);
+    const cctx = copy.getContext("2d");
+    cctx.imageSmoothingEnabled = false;
+    cctx.drawImage(canvas, 0, 0, copy.width, copy.height);
+    const found = await Promise.race([qrDecodeCanvas(copy),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("verify timeout")), 7000))]);
+    if (found && (found.text === payload ||
+        (type === "barcode" && found.text.startsWith(payload)))){
+      done("✓ Verified — this " + (type === "barcode" ? "barcode" : "QR") +
+        " scans back correctly (" + canvas.width + " × " + canvas.height + " px)." +
+        (extraWarn ? " ⚠ " + extraWarn : ""), extraWarn ? "error" : "info");
+    } else if (type === "barcode"){
+      done("Barcode ready (" + canvas.width + " × " + canvas.height +
+        " px). Test-scan it once before printing." +
+        (extraWarn ? " ⚠ " + extraWarn : ""), extraWarn ? "error" : "info");
+    } else {
+      done("⚠ This QR could not be verified by scanning it back. " +
+        (extraWarn || "Try removing the centre logo, shortening the content, or using darker colours."),
+        "error");
+    }
+  } catch (e) {
+    done("QR ready — test-scan it with your phone before sharing or printing." +
+      (extraWarn ? " ⚠ " + extraWarn : ""), extraWarn ? "error" : "info");
+  }
+}
+async function qrGetDetector(){
+  if (qrState.detector !== undefined) return qrState.detector;
+  qrState.detector = null;
   if ("BarcodeDetector" in window){
     try {
-      const detector = new window.BarcodeDetector({
-        formats:["qr_code","ean_13","ean_8","code_128","code_39","upc_a","upc_e","itf","codabar","data_matrix","pdf417","aztec"]
-      });
+      const want = ["qr_code","ean_13","ean_8","code_128","code_39","upc_a","upc_e",
+        "itf","codabar","data_matrix","pdf417","aztec"];
+      let formats = want;
+      if (window.BarcodeDetector.getSupportedFormats){
+        const supported = await window.BarcodeDetector.getSupportedFormats();
+        formats = want.filter(f => supported.includes(f));
+      }
+      qrState.detector = new window.BarcodeDetector(formats.length ? { formats } : undefined);
+    } catch (e) {
+      try { qrState.detector = new window.BarcodeDetector(); }
+      catch (e2) { qrState.detector = null; }
+    }
+  }
+  return qrState.detector;
+}
+async function qrDecodeCanvas(canvas){
+  const detector = await qrGetDetector();
+  if (detector){
+    try {
       const found = await detector.detect(canvas);
-      if (found.length)
-        return found.map(f => (f.format ? f.format + ": " : "") + f.rawValue).join("\n");
+      if (found && found.length)
+        return { text: found[0].rawValue, format: found[0].format || "qr_code" };
     } catch (e) { /* fall through to jsQR */ }
   }
-  await loadExternal(["https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"],
+  await loadExternal(
+    ["https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js",
+     "https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"],
     () => typeof window.jsQR === "function", "QR scanner");
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const result = window.jsQR(img.data, canvas.width, canvas.height);
-  return result ? result.data : "";
+  const result = window.jsQR(img.data, canvas.width, canvas.height,
+    { inversionAttempts: "attemptBoth" });
+  return result && result.data ? { text: result.data, format: "qr_code" } : null;
+}
+async function qrDecodeImage(img, w, h){
+  /* Several sizes: a small code in a big photo needs full resolution,
+     a huge code sometimes reads better shrunk. Then a mirrored copy
+     for selfie-camera photos. */
+  const caps = [2600, 1800, 1200, 800];
+  const tried = new Set();
+  for (const cap of caps){
+    const scale = Math.min(1, cap / Math.max(w, h));
+    const cw = Math.round(w * scale), ch = Math.round(h * scale);
+    const key = cw + "x" + ch;
+    if (tried.has(key)) continue;
+    tried.add(key);
+    const canvas = xCanvas(cw, ch);
+    canvas.getContext("2d").drawImage(img, 0, 0, cw, ch);
+    const found = await qrDecodeCanvas(canvas);
+    if (found) return found;
+  }
+  const scale = Math.min(1, 1400 / Math.max(w, h));
+  const flip = xCanvas(w * scale, h * scale);
+  const fctx = flip.getContext("2d");
+  fctx.translate(flip.width, 0); fctx.scale(-1, 1);
+  fctx.drawImage(img, 0, 0, flip.width, flip.height);
+  return qrDecodeCanvas(flip);
+}
+function qrResultKind(text){
+  if (/^WIFI:/i.test(text)) return "Wi-Fi network";
+  if (/^upi:\/\//i.test(text)) return "UPI payment";
+  if (/^BEGIN:VCARD/i.test(text)) return "Contact card";
+  if (/^geo:/i.test(text)) return "Location";
+  if (/^mailto:/i.test(text)) return "Email";
+  if (/^tel:/i.test(text)) return "Phone number";
+  if (/^(sms|smsto):/i.test(text)) return "SMS";
+  if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)/i.test(text)) return "WhatsApp chat";
+  if (/^https?:\/\//i.test(text) || /^www\./i.test(text)) return "Link";
+  return "Text";
+}
+function qrShowResult(text, format){
+  const box = $("qrResult");
+  if (box) box.value = text;
+  const kind = qrResultKind(text);
+  const fmtLabel = format && format !== "qr_code"
+    ? format.replace(/_/g, "-").toUpperCase() + " barcode" : "QR code";
+  xStatus("qrStatus", "Decoded " + fmtLabel + " — " + kind + ". Result below.");
+  let action = null;
+  const wifi = /^WIFI:/i.exec(text);
+  if (wifi){
+    const field = name => {
+      const m = new RegExp("(?:^|;)" + name + ":((?:\\\\.|[^;])*)", "i").exec(text);
+      return m ? m[1].replace(/\\(.)/g, "$1") : "";
+    };
+    const ssid = field("S"), pass = field("P");
+    if (pass) action = { label: "Copy Wi-Fi password (" + ssid + ")", copy: pass };
+    else if (ssid) action = { label: "Copy network name (" + ssid + ")", copy: ssid };
+  } else if (/^https?:\/\//i.test(text)) action = { label: "Open link", href: text };
+  else if (/^www\./i.test(text)) action = { label: "Open link", href: "https://" + text };
+  else if (/^tel:/i.test(text)) action = { label: "Call number", href: text };
+  else if (/^mailto:/i.test(text)) action = { label: "Write email", href: text };
+  else if (/^smsto:/i.test(text)){
+    const rest = text.slice(6), i = rest.indexOf(":");
+    action = { label: "Send SMS", href: "sms:" + (i < 0 ? rest :
+      rest.slice(0, i) + "?&body=" + encodeURIComponent(rest.slice(i + 1))) };
+  } else if (/^sms:/i.test(text)) action = { label: "Send SMS", href: text };
+  else if (/^upi:\/\//i.test(text)) action = { label: "Open in UPI app", href: text };
+  else if (/^geo:/i.test(text)){
+    const m = /^geo:(-?[\d.]+),(-?[\d.]+)/i.exec(text);
+    action = { label: "Open in maps", href: m
+      ? "https://www.google.com/maps/search/?api=1&query=" + m[1] + "," + m[2] : text };
+  } else if (/^BEGIN:VCARD/i.test(text))
+    action = { label: "Save contact (.vcf)", download: { text, name: "contact.vcf",
+      type: "text/vcard" } };
+  qrState.resultAction = action;
+  const openBtn = $("qrOpenResult");
+  if (openBtn){
+    openBtn.hidden = !action;
+    if (action) openBtn.textContent = action.label;
+  }
+  const remake = $("qrRemake");
+  if (remake) remake.hidden = !text;
+}
+async function qrScanImageFile(file){
+  if (!file) return;
+  if (file.type && !file.type.startsWith("image/") && !/\.(heic|heif)$/i.test(file.name || "")){
+    xStatus("qrStatus", "That is not an image. Choose a photo or screenshot of the code.", "error");
+    return;
+  }
+  xStatus("qrStatus", "Decoding on your device…");
+  try {
+    const { img, w, h } = await loadImageEl(file);
+    const found = await qrDecodeImage(img, w, h);
+    if (found) qrShowResult(found.text, found.format);
+    else xStatus("qrStatus",
+      "No QR/barcode found in that photo. Try a sharper, straighter, closer image with the whole code in frame.",
+      "error");
+  } catch (e) {
+    xStatus("qrStatus",
+      "That image could not be read here (HEIC photos sometimes fail). Try a JPG/PNG screenshot of the code.",
+      "error");
+  }
+}
+function qrStopCamera(){
+  try {
+    clearTimeout(qrState.scanTimer);
+    if (qrState.stream){
+      qrState.stream.getTracks().forEach(t => t.stop());
+      qrState.stream = null;
+    }
+    const wrap = $("qrVideoWrap"), video = $("qrVideo");
+    if (video) video.srcObject = null;
+    if (wrap) wrap.hidden = true;
+    const start = $("qrCamStart"), stop = $("qrCamStop"), torch = $("qrTorch");
+    if (start){ start.disabled = false; start.textContent = "Scan with camera"; }
+    if (stop) stop.disabled = true;
+    if (torch){ torch.hidden = true; torch.setAttribute("aria-pressed", "false"); }
+  } catch (e) { /* camera state is best-effort during page setup */ }
+}
+async function qrStartCamera(){
+  if (qrState.stream) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    xStatus("qrStatus", "Camera is not available in this browser. Use “Scan from photo” instead.", "error");
+    return;
+  }
+  const start = $("qrCamStart");
+  if (start){ start.disabled = true; start.textContent = "Starting camera…"; }
+  try {
+    qrState.stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" },
+        width: { ideal: 1280 }, height: { ideal: 960 } },
+      audio: false });
+  } catch (e) {
+    if (start){ start.disabled = false; start.textContent = "Scan with camera"; }
+    xStatus("qrStatus",
+      e && e.name === "NotFoundError" ? "No camera was found on this device. Use “Scan from photo” instead."
+      : e && e.name === "NotReadableError" ? "The camera is busy in another app. Close it and try again, or scan from a photo."
+      : "Camera permission was denied. Allow camera access, or use “Scan from photo” instead.",
+      "error");
+    return;
+  }
+  const video = $("qrVideo"), wrap = $("qrVideoWrap");
+  if (!video || !wrap){ qrStopCamera(); return; }
+  video.srcObject = qrState.stream;
+  wrap.hidden = false;
+  try { await video.play(); } catch (e) { /* frames may still arrive */ }
+  if (start) start.textContent = "Scanning…";
+  const stop = $("qrCamStop");
+  if (stop) stop.disabled = false;
+  const track = qrState.stream.getVideoTracks()[0];
+  const caps = track && track.getCapabilities ? track.getCapabilities() : {};
+  const torch = $("qrTorch");
+  if (torch && caps && caps.torch) torch.hidden = false;
+  xStatus("qrStatus", "Point the camera at a QR/barcode and hold steady…");
+  const tick = async () => {
+    if (!qrState.stream) return;
+    try {
+      if (video.videoWidth){
+        const scale = Math.min(1, 1280 / video.videoWidth);
+        const canvas = xCanvas(video.videoWidth * scale, video.videoHeight * scale);
+        canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+        const found = await qrDecodeCanvas(canvas);
+        if (found && qrState.stream){
+          if (navigator.vibrate) navigator.vibrate(80);
+          qrStopCamera();
+          qrShowResult(found.text, found.format);
+          const box = $("qrResult");
+          if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
+    } catch (e) { /* keep scanning */ }
+    if (qrState.stream) qrState.scanTimer = setTimeout(tick, 220);
+  };
+  tick();
 }
 function initQrStudio(){
   if (!$("qrCanvas")) return;
-  const stopCam = () => {
-    if (qrState.stream){ qrState.stream.getTracks().forEach(t => t.stop()); qrState.stream = null; }
-    clearInterval(qrState.scanTimer);
-    const video = $("qrVideo");
-    if (video){ video.hidden = true; video.srcObject = null; }
-    $("qrCamStop").disabled = true;
-  };
-  $("qrMake").addEventListener("click", async () => {
-    try { await qrBuild(); }
-    catch (e) { xStatus("qrStatus", e.message || "QR could not be made.", "error"); }
+  qrStopCamera();
+  if (!qrState.globalHooks){
+    qrState.globalHooks = true;
+    document.addEventListener("paste", e => {
+      if (!$("qrCanvas") || !currentTool ||
+          (currentTool.id !== "qr-studio" && currentTool.id !== "qr-generator")) return;
+      const file = e.clipboardData && Array.from(e.clipboardData.files || [])
+        .find(f => f.type.startsWith("image/"));
+      if (file){ e.preventDefault(); qrScanImageFile(file); }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) qrStopCamera();
+    });
+  }
+  $("qrType").value = qrState.type;
+  qrRenderFields();
+  const logoBar = $("qrLogoBar");
+  if (logoBar) logoBar.hidden = !qrState.logo;
+  $("qrType").addEventListener("change", e => {
+    qrState.type = e.target.value;
+    qrRenderFields();
+    qrBuild().catch(() => {});
   });
+  ["qrFg","qrBg","qrSize"].forEach(id =>
+    $(id).addEventListener("input", qrScheduleBuild));
+  $("qrLogo").addEventListener("change", async e => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      qrState.logo = (await loadImageEl(file)).img;
+      qrState.logoUrl = await new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+      if (logoBar) logoBar.hidden = false;
+      qrBuild().catch(() => {});
+    } catch (err) {
+      xStatus("qrStatus", "That logo image could not be read. Try a JPG or PNG.", "error");
+    }
+  });
+  $("qrLogoRemove").addEventListener("click", () => {
+    qrState.logo = null; qrState.logoUrl = "";
+    if (logoBar) logoBar.hidden = true;
+    qrBuild().catch(() => {});
+  });
+  const fileBase = () => qrState.type === "barcode" ? "dodofile-barcode" : "dodofile-qr";
   $("qrPng").addEventListener("click", async () => {
     try {
       const { canvas } = await qrBuild();
-      downloadBlob(await canvasBlob(canvas, "image/png"), "dodofile-qr.png");
-    } catch (e) { xStatus("qrStatus", e.message, "error"); }
+      const blob = await canvasBlob(canvas, "image/png");
+      if (!blob) throw new Error("PNG could not be made in this browser.");
+      await downloadBlob(blob, fileBase() + ".png");
+      xStatus("qrStatus", "PNG downloaded (" + canvas.width + " × " + canvas.height +
+        " px) — test-scan it once before printing.");
+    } catch (e) { xStatus("qrStatus", e.message || "Download failed.", "error"); }
   });
   $("qrSvg").addEventListener("click", async () => {
     try {
       const { svg } = await qrBuild();
-      downloadBlob(new Blob([svg], { type:"image/svg+xml" }), "dodofile-qr.svg");
-      if (qrState.logo) xStatus("qrStatus", "SVG downloaded (centre logo is in the PNG; SVG is the clean code).");
-    } catch (e) { xStatus("qrStatus", e.message, "error"); }
+      if (!svg) throw new Error("SVG is not available for this code — use the PNG.");
+      await downloadBlob(new Blob([svg], { type: "image/svg+xml" }), fileBase() + ".svg");
+      xStatus("qrStatus", "SVG downloaded — it stays sharp at any print size.");
+    } catch (e) { xStatus("qrStatus", e.message || "Download failed.", "error"); }
   });
-  $("qrLogo").addEventListener("change", async e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    qrState.logo = (await loadImageEl(file)).img;
-    try { await qrBuild(); } catch (err) { /* user can tap Make */ }
-  });
-  $("qrScanFile").addEventListener("change", async e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    xStatus("qrStatus", "Decoding on your device…");
+  $("qrCopyImg").addEventListener("click", async () => {
     try {
-      const { img, w, h } = await loadImageEl(file);
-      const scale = Math.min(1, 1600 / Math.max(w, h));
-      const canvas = xCanvas(w * scale, h * scale);
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      const text = await qrDecodeCanvas(canvas);
-      $("qrResult").value = text;
-      xStatus("qrStatus", text ? "Decoded — result below."
-        : "No QR/barcode found in that photo. Try a sharper, straighter, closer image.", text ? "info" : "error");
-    } catch (err) {
-      xStatus("qrStatus", "Decoding failed in this browser. Try a clearer QR photo.", "error");
-    }
+      const { canvas } = await qrBuild();
+      const blob = await canvasBlob(canvas, "image/png");
+      if (!blob || !navigator.clipboard || !window.ClipboardItem)
+        throw new Error("Copying images is not supported in this browser — download the PNG instead.");
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      xStatus("qrStatus", "QR image copied — paste it into any chat or document.");
+    } catch (e) { xStatus("qrStatus", e.message || "Copy failed.", "error"); }
+  });
+  $("qrScanFile").addEventListener("change", e => {
+    const file = e.target.files[0];
     e.target.value = "";
+    qrScanImageFile(file);
   });
-  $("qrCamStart").addEventListener("click", async () => {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      xStatus("qrStatus", "Camera is not available here. Use “Scan from photo” instead.", "error");
-      return;
-    }
+  const drop = $("qrDrop");
+  ["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => {
+    e.preventDefault(); drop.style.borderColor = "var(--teal)";
+  }));
+  ["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => {
+    e.preventDefault(); drop.style.borderColor = "";
+  }));
+  drop.addEventListener("drop", e => {
+    const file = e.dataTransfer && Array.from(e.dataTransfer.files || [])[0];
+    if (file) qrScanImageFile(file);
+  });
+  $("qrCamStart").addEventListener("click", qrStartCamera);
+  $("qrCamStop").addEventListener("click", () => {
+    qrStopCamera();
+    xStatus("qrStatus", "Camera stopped.");
+  });
+  $("qrTorch").addEventListener("click", async e => {
+    const track = qrState.stream && qrState.stream.getVideoTracks()[0];
+    if (!track) return;
+    const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
     try {
-      qrState.stream = await navigator.mediaDevices.getUserMedia({
-        video:{ facingMode:{ ideal:"environment" } }, audio:false });
-      const video = $("qrVideo");
-      video.srcObject = qrState.stream; video.hidden = false;
-      await video.play();
-      $("qrCamStop").disabled = false;
-      xStatus("qrStatus", "Point the camera at a QR/barcode…");
-      qrState.scanTimer = setInterval(async () => {
-        if (!video.videoWidth) return;
-        const canvas = xCanvas(video.videoWidth, video.videoHeight);
-        canvas.getContext("2d").drawImage(video, 0, 0);
-        try {
-          const text = await qrDecodeCanvas(canvas);
-          if (text){
-            $("qrResult").value = text;
-            xStatus("qrStatus", "Decoded — result below.");
-            stopCam();
-          }
-        } catch (e) { /* keep scanning */ }
-      }, 700);
-    } catch (e) {
-      xStatus("qrStatus", "Camera permission denied. Use “Scan from photo” instead.", "error");
-    }
+      await track.applyConstraints({ advanced: [{ torch: on }] });
+      e.currentTarget.setAttribute("aria-pressed", String(on));
+    } catch (err) { xStatus("qrStatus", "Torch is not available on this camera.", "error"); }
   });
-  $("qrCamStop").addEventListener("click", stopCam);
   $("qrCopyResult").addEventListener("click", async () => {
     const text = $("qrResult").value;
-    if (!text){ xStatus("qrStatus", "Nothing decoded yet.", "error"); return; }
-    try { await navigator.clipboard.writeText(text); xStatus("qrStatus", "Decoded text copied."); }
-    catch (e) { $("qrResult").select(); }
+    if (!text){ xStatus("qrStatus", "Nothing decoded yet — scan a code first.", "error"); return; }
+    try {
+      await navigator.clipboard.writeText(text);
+      xStatus("qrStatus", "Decoded text copied.");
+    } catch (e) {
+      $("qrResult").removeAttribute("readonly");
+      $("qrResult").select();
+      xStatus("qrStatus", "Press copy on the selected text.");
+    }
   });
-  qrBuild().catch(() => xStatus("qrStatus", "Fill the fields and tap Make QR code."));
+  $("qrOpenResult").addEventListener("click", async () => {
+    const action = qrState.resultAction;
+    if (!action) return;
+    if (action.href) window.open(action.href, "_blank", "noopener");
+    else if (action.copy){
+      try {
+        await navigator.clipboard.writeText(action.copy);
+        xStatus("qrStatus", "Copied: " + action.copy);
+      } catch (e) { xStatus("qrStatus", action.copy); }
+    } else if (action.download){
+      await downloadBlob(new Blob([action.download.text], { type: action.download.type }),
+        action.download.name);
+      xStatus("qrStatus", "Contact file downloaded — open it to save the contact.");
+    }
+  });
+  $("qrRemake").addEventListener("click", () => {
+    const text = $("qrResult").value;
+    if (!text) return;
+    const isLink = /^https?:\/\//i.test(text) || /^www\./i.test(text);
+    qrState.type = isLink ? "url" : "text";
+    qrState.values[qrState.type + ":" + (isLink ? "url" : "text")] = text;
+    $("qrType").value = qrState.type;
+    qrRenderFields();
+    qrBuild().catch(() => {});
+    $("qrCanvas").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  qrBuild().catch(() => {});
 }
 async function qrRun(){
   const { canvas, svg } = await qrBuild();
-  return [
-    { blob:await canvasBlob(canvas, "image/png"), name:"dodofile-qr.png", preview:true,
-      note:"1024 × 1024 QR PNG" },
-    { blob:new Blob([svg], { type:"image/svg+xml" }), name:"dodofile-qr.svg",
-      note:"Vector QR for print" }
-  ];
+  const base = qrState.type === "barcode" ? "dodofile-barcode" : "dodofile-qr";
+  const out = [{ blob: await canvasBlob(canvas, "image/png"), name: base + ".png",
+    preview: true, note: canvas.width + " × " + canvas.height + " px PNG" }];
+  if (svg) out.push({ blob: new Blob([svg], { type: "image/svg+xml" }),
+    name: base + ".svg", note: "Vector version for print" });
+  return out;
 }
 
 /* ---------- audio / video studio ---------- */
