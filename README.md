@@ -1,60 +1,56 @@
-# DodoFile 🦤
+# DodoFile
 
-**Your college buddy for every file.**
+**Every tool for every file.**
 
-DodoFile is a free, ad-free website with 110 PDF, image and file tools that run entirely in your browser. Files are never uploaded to a server — everything happens on your own device.
+I built DodoFile because I kept needing small file jobs done — merge a PDF, shrink a photo to an exact KB for an exam form, convert PNG to JPG — and every site I found wanted uploads, sign-ups, watermarks or payment. So this one does all of it in your browser. Your files never leave your device.
 
-## Live site
+## Try it live
 
-- **Main:** https://dodofile.vercel.app
-- **Mirror:** https://dodofile.manish-dhurandhar1.workers.dev
+**[dodofile.vercel.app](https://dodofile.vercel.app)** — just open it, no sign-up.
 
-Both serve the same site from this repository.
+Mirror: [dodofile.manish-dhurandhar1.workers.dev](https://dodofile.manish-dhurandhar1.workers.dev)
 
-## What's inside
+## What you can do
 
-- **PDF tools** — merge, split, compress, rotate, extract, reorder, watermark, page numbers, sign, redact, compare, edit and fill forms
-- **Office conversion** — PDF ↔ Word, Excel/PowerPoint → PDF, PDF → Excel, HTML/Markdown → PDF
-- **Image tools** — image to PDF, PDF to JPG/PNG, format conversion, resize/compress to exact KB, crop, filters, collage, background remover, HEIC → JPG
-- **Exam & form presets** — photo/signature sizes for CAT, SSC, IBPS, SBI, RBI, UPSC, RRB, JEE, NEET, CUET, UGC NET, GATE, CTET and custom sizes for any country
-- **Scan & OCR** — document scanner, OCR (English, Hindi and more), scan → OCR → Word → PDF workflow
-- **Video & audio** — trim, merge, captions, GIF conversion and more
-- **Everyday utilities** — QR/barcode studio, resume builder, JSON/CSV tools, calculators, ZIP/unzip, batch centre and more
+110 tools, grouped so you can find things fast:
 
-## Features
+- **PDF** — merge, split, compress, rotate, extract, reorder, watermark, page numbers, sign, redact, compare, edit and fill forms
+- **Format converter** — PDF ↔ Word, Excel/PowerPoint → PDF, PDF → Excel, image ↔ PDF, PNG ↔ JPG and more
+- **Images** — resize/compress to exact KB, crop, filters, collage, background remover, HEIC → JPG
+- **Exam & form presets** — custom size first, then JEE, NEET, SSC, CUET, UPSC, CAT and other exam photo/signature sizes
+- **Scan & OCR** — document scanner and OCR in English, Hindi and more
+- **Video & audio** — trim, merge, captions, GIF conversion
+- **Everyday stuff** — QR codes, resume builder, JSON/CSV tools, calculators, ZIP/unzip, batch jobs
 
-- 100% free, no ads, no sign-up, no daily limits
-- Browser-local processing — your files stay on your device
-- Works on phone and computer, installable as an app (PWA)
-- 12 languages with automatic detection, light/dark mode
-- Search-first homepage: type what you need, tap, done
+Search by what you want to do ("png to jpg", "neet photo", "sign pdf") or browse by category.
 
-## Privacy & security
+## Why browser-local
 
-- No file uploads: documents are opened, processed and saved inside your browser tab
-- No accounts, no passwords, no tracking of file names or contents
-- This repository contains no API keys, tokens or secrets — only the public site
-- Heavy engines load lazily from public CDNs only when a tool needs them
+- Files are opened, processed and saved inside your browser tab — nothing is uploaded
+- No account, no password, no daily limit, no watermark
+- Works on phone and computer, can be installed as an app
+- 12 languages, light/dark mode
+
+One honest note: Office conversion and OCR run on your device and rebuild the layout cleanly, so results may not be pixel-identical to Microsoft Office.
 
 ## Run it yourself
 
-DodoFile is a static site. Serve `index.html` with any static host:
+It's a static site — one `index.html`, no build step:
 
 ```bash
 npx serve .
 ```
 
-Or deploy free on Vercel / Cloudflare with no build command.
+Or deploy it free on Vercel / Cloudflare. Heavy engines load from public CDNs only when a tool needs them. There are no API keys or secrets in this repo.
 
-## Support & contact
+## Support
 
-If DodoFile saved your time, you can support its development:
-[buymeacoffee.com/manishdhurandhar](https://buymeacoffee.com/manishdhurandhar)
+DodoFile is free for everyone. If it saved your time, you can
+[buy me a coffee](https://buymeacoffee.com/manishdhurandhar).
 
-Bug reports, new tool requests, feedback and advertising enquiries: use the
-**Mail us** / **Advertise here** buttons on the site, or write to
-manish.dhurandhar1@gmail.com.
+Found a bug, want a new tool, or want to advertise? Use the **Mail us** /
+**Advertise here** buttons on the site, or write to manish.dhurandhar1@gmail.com.
 
 ## Licence
 
-Open source. Third-party libraries keep their own licences; notices are included in the code.
+Open source. Third-party libraries keep their own licences; notices are in the code.
