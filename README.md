@@ -4,6 +4,13 @@
 
 DodoFile is a free, ad-free website with 110 PDF, image and file tools that run entirely in your browser. Files are never uploaded to a server — everything happens on your own device.
 
+## Live site
+
+- **Main:** https://dodofile.vercel.app
+- **Mirror:** https://dodofile.manish-dhurandhar1.workers.dev
+
+Both serve the same site from this repository.
+
 ## What's inside
 
 - **PDF tools** — merge, split, compress, rotate, extract, reorder, watermark, page numbers, sign, redact, compare, edit and fill forms
@@ -16,11 +23,18 @@ DodoFile is a free, ad-free website with 110 PDF, image and file tools that run 
 
 ## Features
 
-- 100% free, no ads, no sign-up
+- 100% free, no ads, no sign-up, no daily limits
 - Browser-local processing — your files stay on your device
 - Works on phone and computer, installable as an app (PWA)
 - 12 languages with automatic detection, light/dark mode
 - Search-first homepage: type what you need, tap, done
+
+## Privacy & security
+
+- No file uploads: documents are opened, processed and saved inside your browser tab
+- No accounts, no passwords, no tracking of file names or contents
+- This repository contains no API keys, tokens or secrets — only the public site
+- Heavy engines load lazily from public CDNs only when a tool needs them
 
 ## Run it yourself
 
@@ -30,14 +44,16 @@ DodoFile is a static site. Serve `index.html` with any static host:
 npx serve .
 ```
 
-Or deploy free on Cloudflare Pages / Vercel / GitHub Pages with no build command.
+Or deploy free on Vercel / Cloudflare with no build command.
 
-## Support
+## Support & contact
 
 If DodoFile saved your time, you can support its development:
 [buymeacoffee.com/manishdhurandhar](https://buymeacoffee.com/manishdhurandhar)
 
-Bug reports, new tool requests and feedback: use the **Mail us** button on the site.
+Bug reports, new tool requests, feedback and advertising enquiries: use the
+**Mail us** / **Advertise here** buttons on the site, or write to
+manish.dhurandhar1@gmail.com.
 
 ## Licence
 

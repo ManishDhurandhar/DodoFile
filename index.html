@@ -32,8 +32,6 @@ window.SITE_CONFIG = {
   "siteTagline": "Your college buddy for every file",
   "defaultLanguage": "auto",
   "buyMeACoffeeUsername": "manishdhurandhar",
-  "recentSupporters": [],
-  "supportersJsonUrl": "data:application/json;base64,ewogICJyZWNlbnRTdXBwb3J0ZXJzIjogW10KfQo=",
   "cloudflareToken": "",
   "gaMeasurementId": "",
   "githubUsername": "",
@@ -449,22 +447,10 @@ window.SITE_CONFIG = {
   .support-note{font-size:.86rem!important;margin-top:10px!important}
   .support-trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
   .support-trust span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:650;color:var(--muted)}
-  .supporters-wall{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
-  .supporters-wall h3{font-size:1.12rem}
-  .supporters-wall>p{color:var(--muted);font-size:.92rem;margin:5px 0 13px}
-  .supporter-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .supporter{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
-  .supporter-rank{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--red);flex:none}
-  .supporter-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;
-    background:color-mix(in srgb,var(--teal) 16%,var(--surface));color:var(--teal);font-weight:850}
-  .supporter-name{font-weight:750;overflow-wrap:anywhere}
-  .support-empty{border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);background:color-mix(in srgb,var(--surface) 72%,transparent)}
-  .support-empty b{color:var(--ink)}
   @media (max-width:760px){
     .support-panel{padding:18px}
     .support-grid{grid-template-columns:1fr}
     .support-option{padding:0}
-    .supporter-list{grid-template-columns:1fr}
   }
   .promo-slot[hidden]{display:none}
   .promo-slot{margin:22px 0 4px;background:var(--surface);border:1px dashed var(--amber);border-radius:14px;padding:13px 18px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
@@ -685,6 +671,48 @@ window.SITE_CONFIG = {
     text-decoration:none;font-weight:800;border-radius:13px;padding:12px 14px;overflow-wrap:anywhere;text-align:center}
   .advertise-email-btn:hover{border-color:var(--teal);color:var(--teal)}
   .advertise-email-btn svg{flex:none}
+
+  .ad-plans-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:26px 0 4px}
+  .ad-plans-head h3{font-size:1.25rem;margin:0}
+  .ad-plans-head span{color:var(--amber);font-weight:850;font-size:.92rem}
+  .ad-plans-sub{color:var(--muted);margin:0 0 16px;max-width:72ch}
+  .ad-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .ad-plan{position:relative;display:flex;flex-direction:column;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:18px;padding:20px 18px 18px}
+  .ad-plan:hover{border-color:color-mix(in srgb,var(--amber) 65%,var(--line))}
+  .ad-plan.popular{border:2px solid var(--amber);
+    background:linear-gradient(160deg,color-mix(in srgb,var(--amber) 10%,var(--surface)),var(--surface) 55%)}
+  .ad-plan-tag{position:absolute;top:-11px;inset-inline-start:16px;background:var(--amber);color:#fff;
+    border-radius:999px;padding:2px 11px;font-size:.74rem;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
+  :root[data-theme="dark"] .ad-plan-tag{color:#1a1206}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ad-plan-tag{color:#1a1206}}
+  .ad-plan-duration{font-size:1.12rem;font-weight:850;line-height:1.25}
+  .ad-plan-duration small{display:block;color:var(--muted);font-size:.86rem;font-weight:700;margin-top:2px}
+  .ad-plan-price{font-size:2rem;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:12px 0 2px}
+  .ad-plan-price small{font-size:.92rem;font-weight:750;color:var(--muted);letter-spacing:0}
+  .ad-plan-rate{color:var(--teal);font-weight:800;font-size:.9rem;margin:0 0 8px}
+  .ad-plan p{color:var(--muted);margin:0 0 16px;font-size:.94rem;line-height:1.5}
+  .ad-plan-book{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-height:50px;border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:850;
+    background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);text-align:center}
+  .ad-plan-book:hover{border-color:var(--amber);color:var(--amber)}
+  .ad-plan.popular .ad-plan-book{background:var(--red);border-color:var(--red);color:#fff}
+  .ad-plan.popular .ad-plan-book:hover{background:var(--red-dark);color:#fff}
+  .ad-plan-book:focus-visible{outline:3px solid color-mix(in srgb,var(--amber) 55%,transparent);outline-offset:2px}
+  .ad-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+  .ad-note{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .ad-note b{display:block;margin-bottom:5px}
+  .ad-note p{color:var(--muted);margin:0;font-size:.93rem;line-height:1.55}
+  .ad-fineprint{color:var(--muted);font-size:.9rem;margin:16px 0 0;line-height:1.6;max-width:78ch}
+  @media (max-width:900px){.ad-plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){
+    .ad-plans{grid-template-columns:1fr 1fr;gap:10px}
+    .ad-plan{padding:17px 14px 14px}
+    .ad-plan-price{font-size:1.55rem}
+    .ad-plan p{font-size:.88rem}
+    .ad-notes{grid-template-columns:1fr}
+  }
+  @media (max-width:380px){.ad-plans{grid-template-columns:1fr}}
   @media (max-width:760px){
     .advertise-panel{grid-template-columns:1fr;padding:17px;gap:15px}
   }
@@ -786,6 +814,12 @@ window.SITE_CONFIG = {
   .mail-option span.mail-option-sub{display:block;color:var(--muted);font-size:.9rem;line-height:1.4}
   .mail-option .mail-go{margin-inline-start:auto;font-weight:850;color:var(--teal);flex:none}
 
+  /* advertising details sheet: opens on Advertise click, like Mail */
+  .advertise-sheet .mail-panel{width:min(920px,100%);padding-top:0}
+  .advertise-head{position:sticky;top:0;z-index:3;margin:0 -20px;
+    padding:20px 20px 12px;background:var(--surface);border-radius:24px 24px 0 0}
+  .advertise-sheet .sub{color:var(--muted);max-width:44rem;margin:0 0 18px}
+
   /* ---------- compact mobile homepage ---------- */
   @media (max-width:760px){
     .brandbar-inner{padding:7px 12px;gap:7px}
@@ -847,7 +881,6 @@ window.SITE_CONFIG = {
     .amount-row{gap:7px}
     .amount-btn{padding:8px 12px;min-height:44px}
     .support-trust{display:none}
-    .supporters-wall{margin-top:16px;padding-top:14px}
     .jump-links{gap:7px}
     .jump-links a{padding:9px 13px;font-size:.88rem}
     .fold-toggle{display:inline-flex;align-items:center;gap:6px;float:right;min-height:42px;
@@ -899,7 +932,7 @@ window.SITE_CONFIG = {
     <h1 data-i18n="finderTitle">What do you need to do?</h1>
     <p class="start-line"><span data-i18n="brandTagline">Your college buddy for every file</span> · <span data-i18n="chipFree">Free forever</span> · <span data-i18n="filesStay">Files stay on your device</span></p>
     <div class="start-coffee"><a class="coffee-btn coffee-link" href="https://www.buymeacoffee.com/manishdhurandhar" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.8h10v2H7z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 4.8h12.8v2.4H5.6z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 7.2h11.2l-1.1 12.6a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6.4 7.2Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 11h10.4l-.4 5H7.2L6.8 11Z" fill="#ffdd00" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n="coffee">Buy me a coffee</span></a><button type="button" class="mail-btn" id="mailBtn" aria-haspopup="dialog" aria-controls="mailSheet" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Mail us</span></button></div>
-    <a class="advertise-here" href="mailto:manish.dhurandhar1@gmail.com?subject=%5BDodoFile%5D%20Advertising%20enquiry&amp;body=Hi%20developer%2C%0A%0AI%20am%20interested%20in%20advertising%20on%20DodoFile.%0A%0AProduct%2Fservice%3A%20%0APreferred%20placement%20period%3A%20%0A%0AThanks!" aria-label="Advertise here — email manish.dhurandhar1@gmail.com about advertising on DodoFile">
+    <a class="advertise-here" href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise here — see advertising plans and pricing">
       <span class="advertise-here-badge" data-i18n="advertiseBadge">Sponsorship</span>
       <span class="advertise-here-copy"><b data-i18n="advertiseHereTitle">Your advertisement will show up here</b><span class="advertise-here-cta" data-i18n="advertiseHereCta">Advertise here</span></span>
       <span class="advertise-here-arrow" aria-hidden="true">→</span>
@@ -1087,61 +1120,8 @@ window.SITE_CONFIG = {
 
   <section class="block support-section" id="support" aria-labelledby="supportTitle">
     <h2 id="supportTitle">Support DodoFile</h2>
-    <p class="sub" id="supportIntro">DodoFile is free for everyone, with no account required. If DodoFile has saved you time, you may choose to support hosting, development and new tools through Buy Me a Coffee. Support is a voluntary contribution to the project, not a charitable donation, and no tax deduction is offered.</p>
     <div class="support-panel">
-      <div class="support-grid">
-        <div class="support-option">
-          <div class="support-kicker">Voluntary support</div>
-          <h3>Buy Me a Coffee</h3>
-          <p>Select a preset or enter a custom amount in US dollars. Payment is completed securely on Buy Me a Coffee.</p>
-          <div class="amount-row" role="group" aria-label="Buy Me a Coffee preset amounts">
-            <button type="button" class="amount-btn" data-coffee-preset data-count="1" data-amount="5" aria-pressed="true">1 coffee · $5</button>
-            <button type="button" class="amount-btn" data-coffee-preset data-count="3" data-amount="15" aria-pressed="false">3 coffees · $15</button>
-            <button type="button" class="amount-btn" data-coffee-preset data-count="5" data-amount="25" aria-pressed="false">5 coffees · $25</button>
-          </div>
-          <div class="custom-amount">
-            <div class="field"><label for="coffeeCustomAmount">Or enter your own amount (USD)<input id="coffeeCustomAmount" type="number" min="1" max="10000" step="1" inputmode="decimal" placeholder="e.g. 10"></label></div>
-          </div>
-          <p class="support-summary" id="coffeeSummary" aria-live="polite">Selected: 1 coffee · $5</p>
-          <a class="support-cta coffee" id="bmcSupportBtn" href="https://www.buymeacoffee.com/manishdhurandhar" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.8h10v2H7z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 4.8h12.8v2.4H5.6z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 7.2h11.2l-1.1 12.6a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6.4 7.2Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 11h10.4l-.4 5H7.2L6.8 11Z" fill="#ffdd00" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n="coffee">Buy me a coffee</span></a>
-          <p class="support-note" id="bmcSupportNote">You will complete your contribution on Buy Me a Coffee. Please confirm the amount there before paying.</p>
-        </div>
-      </div>
-
-      <div class="support-trust" aria-label="Support safety">
-        <span>Payment on Buy Me a Coffee</span><span>No account required</span><span>Voluntary support</span><span>Tools remain free</span>
-      </div>
-
-      <div class="supporters-wall" aria-labelledby="recentSupportersTitle">
-        <h3 id="recentSupportersTitle">Recent supporters</h3>
-        <p>Supporters who have chosen to be recognised are listed here. Contribution amounts are not displayed.</p>
-        <ol class="supporter-list" id="recentSupportersList"></ol>
-        <div class="support-empty" id="recentSupportersEmpty"><b>Supporter recognition will appear here.</b> Names are published only with permission.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block advertise-section" id="advertise" aria-labelledby="advertiseTitle">
-    <h2 id="advertiseTitle">Advertise with us</h2>
-    <p class="sub">Reach students and professionals who use DodoFile for everyday PDF, image and file tasks. A single, clearly labelled promoted placement is available.</p>
-    <div class="advertise-panel">
-      <div>
-        <span class="advertise-status"><span class="dot" aria-hidden="true"></span>Promoted placement · Available</span>
-        <h3>A clear placement for relevant products and services.</h3>
-        <p>Your promotion is presented as one clearly labelled <b>“Promoted”</b> link, separate from DodoFile’s tools. The tools remain free and uninterrupted for every visitor.</p>
-        <ul class="advertise-points">
-          <li><b>Audience fit:</b> courses, exam preparation, student and professional products, and useful services.</li>
-          <li><b>Transparent placement:</b> every promotion is labelled, with terms agreed in writing before publication.</li>
-          <li><b>Simple process:</b> share your product, destination link and preferred duration to begin.</li>
-        </ul>
-      </div>
-      <div class="advertise-contact">
-        <h3>Advertising enquiries</h3>
-        <p>To discuss availability, pricing and duration, please get in touch with details of your product and preferred placement period.</p>
-        <a class="advertise-cta" href="mailto:manish.dhurandhar1@gmail.com?subject=%5BDodoFile%5D%20Advertising%20enquiry&amp;body=Hi%20developer%2C%0A%0AI%20am%20interested%20in%20advertising%20on%20DodoFile.%0A%0AProduct%2Fservice%3A%20%0APreferred%20placement%20period%3A%20%0A%0AThanks!" aria-label="Advertise with us — email manish.dhurandhar1@gmail.com">Advertise with us — email us</a>
-        <a class="advertise-email-btn" href="https://manishdhurandhar.vercel.app/" target="_blank" rel="noopener noreferrer">Developer&rsquo;s portfolio <span aria-hidden="true">↗</span></a>
-        <a class="advertise-url" href="mailto:manish.dhurandhar1@gmail.com">manish.dhurandhar1@gmail.com</a>
-      </div>
+      <a class="support-cta coffee" id="bmcSupportBtn" href="https://www.buymeacoffee.com/manishdhurandhar" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.8h10v2H7z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 4.8h12.8v2.4H5.6z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 7.2h11.2l-1.1 12.6a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6.4 7.2Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 11h10.4l-.4 5H7.2L6.8 11Z" fill="#ffdd00" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n="coffee">Buy me a coffee</span></a>
     </div>
   </section>
 
@@ -1175,7 +1155,7 @@ window.SITE_CONFIG = {
 
   <div class="jump-links" style="margin-top:26px">
     <a class="coffee-btn" href="#support">Support DodoFile ↓</a>
-    <a href="mailto:manish.dhurandhar1@gmail.com?subject=%5BDodoFile%5D%20Advertising%20enquiry&amp;body=Hi%20developer%2C%0A%0AI%20am%20interested%20in%20advertising%20on%20DodoFile.%0A%0AProduct%2Fservice%3A%20%0APreferred%20placement%20period%3A%20%0A%0AThanks!" aria-label="Advertise with us — email manish.dhurandhar1@gmail.com">Advertise with us</a>
+    <a href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise with us — opens advertising plans and pricing">Advertise with us</a>
     <a class="alt" href="#contact">Mail us ↓</a>
     <a class="alt" href="#languages" data-i18n="languagesLink">Languages ↓</a>
   </div>
@@ -1213,7 +1193,6 @@ window.SITE_CONFIG = {
     <details class="faq"><summary>Do I need an account to use DodoFile?</summary><p>No. There is no sign-up and no account — open a tool, add your file, download the result. Because the work happens on your own device, DodoFile stays free with no daily limit.</p></details>
     <details class="faq"><summary>How is my privacy protected?</summary><p>Files are processed in your browser and are never uploaded. Basic, anonymous usage statistics may include page visits, country, device type and referring site. File names and document contents are never collected, and personal data is not sold.</p></details>
     <details class="faq"><summary>Will DodoFile remain responsive during busy periods?</summary><p>Yes. Every tool runs on your own phone or computer, so your work is not affected by other visitors or a shared usage limit.</p></details>
-    <details class="faq"><summary>How can I support DodoFile?</summary><p>You can support DodoFile through <a href="https://www.buymeacoffee.com/manishdhurandhar" target="_blank" rel="noopener">Buy Me a Coffee</a> in the <a href="#support">Support DodoFile</a> section, with preset and custom amounts. Support helps cover hosting, development and new tools; it is a voluntary contribution to the project, not a charitable donation, and no tax deduction is offered. Payment is completed on Buy Me a Coffee.</p></details>
     <details class="faq"><summary>How do I report a bug or request a new tool?</summary><p>Tap <b>Report a bug</b>, <b>Request a new tool</b>, or <b>Feedback</b> in the <a href="#contact">Mail us</a> section — your mail opens addressed to the developer, already written. Just edit it and press send.</p></details>
     <details class="faq"><summary>Which open-source libraries does DodoFile use?</summary><p>DodoFile is built with established open-source libraries, including pdf-lib, Mozilla PDF.js and JSZip, together with specialist libraries for OCR, document conversion, QR codes and image processing. Each library loads only when a tool requires it.</p></details>
   </section>
@@ -1292,6 +1271,94 @@ window.SITE_CONFIG = {
     </div>
   </div>
 </div>
+<div class="mail-sheet advertise-sheet" id="advertiseSheet" hidden>
+  <div class="mail-panel" role="dialog" aria-modal="true" aria-labelledby="advertiseTitle">
+    <div class="mail-head advertise-head">
+      <h2 id="advertiseTitle">Advertise with us</h2>
+      <button type="button" class="mail-close" id="advertiseSheetClose" aria-label="Close advertising details">✕</button>
+    </div>
+    <p class="sub">Reach students and professionals who use DodoFile for everyday PDF, image and file tasks. One clearly labelled promoted placement is available — pick how long you want it for.</p>
+    <div class="advertise-panel">
+      <div>
+        <span class="advertise-status"><span class="dot" aria-hidden="true"></span>Promoted placement · Available</span>
+        <h3>Your advertisement, right where every visitor lands.</h3>
+        <p>Your promotion takes the <b>sponsorship strip on the homepage</b> — just under the coffee and mail buttons, above the search box, the first thing every visitor sees. It is always labelled <b>“Sponsorship”</b>, and only <b>one advertiser</b> runs at a time: the strip is yours alone for the hours or days you book, with no rotation.</p>
+        <ul class="advertise-points">
+          <li><b>Audience fit:</b> courses, exam preparation, student and professional products, and useful services.</li>
+          <li><b>Simple creative:</b> one line of text and your link — we set it up for you.</li>
+          <li><b>Tools stay free:</b> no pop-ups, no interruptions for visitors, ever.</li>
+        </ul>
+      </div>
+      <div class="advertise-contact">
+        <h3>Advertising enquiries</h3>
+        <p>Pick a plan below and your mail opens addressed to us with the plan already written — just add your product and press send. Questions first? Email us the same way.</p>
+        <a class="advertise-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+enquiry&amp;body=Hi+developer%2C%0A%0AI+am+interested+in+advertising+on+DodoFile.%0A%0AProduct%2Fservice%3A+%0APreferred+plan+%286+hours+%2F+12+hours+%2F+24+hours+%2F+3+days+%2F+7+days+%2F+30+days%29%3A+%0AWebsite+%2F+destination+link%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Advertise with us — email manish.dhurandhar1@gmail.com, opens your mail ready to edit and send">Advertise with us — email us</a>
+        <a class="advertise-email-btn" href="https://manishdhurandhar.vercel.app/" target="_blank" rel="noopener noreferrer">Developer&rsquo;s portfolio <span aria-hidden="true">↗</span></a>
+        <a class="advertise-url" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+enquiry&amp;body=Hi+developer%2C%0A%0AI+am+interested+in+advertising+on+DodoFile.%0A%0AProduct%2Fservice%3A+%0APreferred+plan+%286+hours+%2F+12+hours+%2F+24+hours+%2F+3+days+%2F+7+days+%2F+30+days%29%3A+%0AWebsite+%2F+destination+link%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Email manish.dhurandhar1@gmail.com — opens your mail ready to edit and send">manish.dhurandhar1@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="ad-plans-head">
+      <h3>Plans &amp; pricing</h3>
+      <span>Launch pricing — introductory rates</span>
+    </div>
+    <p class="ad-plans-sub">Every plan includes the full homepage sponsorship strip, labelled “Sponsorship”, linking straight to your website. Longer plans cost less per day. Prices are in Indian rupees (₹); international sponsors can pay the equivalent in USD — just mention it in your email.</p>
+    <div class="ad-plans">
+      <div class="ad-plan">
+        <div class="ad-plan-duration">6 hours<small>A quick test run</small></div>
+        <div class="ad-plan-price">₹99 <small>total</small></div>
+        <p class="ad-plan-rate">₹16.50 / hour</p>
+        <p>Try the placement for an evening — a sale, a live class, a launch hour.</p>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+6+hours+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+6+hours+-+Rs.+99+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 6 hours advertising plan for ₹99 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 6 hours <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ad-plan">
+        <div class="ad-plan-duration">12 hours<small>Half a day</small></div>
+        <div class="ad-plan-price">₹179 <small>total</small></div>
+        <p class="ad-plan-rate">₹14.92 / hour</p>
+        <p>Cover the full study-and-work stretch of one busy day.</p>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+12+hours+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+12+hours+-+Rs.+179+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 12 hours advertising plan for ₹179 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 12 hours <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ad-plan popular">
+        <span class="ad-plan-tag">Most popular</span>
+        <div class="ad-plan-duration">24 hours<small>1 full day</small></div>
+        <div class="ad-plan-price">₹299 <small>total</small></div>
+        <p class="ad-plan-rate">₹12.46 / hour</p>
+        <p>A complete day on the homepage, from morning to midnight traffic.</p>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+24+hours+%281+day%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+24+hours+%281+day%29+-+Rs.+299+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 24 hours (1 day) advertising plan for ₹299 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 24 hours <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ad-plan">
+        <div class="ad-plan-duration">3 days<small>72 hours</small></div>
+        <div class="ad-plan-price">₹749 <small>total</small></div>
+        <p class="ad-plan-rate">₹250 / day</p>
+        <p>A long weekend of visibility — good for admissions and offers.</p>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+3+days+%2872+hours%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+3+days+%2872+hours%29+-+Rs.+749+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 3 days (72 hours) advertising plan for ₹749 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 3 days <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ad-plan">
+        <span class="ad-plan-tag">Launch week</span>
+        <div class="ad-plan-duration">7 days<small>1 full week</small></div>
+        <div class="ad-plan-price">₹1,499 <small>total</small></div>
+        <p class="ad-plan-rate">₹214 / day</p>
+        <p>A whole week in front of students and professionals, every day.</p>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+7+days+%281+week%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+7+days+%281+week%29+-+Rs.+1%2C499+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 7 days (1 week) advertising plan for ₹1,499 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 7 days <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ad-plan">
+        <span class="ad-plan-tag">Best value</span>
+        <div class="ad-plan-duration">30 days<small>1 full month</small></div>
+        <div class="ad-plan-price">₹3,999 <small>total</small></div>
+        <p class="ad-plan-rate">₹133 / day</p>
+        <p>Always there for a month — the lowest daily rate we offer.</p>
+        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+30+days+%281+month%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0APlan%3A+30+days+%281+month%29+-+Rs.+3%2C999+%28launch+pricing%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 30 days (1 month) advertising plan for ₹3,999 — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 30 days <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="ad-notes">
+      <div class="ad-note"><b>1 · Pick a plan &amp; email us</b><p>Tap “Book” on any plan. Your mail opens with the plan filled in — add your product, your link and the line of text you want shown.</p></div>
+      <div class="ad-note"><b>2 · We confirm the slot</b><p>We reply confirming availability, your start date and time (IST), and how to pay. Nothing is charged on this page.</p></div>
+      <div class="ad-note"><b>3 · Your ad goes live</b><p>Your strip appears on the homepage for exactly the hours or days you booked, and we email you when it starts and ends.</p></div>
+    </div>
+    <p class="ad-fineprint">Launch pricing is introductory while DodoFile grows and may change for future bookings; the price in your confirmation email is the price you pay. Need a different duration, or a recurring slot every week? Email us and we will work it out. We only accept promotions that are relevant and safe for students — no gambling, no misleading claims, nothing that interrupts the tools.</p>
+  </div>
+</div>
 <button type="button" class="back-to-top" id="backToTop" hidden aria-label="Back to top">↑ Top</button>
 <nav class="bottom-nav" aria-label="App navigation"><button type="button" data-nav-home class="on"><span aria-hidden="true">⌂</span>Home</button><button type="button" data-nav-search><span aria-hidden="true">⌕</span>Search</button><button type="button" data-nav-tools><span aria-hidden="true">▦</span>Tools</button><button type="button" data-nav-fav><span aria-hidden="true">★</span>Favourites</button></nav>
 <footer>
@@ -1304,9 +1371,9 @@ window.SITE_CONFIG = {
     </span>
   </div>
   <div class="wrap creator-credit">
-    <p>Created with <span aria-hidden="true">❤️</span> by the developer</p>
-    <a href="https://manishdhurandhar.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Developer&rsquo;s portfolio website (opens in a new tab)">Developer&rsquo;s portfolio <span aria-hidden="true">↗</span></a>
-    <p style="margin-top:9px;font-size:.92rem;font-weight:600;color:var(--muted)"><a href="mailto:manish.dhurandhar1@gmail.com?subject=%5BDodoFile%5D%20Advertising%20enquiry&amp;body=Hi%20developer%2C%0A%0AI%20am%20interested%20in%20advertising%20on%20DodoFile.%0A%0AProduct%2Fservice%3A%20%0APreferred%20placement%20period%3A%20%0A%0AThanks!" style="margin-top:0" aria-label="Advertise with us — email manish.dhurandhar1@gmail.com">Advertise with us</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Hello&amp;body=Hi+developer%2C%0A%0A" target="_blank" rel="noopener noreferrer" style="margin-top:0" aria-label="Mail us — opens your mail addressed to the developer, ready to edit and send">Mail us ↗</a> · <a href="#contact" style="margin-top:0">Report a bug / request a tool</a></p>
+    <p>Created with <span aria-hidden="true">❤️</span> by Manish</p>
+    <a href="https://manishdhurandhar.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Manish&rsquo;s portfolio website (opens in a new tab)">Manish&rsquo;s portfolio <span aria-hidden="true">↗</span></a>
+    <p style="margin-top:9px;font-size:.92rem;font-weight:600;color:var(--muted)"><a href="#advertise" data-advertise-open style="margin-top:0" aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise with us — opens advertising plans and pricing">Advertise with us</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Hello&amp;body=Hi+developer%2C%0A%0A" target="_blank" rel="noopener noreferrer" style="margin-top:0" aria-label="Mail us — opens your mail addressed to the developer, ready to edit and send">Mail us ↗</a> · <a href="#contact" style="margin-top:0">Report a bug / request a tool</a></p>
   </div>
 </footer>
 <script>
@@ -4769,7 +4836,7 @@ const ACTIONS = {
       : mode === "email" ? "mailto:" + raw : raw;
     await loadExternal([
       "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js",
-      "https://unpkg.com/qrcode-generator@1.4.4/qrcode.min.js"
+      "https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"
     ], () => typeof window.qrcode === "function", "QR");
     const qr = window.qrcode(0, "M");
     qr.addData(payload); qr.make();
@@ -10028,7 +10095,7 @@ async function qrBuild(){
   qrState.payload = payload;
   await loadExternal(
     ["https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js",
-     "https://unpkg.com/qrcode-generator@1.4.4/qrcode.min.js"],
+     "https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"],
     () => typeof window.qrcode === "function", "QR");
   const qr = window.qrcode(0, "M");
   qr.addData(payload);
@@ -10525,7 +10592,7 @@ async function mediaRun(){
   } catch (e) { /* preview/webview without manifest access */ }
 
   /* Service worker: only on the real hosted site (top-level HTTPS), never
-     inside the Muse preview iframe or from a local file. Registration
+     inside an embedded preview iframe or from a local file. Registration
      below first checks that sw.js is deployed alongside the page, so the
      offline/install behaviour activates automatically on the hosted
      site and stays silent everywhere else. */
@@ -12890,61 +12957,10 @@ function initTheme(){
 function siteCfg(){
   const c = window.SITE_CONFIG || {};
   c.promo = c.promo || { enabled:false, text:"", url:"" };
-  if (!Array.isArray(c.recentSupporters)) c.recentSupporters = [];
-  if (typeof c.supportersJsonUrl !== "string") c.supportersJsonUrl = "data:application/json;base64,ewogICJyZWNlbnRTdXBwb3J0ZXJzIjogW10KfQo=";
   return c;
 }
-/* Support section state. Amounts are chosen here; payment itself happens
-   only on Buy Me a Coffee. No keys are stored on this page. */
-let supportCoffeeCount = 1;
-let supportCoffeeAmount = 5;
-let supportersLoadToken = 0;
-function cleanSupporterNames(list){
-  if (!Array.isArray(list)) return [];
-  const names = [];
-  list.forEach(item => {
-    const raw = typeof item === "string" ? item : (item && typeof item.name === "string" ? item.name : "");
-    const name = raw.replace(/\s+/g, " ").trim().slice(0, 40);
-    if (name) names.push(name);
-  });
-  return names.slice(0, 3);
-}
-function renderRecentSupporters(names){
-  const list = $("recentSupportersList"), empty = $("recentSupportersEmpty");
-  if (!list || !empty) return;
-  const clean = cleanSupporterNames(names);
-  list.innerHTML = "";
-  clean.forEach((name, i) => {
-    const li = document.createElement("li");
-    li.className = "supporter";
-    const rank = document.createElement("span");
-    rank.className = "supporter-rank"; rank.textContent = "#" + (i + 1);
-    const avatar = document.createElement("span");
-    avatar.className = "supporter-avatar"; avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = name.split(" ").slice(0, 2).map(w => w.charAt(0).toUpperCase()).join("") || "?";
-    const label = document.createElement("span");
-    label.className = "supporter-name"; label.textContent = name;
-    li.append(rank, avatar, label);
-    list.appendChild(li);
-  });
-  empty.hidden = clean.length > 0;
-}
-async function loadRecentSupporters(){
-  const c = siteCfg();
-  const configured = cleanSupporterNames(c.recentSupporters);
-  if (configured.length){ renderRecentSupporters(configured); return; }
-  renderRecentSupporters([]);
-  const url = String(c.supportersJsonUrl || "").trim();
-  if (!url) return;
-  const token = ++supportersLoadToken;
-  try {
-    const res = await fetch(url, { cache:"no-cache" });
-    if (!res.ok) return;
-    const data = await res.json();
-    if (token !== supportersLoadToken) return;
-    renderRecentSupporters(Array.isArray(data) ? data : data.recentSupporters);
-  } catch (e) { /* empty wall is the honest fallback */ }
-}
+/* Support is just a button: the Buy Me a Coffee page itself shows
+   everything, so no description lives on this site. */
 function setSupportCta(el, href, enabled){
   if (!el) return;
   el.href = enabled ? href : "#";
@@ -12955,55 +12971,13 @@ function updateSupportLinks(){
   const c = siteCfg();
   const coffeeUser = String(c.buyMeACoffeeUsername || "").trim().replace(/^@/, "");
   const coffeeOk = /^[\w.\-]+$/.test(coffeeUser);
-  const coffeeCustom = $("coffeeCustomAmount");
-  const coffeeCustomVal = coffeeCustom && coffeeCustom.value !== "" ? Number(coffeeCustom.value) : null;
-  const coffeeAmount = coffeeCustomVal === null ? supportCoffeeAmount : coffeeCustomVal;
-  const coffeeValid = Number.isFinite(coffeeAmount) && coffeeAmount >= 1 && coffeeAmount <= 10000;
-  const coffeeSummary = $("coffeeSummary");
-  if (coffeeSummary){
-    coffeeSummary.classList.toggle("error", !coffeeValid);
-    coffeeSummary.textContent = !coffeeValid
-      ? "Enter an amount from $1 to $10,000."
-      : coffeeCustomVal === null
-        ? "Selected: " + supportCoffeeCount + (supportCoffeeCount === 1 ? " coffee" : " coffees") + " · $" + coffeeAmount
-        : "Selected: custom amount · $" + coffeeAmount;
-  }
-  setSupportCta($("bmcSupportBtn"), coffeeOk ? "https://www.buymeacoffee.com/" + coffeeUser : "#", coffeeOk && coffeeValid);
-  const bmcNote = $("bmcSupportNote");
-  if (bmcNote) bmcNote.textContent = coffeeOk
-    ? "You will complete your contribution on Buy Me a Coffee. Please confirm the amount there before paying."
-    : "Support via Buy Me a Coffee will be available soon. All tools remain free to use.";
-
-  const supportIntro = $("supportIntro");
-  if (supportIntro) supportIntro.innerHTML = coffeeOk
-    ? "DodoFile is free for everyone, with no account required. If DodoFile has saved you time, you may choose to support hosting, development and new tools through Buy Me a Coffee. Support is a voluntary contribution to the project, not a charitable donation, and no tax deduction is offered."
-    : "DodoFile is free for everyone, with no account required. Voluntary support through Buy Me a Coffee will be available soon to help cover hosting, development and new tools. Support is a contribution to the project, not a charitable donation, and no tax deduction is offered.";
+  setSupportCta($("bmcSupportBtn"),
+    coffeeOk ? "https://www.buymeacoffee.com/" + coffeeUser : "#", coffeeOk);
 }
 function initSupport(){
-  document.querySelectorAll("[data-coffee-preset]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      supportCoffeeCount = Number(btn.dataset.count) || 1;
-      supportCoffeeAmount = Number(btn.dataset.amount) || 5;
-      document.querySelectorAll("[data-coffee-preset]").forEach(b =>
-        b.setAttribute("aria-pressed", String(b === btn)));
-      const custom = $("coffeeCustomAmount"); if (custom) custom.value = "";
-      updateSupportLinks();
-    });
-  });
-  [["coffeeCustomAmount", "[data-coffee-preset]"]].forEach(pair => {
-    const input = $(pair[0]);
-    if (!input) return;
-    input.addEventListener("input", () => {
-      if (input.value !== "")
-        document.querySelectorAll(pair[1]).forEach(b => b.setAttribute("aria-pressed", "false"));
-      updateSupportLinks();
-    });
-  });
-  ["bmcSupportBtn"].forEach(id => {
-    const el = $(id);
-    if (el) el.addEventListener("click", e => {
-      if (el.getAttribute("aria-disabled") === "true") e.preventDefault();
-    });
+  const el = $("bmcSupportBtn");
+  if (el) el.addEventListener("click", e => {
+    if (el.getAttribute("aria-disabled") === "true") e.preventDefault();
   });
   updateSupportLinks();
 }
@@ -13024,7 +12998,6 @@ function applySiteConfig(){
     if (coffeeOk) a.href = "https://www.buymeacoffee.com/" + coffeeUser;
   });
   updateSupportLinks();
-  loadRecentSupporters();
   const slot = $("promoSlot"), link = $("promoLink");
   const promoOk = c.promo.enabled && c.promo.text && /^https:\/\/[^\s]+$/i.test(c.promo.url || "");
   slot.hidden = !promoOk;
@@ -13073,7 +13046,8 @@ function trackToolUse(toolId){
 /* ================= mobile folds + back to top ================= */
 /* Long guide/catalogue sections start folded on phones (heading + Show
    button only); desktop shows them in full once Explore is opened.
-   Support and Advertise stay visible on the short homepage. */
+   Support stays visible on the short homepage; advertising
+   details open in a sheet from the sponsorship strip. */
 function initMobileFolds(){
   const sections = document.querySelectorAll(
     "main > section.block.explore-only, main > section.jobs-section");
@@ -13205,6 +13179,55 @@ function initMailSheet(){
   });
 }
 
+/* ================= advertise: details open like the mail sheet =================
+   Clicking the homepage sponsorship strip (or any "Advertise with us"
+   link) opens the advertising details — placement, plans and pricing
+   by the hour/day — in a sheet, the same way "Mail us" opens its
+   options. Each plan's Book button then opens the mail, pre-written. */
+function initAdvertiseSheet(){
+  const sheet = $("advertiseSheet");
+  const closeBtn = $("advertiseSheetClose");
+  const triggers = [...document.querySelectorAll("[data-advertise-open]")];
+  if (!sheet || !closeBtn || !triggers.length) return;
+  const panel = sheet.querySelector(".mail-panel");
+  let lastFocus = null;
+  const open = trigger => {
+    lastFocus = trigger || document.activeElement;
+    sheet.hidden = false;
+    triggers.forEach(t => t.setAttribute("aria-expanded", "true"));
+    document.body.style.overflow = "hidden";
+    if (panel) panel.scrollTop = 0;
+    closeBtn.focus();
+  };
+  const close = () => {
+    sheet.hidden = true;
+    triggers.forEach(t => t.setAttribute("aria-expanded", "false"));
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  };
+  triggers.forEach(t => t.addEventListener("click", e => {
+    e.preventDefault(); open(t);
+  }));
+  closeBtn.addEventListener("click", close);
+  sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
+  sheet.querySelectorAll("a").forEach(a => a.addEventListener("click", close));
+  document.addEventListener("keydown", e => {
+    if (sheet.hidden) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab" || !panel) return;
+    const focusable = [...panel.querySelectorAll("a[href],button")];
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  const openFromHash = () => {
+    if (location.hash === "#advertise" && sheet.hidden) open(triggers[0]);
+  };
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
+}
+
 /* ================= init ================= */
 initSupport();
 applySiteConfig();
@@ -13217,6 +13240,7 @@ initMobileFolds();
 initBackToTop();
 initCopyDeveloperEmail();
 initMailSheet();
+initAdvertiseSheet();
 </script>
 </body>
 </html>
