@@ -718,47 +718,14 @@ window.SITE_CONFIG = {
   .advertise-email-btn:hover{border-color:var(--teal);color:var(--teal)}
   .advertise-email-btn svg{flex:none}
 
-  .ad-plans-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:26px 0 4px}
-  .ad-plans-head h3{font-size:1.25rem;margin:0}
-  .ad-plans-head span{color:var(--amber);font-weight:850;font-size:.92rem}
-  .ad-plans-sub{color:var(--muted);margin:0 0 16px;max-width:72ch}
-  .ad-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .ad-plan{position:relative;display:flex;flex-direction:column;background:var(--surface);
-    border:1.5px solid var(--line);border-radius:18px;padding:20px 18px 18px}
-  .ad-plan:hover{border-color:color-mix(in srgb,var(--amber) 65%,var(--line))}
-  .ad-plan.popular{border:2px solid var(--amber);
-    background:linear-gradient(160deg,color-mix(in srgb,var(--amber) 10%,var(--surface)),var(--surface) 55%)}
-  .ad-plan-tag{position:absolute;top:-11px;inset-inline-start:16px;background:var(--amber);color:#fff;
-    border-radius:999px;padding:2px 11px;font-size:.74rem;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
-  :root[data-theme="dark"] .ad-plan-tag{color:#1a1206}
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ad-plan-tag{color:#1a1206}}
-  .ad-plan-duration{font-size:1.12rem;font-weight:850;line-height:1.25}
-  .ad-plan-duration small{display:block;color:var(--muted);font-size:.86rem;font-weight:700;margin-top:2px}
-  .ad-plan-price{font-size:2rem;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:12px 0 2px}
-  .ad-plan-price small{font-size:.92rem;font-weight:750;color:var(--muted);letter-spacing:0}
-  .ad-plan-rate{color:var(--teal);font-weight:800;font-size:.9rem;margin:0 0 8px}
-  .ad-plan p{color:var(--muted);margin:0 0 16px;font-size:.94rem;line-height:1.5}
-  .ad-plan-book{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    min-height:50px;border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:850;
-    background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);text-align:center}
-  .ad-plan-book:hover{border-color:var(--amber);color:var(--amber)}
-  .ad-plan.popular .ad-plan-book{background:var(--red);border-color:var(--red);color:#fff}
-  .ad-plan.popular .ad-plan-book:hover{background:var(--red-dark);color:#fff}
-  .ad-plan-book:focus-visible{outline:3px solid color-mix(in srgb,var(--amber) 55%,transparent);outline-offset:2px}
   .ad-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
   .ad-note{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
   .ad-note b{display:block;margin-bottom:5px}
   .ad-note p{color:var(--muted);margin:0;font-size:.93rem;line-height:1.55}
   .ad-fineprint{color:var(--muted);font-size:.9rem;margin:16px 0 0;line-height:1.6;max-width:78ch}
-  @media (max-width:900px){.ad-plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:640px){
-    .ad-plans{grid-template-columns:1fr 1fr;gap:10px}
-    .ad-plan{padding:17px 14px 14px}
-    .ad-plan-price{font-size:1.55rem}
-    .ad-plan p{font-size:.88rem}
     .ad-notes{grid-template-columns:1fr}
   }
-  @media (max-width:380px){.ad-plans{grid-template-columns:1fr}}
   @media (max-width:760px){
     .advertise-panel{grid-template-columns:1fr;padding:17px;gap:15px}
   }
@@ -994,7 +961,7 @@ window.SITE_CONFIG = {
   <section class="start" id="tools" aria-label="Find a tool" data-i18n-attr="aria-label:findTool">
     <h1 data-i18n="finderTitle">What do you need to do?</h1>
     <p class="start-line"><span data-i18n="brandTagline">Every tool for every file</span> · <span data-i18n="chipFree">Free forever</span> · <span data-i18n="filesStay">Files stay on your device</span></p>
-    <a class="advertise-here" href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise here — see advertising duration options">
+    <a class="advertise-here" href="#advertise" data-advertise-open aria-haspopup="dialog" aria-controls="advertiseSheet" aria-expanded="false" aria-label="Advertise here — contact the developer">
       <span class="advertise-here-badge" data-i18n="advertiseBadge">Sponsorship</span>
       <span class="advertise-here-copy"><b data-i18n="advertiseHereTitle">Your advertisement will show up here</b><span class="advertise-here-cta" data-i18n="advertiseHereCta">Advertise here</span></span>
       <span class="advertise-here-arrow" aria-hidden="true">→</span>
@@ -1319,12 +1286,12 @@ window.SITE_CONFIG = {
       <h2 id="advertiseTitle" data-i18n="advertiseUs">Advertise with us</h2>
       <button type="button" class="mail-close" id="advertiseSheetClose" aria-label="Close advertising details">✕</button>
     </div>
-    <p class="sub">Reach students and professionals who use DodoFile for everyday PDF, image and file tasks. One clearly labelled promoted placement is available — pick how long you want it for.</p>
+    <p class="sub">Reach students and professionals who use DodoFile for everyday PDF, image and file tasks. To advertise here, contact the developer.</p>
     <div class="advertise-panel">
       <div>
         <span class="advertise-status"><span class="dot" aria-hidden="true"></span>Promoted placement · Available</span>
         <h3>Your advertisement, right where every visitor lands.</h3>
-        <p>Your promotion takes the <b>sponsorship strip on the homepage</b> — right under the homepage headline, above the search box, the first thing every visitor sees. It is always labelled <b>“Sponsorship”</b>, and only <b>one advertiser</b> runs at a time: the strip is yours alone for the hours or days you book, with no rotation.</p>
+        <p>Your promotion takes the <b>sponsorship strip on the homepage</b> — right under the homepage headline, above the search box, the first thing every visitor sees. It is always labelled <b>“Sponsorship”</b>.</p>
         <ul class="advertise-points">
           <li><b>Audience fit:</b> courses, exam preparation, student and professional products, and useful services.</li>
           <li><b>Simple creative:</b> one line of text and your link — we set it up for you.</li>
@@ -1333,60 +1300,19 @@ window.SITE_CONFIG = {
       </div>
       <div class="advertise-contact">
         <h3>Advertising enquiries</h3>
-        <p>Pick a plan below and your mail opens addressed to us with the plan already written — just add your product and press send. Questions first? Email us the same way.</p>
-        <a class="advertise-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+enquiry&amp;body=Hi+developer%2C%0A%0AI+am+interested+in+advertising+on+DodoFile.%0A%0AProduct%2Fservice%3A+%0APreferred+duration+%286+hours+%2F+12+hours+%2F+24+hours+%2F+3+days+%2F+7+days+%2F+30+days%29%3A+%0AWebsite+%2F+destination+link%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Advertise with us — email manish.dhurandhar1@gmail.com, opens your mail ready to edit and send">Advertise with us — email us</a>
+        <p>Contact the developer by email to discuss advertising on DodoFile — just add your product or service and press send.</p>
+        <a class="advertise-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+enquiry&amp;body=Hi+developer%2C%0A%0AI+am+interested+in+advertising+on+DodoFile.%0A%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Advertise with us — email manish.dhurandhar1@gmail.com, opens your mail ready to edit and send">Contact the developer — email us</a>
         <a class="advertise-email-btn" href="https://manishdhurandhar.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="devPortfolio">Developer&rsquo;s portfolio</span> <span aria-hidden="true">↗</span></a>
-        <a class="advertise-url" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+enquiry&amp;body=Hi+developer%2C%0A%0AI+am+interested+in+advertising+on+DodoFile.%0A%0AProduct%2Fservice%3A+%0APreferred+duration+%286+hours+%2F+12+hours+%2F+24+hours+%2F+3+days+%2F+7+days+%2F+30+days%29%3A+%0AWebsite+%2F+destination+link%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Email manish.dhurandhar1@gmail.com — opens your mail ready to edit and send">manish.dhurandhar1@gmail.com</a>
-      </div>
-    </div>
-
-    <div class="ad-plans-head">
-      <h3>Duration options</h3>
-      <span>Pricing is based on the hours you book</span>
-    </div>
-    <p class="ad-plans-sub">Every duration includes the full homepage sponsorship strip, labelled “Sponsorship”, linking straight to your website. We do not quote prices here — reach us by email with the duration you want, and pricing will be based on the hours you book. We will confirm the price in our reply before anything is final.</p>
-    <div class="ad-plans">
-      <div class="ad-plan">
-        <div class="ad-plan-duration">6 hours<small>A quick test run</small></div>
-        <p>Try the placement for an evening — a sale, a live class, a launch hour.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+6+hours+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+6+hours%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 6 hours advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 6 hours <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="ad-plan">
-        <div class="ad-plan-duration">12 hours<small>Half a day</small></div>
-        <p>Cover the full study-and-work stretch of one busy day.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+12+hours+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+12+hours%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 12 hours advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 12 hours <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="ad-plan popular">
-        <span class="ad-plan-tag">Most popular</span>
-        <div class="ad-plan-duration">24 hours<small>1 full day</small></div>
-        <p>A complete day on the homepage, from morning to midnight traffic.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+24+hours+%281+day%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+24+hours+%281+day%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 24 hours (1 day) advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 24 hours <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="ad-plan">
-        <div class="ad-plan-duration">3 days<small>72 hours</small></div>
-        <p>A long weekend of visibility — good for admissions and offers.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+3+days+%2872+hours%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+3+days+%2872+hours%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 3 days (72 hours) advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 3 days <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="ad-plan">
-        <span class="ad-plan-tag">Full week</span>
-        <div class="ad-plan-duration">7 days<small>1 full week</small></div>
-        <p>A whole week in front of students and professionals, every day.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+7+days+%281+week%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+7+days+%281+week%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 7 days (1 week) advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 7 days <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="ad-plan">
-        <span class="ad-plan-tag">Full month</span>
-        <div class="ad-plan-duration">30 days<small>1 full month</small></div>
-        <p>Always there for a month, in front of every visitor.</p>
-        <a class="ad-plan-book" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+-+30+days+%281+month%29+plan&amp;body=Hi+developer%2C%0A%0AI+want+to+advertise+on+DodoFile.%0A%0ADuration%3A+30+days+%281+month%29%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0AText+for+my+advertisement%3A+%0APreferred+start+date+%26+time+%28IST%29%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Book the 30 days (1 month) advertising duration — opens your mail to manish.dhurandhar1@gmail.com, ready to edit and send">Book 30 days <span aria-hidden="true">→</span></a>
+        <a class="advertise-url" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=manish.dhurandhar1%40gmail.com&amp;su=%5BDodoFile%5D+Advertising+enquiry&amp;body=Hi+developer%2C%0A%0AI+am+interested+in+advertising+on+DodoFile.%0A%0AProduct%2Fservice%3A+%0AWebsite+%2F+destination+link%3A+%0A%0AThanks%21" target="_blank" rel="noopener noreferrer" aria-label="Email manish.dhurandhar1@gmail.com — opens your mail ready to edit and send">manish.dhurandhar1@gmail.com</a>
       </div>
     </div>
 
     <div class="ad-notes">
-      <div class="ad-note"><b>1 · Pick a duration &amp; email us</b><p>Tap “Book” on any duration. Your mail opens with it filled in — add your product, your link and the line of text you want shown. Pricing is based on the hours you book and confirmed in our reply.</p></div>
-      <div class="ad-note"><b>2 · We confirm the slot</b><p>We reply confirming availability, your start date and time (IST), and how to pay. Nothing is charged on this page.</p></div>
-      <div class="ad-note"><b>3 · Your ad goes live</b><p>Your strip appears on the homepage for exactly the hours or days you booked, and we email you when it starts and ends.</p></div>
+      <div class="ad-note"><b>1 · Contact the developer</b><p>Email the developer with your product or service, your link and the line of text you want shown.</p></div>
+      <div class="ad-note"><b>2 · We confirm the details</b><p>The developer replies confirming the details and how to pay. Nothing is charged on this page.</p></div>
+      <div class="ad-note"><b>3 · Your ad goes live</b><p>Your advertisement appears in the homepage sponsorship strip, and we email you when it starts.</p></div>
     </div>
-    <p class="ad-fineprint">Pricing is based on the hours you book and is confirmed by email before your slot is final — nothing is charged on this page. Need a different duration, or a recurring slot every week? Email us and we will work it out. We only accept promotions that are relevant and safe for students — no gambling, no misleading claims, nothing that interrupts the tools.</p>
+    <p class="ad-fineprint">For advertising details, contact the developer by email — nothing is charged on this page. We only accept promotions that are relevant and safe for students — no gambling, no misleading claims, nothing that interrupts the tools.</p>
   </div>
 </div>
 <div class="mail-sheet" id="termsSheet" hidden>
@@ -1414,7 +1340,7 @@ window.SITE_CONFIG = {
       <h3>5. No warranty</h3>
       <p>DodoFile is provided “as is”, without warranties of any kind. We do not guarantee that the site or any tool will always be available, error-free, or produce a result suitable for a particular purpose. To the fullest extent permitted by law, we are not liable for any loss or damage arising from your use of the site, including lost files, missed deadlines, or rejected applications.</p>
       <h3>6. Advertising and support</h3>
-      <p>The homepage may show one clearly labelled sponsored placement. Sponsors are responsible for their own products, services and claims; a sponsorship is not an endorsement by DodoFile. “Buy me a coffee” contributions are voluntary support for the project and do not buy any service or priority.</p>
+      <p>The homepage may show clearly labelled sponsored placements. Sponsors are responsible for their own products, services and claims; a sponsorship is not an endorsement by DodoFile. “Buy me a coffee” contributions are voluntary support for the project and do not buy any service or priority.</p>
       <h3>7. Intellectual property</h3>
       <p>The DodoFile name, logo and site design belong to the developer. The tools use open-source libraries, which remain under their own licences. Your files and the results you create with the tools remain yours.</p>
       <h3>8. Changes to these terms</h3>
@@ -16314,8 +16240,8 @@ function initMailSheet(){
 
 /* ================= advertise: details open like the mail sheet =================
    Clicking the homepage sponsorship strip (or any "Advertise with us"
-   link) opens the advertising details — placement and duration options
-   (pricing by the hours booked, quoted by email) — in a sheet, the same way "Mail us" opens its
+   link) opens the advertising details — contact the developer by email —
+   in a sheet, the same way "Mail us" opens its
    options. Each plan's Book button then opens the mail, pre-written. */
 function initAdvertiseSheet(){
   const sheet = $("advertiseSheet");
